@@ -1,0 +1,599 @@
+{
+ "id": "al-s12",
+ "units": [
+  {
+   "id": "al-13",
+   "title": "롤플레이: 항의하고 협상하기",
+   "goal": "정중하지만 분명하게 항의하고 조건을 협상하기",
+   "words": [
+    [
+     "disappointed",
+     "실망한"
+    ],
+    [
+     "frankly",
+     "솔직히"
+    ],
+    [
+     "expect",
+     "기대하다"
+    ],
+    [
+     "compensation",
+     "보상"
+    ],
+    [
+     "at least",
+     "적어도"
+    ],
+    [
+     "reasonable",
+     "합리적인"
+    ],
+    [
+     "unacceptable",
+     "받아들일 수 없는"
+    ],
+    [
+     "willing to",
+     "기꺼이 ~하는"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "Frankly, I'm quite disappointed with the service.",
+     "ko": "솔직히 서비스에 꽤 실망했어요.",
+     "tip": "정중하지만 분명하게"
+    },
+    {
+     "en": "This is the third time this has happened.",
+     "ko": "이번이 세 번째예요.",
+     "tip": "반복된 문제 강조"
+    },
+    {
+     "en": "I don't think that's reasonable.",
+     "ko": "그건 합리적이지 않다고 생각해요.",
+     "tip": "상대 제안 거절"
+    },
+    {
+     "en": "I'd be willing to accept a partial refund.",
+     "ko": "부분 환불이면 받아들일 의향이 있어요.",
+     "tip": "타협안 제시"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Front desk. How can I help you?",
+     "프런트입니다. 무엇을 도와드릴까요?"
+    ],
+    [
+     "B",
+     "Hi. Frankly, I'm quite disappointed. The air conditioner in my room still doesn't work. This is the third time I've called.",
+     "솔직히 꽤 실망했어요. 방 에어컨이 아직 안 돼요. 세 번째 전화예요."
+    ],
+    [
+     "A",
+     "I'm sorry. We can send someone tomorrow morning.",
+     "죄송합니다. 내일 아침에 사람을 보내 드릴게요."
+    ],
+    [
+     "B",
+     "I don't think that's reasonable. It's thirty degrees in here. Could you move me to another room tonight?",
+     "그건 합리적이지 않아요. 방이 30도예요. 오늘 밤 다른 방으로 옮겨 주실 수 있나요?"
+    ],
+    [
+     "A",
+     "We're fully booked, I'm afraid.",
+     "죄송하지만 만실입니다."
+    ],
+    [
+     "B",
+     "Then at least I'd expect some compensation. I'd be willing to accept a partial refund for tonight.",
+     "그럼 적어도 보상은 기대할게요. 오늘 밤 요금 부분 환불이면 받아들이겠어요."
+    ]
+   ],
+   "task": {
+    "q": "You stayed at a hotel and had a serious problem that was not fixed. Call the manager, explain, and negotiate a fair solution.",
+    "qko": "호텔에 묵었는데 심각한 문제가 해결되지 않았어요. 매니저에게 전화해 설명하고 공정한 해결책을 협상해 보세요.",
+    "template": "Hello, I'd like to speak to the manager. I'm staying in room {방 번호}. Frankly, I'm quite disappointed. {문제}. This is {몇 번째} time {반복 상황}. I don't think {상대 제안} is reasonable, because {이유}. I'd expect {요구 1}. If that's not possible, I'd be willing to accept {타협안}. I hope we can solve this today.",
+    "sample": "Hello, I'd like to speak to the manager, please. I'm staying in room 1204. Frankly, I'm quite disappointed with how this has been handled. The air conditioner has been broken since I checked in two days ago, and it's over thirty degrees in the room at night. This is the third time I've reported it, and each time someone promised to fix it. I don't think waiting until tomorrow is reasonable, because I couldn't sleep at all last night. I'd expect to be moved to another room tonight. If that's not possible, I'd be willing to accept a refund for the two nights. I hope we can solve this today."
+   }
+  },
+  {
+   "id": "al-14",
+   "title": "롤플레이: 복잡한 상황 설명하고 대안 세 개",
+   "goal": "꼬인 상황을 순서대로 설명하고 대안을 세 개 이상 내기",
+   "words": [
+    [
+     "situation",
+     "상황"
+    ],
+    [
+     "complicated",
+     "복잡한"
+    ],
+    [
+     "explain",
+     "설명하다"
+    ],
+    [
+     "option",
+     "선택지"
+    ],
+    [
+     "alternatively",
+     "다른 방법으로"
+    ],
+    [
+     "as a last resort",
+     "최후의 수단으로"
+    ],
+    [
+     "appreciate",
+     "감사하다"
+    ],
+    [
+     "let me know",
+     "알려 주세요"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "Let me explain the situation from the beginning.",
+     "ko": "처음부터 상황을 설명할게요.",
+     "tip": "순서대로 설명 시작"
+    },
+    {
+     "en": "There are a few options I can think of.",
+     "ko": "생각나는 선택지가 몇 개 있어요.",
+     "tip": "대안 예고"
+    },
+    {
+     "en": "Alternatively, we could split the cost.",
+     "ko": "다른 방법으로는 비용을 나눌 수도 있어요.",
+     "tip": "Alternatively로 대안 2"
+    },
+    {
+     "en": "As a last resort, I could cancel the trip.",
+     "ko": "최후의 수단으로 여행을 취소할 수도 있어요.",
+     "tip": "대안 3"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "You said there's a problem with the trip?",
+     "여행에 문제가 있다고요?"
+    ],
+    [
+     "B",
+     "Yes. Let me explain the situation from the beginning. My flight was canceled because of the typhoon.",
+     "네. 처음부터 설명할게요. 태풍 때문에 항공편이 취소됐어요."
+    ],
+    [
+     "A",
+     "Oh no. And the hotel?",
+     "저런. 호텔은요?"
+    ],
+    [
+     "B",
+     "The hotel is non-refundable. There are a few options I can think of. First, I could take the train and arrive a day late.",
+     "호텔은 환불이 안 돼요. 생각나는 선택지가 몇 개 있어요. 먼저, 기차 타고 하루 늦게 도착할 수 있어요."
+    ],
+    [
+     "A",
+     "What else?",
+     "또요?"
+    ],
+    [
+     "B",
+     "Alternatively, you could go first and I'll join later. As a last resort, I could cancel the trip. Let me know what you think.",
+     "다른 방법으론 네가 먼저 가고 내가 나중에 합류해도 돼. 최후의 수단으로 내가 취소할 수도 있고. 어떻게 생각하는지 알려 줘."
+    ]
+   ],
+   "task": {
+    "q": "You planned a trip with a friend, but your flight was canceled. Call your friend, explain everything, and suggest at least three options.",
+    "qko": "친구와 여행을 계획했는데 항공편이 취소됐어요. 친구에게 전화해 모두 설명하고 선택지를 세 개 이상 제안해 보세요.",
+    "template": "Hey, it's me. Let me explain the situation from the beginning. {무슨 일}. On top of that, {추가 문제}. There are a few options I can think of. First, {대안 1}. Alternatively, {대안 2}. Another option is {대안 3}. As a last resort, {대안 4}. Personally, I prefer {선호} because {이유}. Let me know what you think.",
+    "sample": "Hey, it's me. Let me explain the situation from the beginning. I just got a message that our Friday morning flight to Busan was canceled because of the typhoon. On top of that, our hotel is non-refundable, so we'll lose the money if we don't go. There are a few options I can think of. First, we could take the KTX on Friday afternoon instead. Alternatively, you could go first by bus, and I'll join you on Saturday. Another option is to ask the hotel to move our dates to next weekend. As a last resort, we could cancel everything and ask the airline for a full refund. Personally, I prefer the train because we'd only lose half a day. Let me know what you think."
+   }
+  },
+  {
+   "id": "al-15",
+   "title": "뉴스와 사회 이야기",
+   "goal": "최근 소식을 요약하고 내 생각과 영향 말하기",
+   "words": [
+    [
+     "news",
+     "뉴스"
+    ],
+    [
+     "headline",
+     "헤드라인"
+    ],
+    [
+     "according to",
+     "~에 따르면"
+    ],
+    [
+     "issue",
+     "사안"
+    ],
+    [
+     "affect",
+     "영향을 주다"
+    ],
+    [
+     "debate",
+     "논쟁"
+    ],
+    [
+     "policy",
+     "정책"
+    ],
+    [
+     "public",
+     "대중"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "I recently read a news article about housing prices.",
+     "ko": "최근 집값에 대한 기사를 읽었어요.",
+     "tip": "소식 소개"
+    },
+    {
+     "en": "According to the article, prices rose by ten percent.",
+     "ko": "기사에 따르면 가격이 10퍼센트 올랐어요.",
+     "tip": "According to"
+    },
+    {
+     "en": "This issue affects young people the most.",
+     "ko": "이 문제는 젊은 사람들에게 가장 큰 영향을 줘요.",
+     "tip": "영향 받는 사람"
+    },
+    {
+     "en": "There's a big debate about the new policy.",
+     "ko": "새 정책을 두고 큰 논쟁이 있어요.",
+     "tip": "논쟁 언급"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Tell me about a news story you heard recently.",
+     "최근 들은 뉴스 이야기를 해 주세요."
+    ],
+    [
+     "B",
+     "I recently read an article about housing prices in Seoul.",
+     "최근 서울 집값 기사를 읽었어요."
+    ],
+    [
+     "A",
+     "What did it say?",
+     "뭐라고 했어요?"
+    ],
+    [
+     "B",
+     "According to the article, prices rose by about ten percent last year.",
+     "기사에 따르면 작년에 가격이 약 10퍼센트 올랐어요."
+    ],
+    [
+     "A",
+     "How do people feel about it?",
+     "사람들은 어떻게 느껴요?"
+    ],
+    [
+     "B",
+     "This issue affects young people the most, and there's a big debate about the new government policy.",
+     "이 문제는 젊은 층에 가장 큰 영향을 주고, 새 정부 정책을 두고 논쟁이 커요."
+    ]
+   ],
+   "task": {
+    "q": "Tell me about a news story or social issue you heard about recently. What happened, who does it affect, and what do you think?",
+    "qko": "최근 들은 뉴스나 사회 이슈를 말해 주세요. 무슨 일이고, 누구에게 영향을 주고, 어떻게 생각하나요?",
+    "template": "Recently, I read {뉴스 출처} about {주제}. According to {출처}, {핵심 사실}. This issue affects {영향받는 사람} the most, because {이유}. There's a big debate about {논쟁}. Some people think {의견 A}, whereas others {의견 B}. Personally, I believe {내 의견}. I hope {바람}.",
+    "sample": "Recently, I read an online article about rising rent prices for young workers in Seoul. According to the article, the average rent for a small studio rose by about ten percent in just one year. This issue affects young people the most, because many of them have low salaries and no savings yet. There's a big debate about the government's new housing policy. Some people think building more small apartments is the answer, whereas others say the government should support rent directly. Personally, I believe both are needed, but supply is the long-term solution. I hope my generation can find stable homes without spending half of their salary on rent."
+   }
+  },
+  {
+   "id": "al-16",
+   "title": "세대와 사람 비교",
+   "goal": "두 세대나 집단을 비교하고 원인까지 분석하기",
+   "words": [
+    [
+     "generation",
+     "세대"
+    ],
+    [
+     "value",
+     "가치를 두다"
+    ],
+    [
+     "compared with",
+     "~와 비교해"
+    ],
+    [
+     "tend to",
+     "~하는 경향이 있다"
+    ],
+    [
+     "mindset",
+     "사고방식"
+    ],
+    [
+     "stable",
+     "안정적인"
+    ],
+    [
+     "whereas",
+     "반면"
+    ],
+    [
+     "partly because",
+     "부분적으로 ~때문에"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "My parents' generation valued stable jobs.",
+     "ko": "부모님 세대는 안정적인 직업을 중시했어요.",
+     "tip": "value = 가치를 두다"
+    },
+    {
+     "en": "Young people today tend to value freedom more.",
+     "ko": "요즘 젊은이들은 자유를 더 중시하는 경향이 있어요.",
+     "tip": "tend to"
+    },
+    {
+     "en": "This is partly because the economy has changed.",
+     "ko": "이건 부분적으로 경제가 바뀌었기 때문이에요.",
+     "tip": "원인 분석"
+    },
+    {
+     "en": "Neither mindset is wrong; they are just different.",
+     "ko": "어느 사고방식도 틀리지 않고 그냥 달라요.",
+     "tip": "균형 잡힌 결론"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "How is your generation different from your parents'?",
+     "당신 세대는 부모님 세대와 어떻게 다른가요?"
+    ],
+    [
+     "B",
+     "My parents' generation valued stable jobs. My father worked at one company for thirty years.",
+     "부모님 세대는 안정적인 직업을 중시했어요. 아버지는 한 회사에서 30년 일하셨어요."
+    ],
+    [
+     "A",
+     "And your generation?",
+     "당신 세대는요?"
+    ],
+    [
+     "B",
+     "Young people today tend to change jobs more and value freedom.",
+     "요즘 젊은이들은 이직을 더 하고 자유를 중시하는 경향이 있어요."
+    ],
+    [
+     "A",
+     "Why do you think that is?",
+     "왜 그럴까요?"
+    ],
+    [
+     "B",
+     "It's partly because the economy has changed. Neither mindset is wrong; they're just different.",
+     "부분적으로 경제가 바뀌었기 때문이에요. 어느 쪽도 틀리지 않고 다를 뿐이에요."
+    ]
+   ],
+   "task": {
+    "q": "Compare your generation with your parents' generation in terms of work or lifestyle. Why are they different?",
+    "qko": "일이나 생활 방식 면에서 당신 세대와 부모님 세대를 비교해 주세요. 왜 다를까요?",
+    "template": "Compared with my parents' generation, my generation {큰 차이}. My parents' generation valued {부모 세대 가치}. For example, {예시}. Whereas young people today tend to {우리 세대}. This is partly because {원인 1}, and also because {원인 2}. Neither mindset is wrong. Personally, {내 생각}.",
+    "sample": "Compared with my parents' generation, my generation has a very different attitude toward work. My parents' generation valued loyalty and stable jobs above everything. For example, my father worked at the same company for thirty years and rarely took a vacation. Whereas young people today tend to change jobs every few years and care a lot about work-life balance. This is partly because lifetime employment doesn't really exist anymore, and also because we grew up with the internet, so we know about many more options. Neither mindset is wrong; each fits its own time. Personally, I want a balance: I'd like to grow in one place for a while, but not at the cost of my health."
+   }
+  },
+  {
+   "id": "al-17",
+   "title": "말 이어 가기 전략",
+   "goal": "막혀도 끊기지 않게 시간 벌고 다시 정리하는 표현 익히기",
+   "words": [
+    [
+     "that's an interesting question",
+     "흥미로운 질문이네요"
+    ],
+    [
+     "I've never really thought about it",
+     "제대로 생각해 본 적이 없어요"
+    ],
+    [
+     "let me put it this way",
+     "이렇게 말해 볼게요"
+    ],
+    [
+     "in other words",
+     "다시 말해"
+    ],
+    [
+     "as I said",
+     "말씀드렸듯이"
+    ],
+    [
+     "come to think of it",
+     "생각해 보니"
+    ],
+    [
+     "the thing is",
+     "문제는요"
+    ],
+    [
+     "to be more specific",
+     "좀 더 구체적으로"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "That's an interesting question. I've never really thought about it.",
+     "ko": "흥미로운 질문이네요. 제대로 생각해 본 적이 없어요.",
+     "tip": "모르는 질문에 시간 벌기"
+    },
+    {
+     "en": "Let me put it this way.",
+     "ko": "이렇게 말해 볼게요.",
+     "tip": "다시 설명할 때"
+    },
+    {
+     "en": "Come to think of it, I actually do it every day.",
+     "ko": "생각해 보니 사실 매일 하네요.",
+     "tip": "생각하며 말하는 느낌"
+    },
+    {
+     "en": "To be more specific, I mean small daily habits.",
+     "ko": "좀 더 구체적으로는 작은 일상 습관을 말하는 거예요.",
+     "tip": "구체화"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "What does happiness mean to you?",
+     "당신에게 행복이란 뭔가요?"
+    ],
+    [
+     "B",
+     "That's an interesting question. I've never really thought about it deeply.",
+     "흥미로운 질문이네요. 깊게 생각해 본 적은 없어요."
+    ],
+    [
+     "A",
+     "Take your time.",
+     "천천히 하세요."
+    ],
+    [
+     "B",
+     "Let me put it this way. Happiness is not a big event for me. In other words, it's small things.",
+     "이렇게 말해 볼게요. 저에게 행복은 큰 사건이 아니에요. 다시 말해 작은 것들이에요."
+    ],
+    [
+     "A",
+     "Such as?",
+     "예를 들면요?"
+    ],
+    [
+     "B",
+     "Come to think of it, it's my morning coffee and a walk after dinner. The thing is, I forget that when I'm busy.",
+     "생각해 보니 아침 커피와 저녁 후 산책이에요. 문제는 바쁠 때 그걸 잊는다는 거예요."
+    ]
+   ],
+   "task": {
+    "q": "What does success mean to you? Take your time, and keep talking even if you need a moment to think.",
+    "qko": "당신에게 성공이란 무엇인가요? 생각할 시간이 필요해도 말을 끊지 말고 이어 가 보세요.",
+    "template": "That's an interesting question. I've never really thought about it {정도}. Let me put it this way. {첫 생각}. In other words, {다시 정리}. Come to think of it, {떠오른 예시}. The thing is, {현실적인 고민}. To be more specific, {구체화}. As I said, {결론}.",
+    "sample": "That's an interesting question. I've never really thought about it in a serious way. Let me put it this way. When I was younger, I thought success meant a big salary and a famous company. In other words, I measured it by what other people could see. Come to think of it, the happiest moment of my last year was when a small app I built actually helped my friend's shop. The thing is, that didn't make me any money at all. To be more specific, success for me now means doing work that is useful to someone and growing a little every year. As I said, it's less about status and more about meaning."
+   }
+  },
+  {
+   "id": "al-18",
+   "title": "AL 실전 콤보",
+   "goal": "돌발, 비교, 롤플레이, 의견을 하나의 긴 답으로 엮기",
+   "words": [
+    [
+     "it goes without saying",
+     "말할 것도 없이"
+    ],
+    [
+     "by contrast",
+     "대조적으로"
+    ],
+    [
+     "what's more",
+     "게다가"
+    ],
+    [
+     "all things considered",
+     "모든 걸 고려하면"
+    ],
+    [
+     "from what I've seen",
+     "제가 본 바로는"
+    ],
+    [
+     "it seems to me",
+     "제가 보기엔"
+    ],
+    [
+     "to put it simply",
+     "간단히 말하면"
+    ],
+    [
+     "ultimately",
+     "궁극적으로"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "It goes without saying that health comes first.",
+     "ko": "말할 것도 없이 건강이 먼저예요.",
+     "tip": "당연한 전제로 시작"
+    },
+    {
+     "en": "From what I've seen, most people agree.",
+     "ko": "제가 본 바로는 대부분 동의해요.",
+     "tip": "근거의 출처"
+    },
+    {
+     "en": "What's more, it costs almost nothing.",
+     "ko": "게다가 비용도 거의 안 들어요.",
+     "tip": "What's more = 게다가"
+    },
+    {
+     "en": "All things considered, I'd say it was worth it.",
+     "ko": "모든 걸 고려하면 그럴 가치가 있었어요.",
+     "tip": "최종 결론"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "How do people in your country spend their holidays, and how has that changed?",
+     "당신 나라 사람들은 휴일을 어떻게 보내고, 그게 어떻게 바뀌었나요?"
+    ],
+    [
+     "B",
+     "It goes without saying that family used to come first. Everyone visited their hometown.",
+     "말할 것도 없이 예전엔 가족이 먼저였어요. 다들 고향에 갔죠."
+    ],
+    [
+     "A",
+     "And these days?",
+     "요즘은요?"
+    ],
+    [
+     "B",
+     "By contrast, from what I've seen, many young people travel abroad or just rest at home.",
+     "대조적으로 제가 본 바로는 많은 젊은이들이 해외여행을 가거나 집에서 쉬어요."
+    ],
+    [
+     "A",
+     "What do you think about that?",
+     "어떻게 생각해요?"
+    ],
+    [
+     "B",
+     "It seems to me that both are fine. All things considered, rest is what matters most.",
+     "둘 다 괜찮아 보여요. 모든 걸 고려하면 쉬는 게 가장 중요해요."
+    ]
+   ],
+   "task": {
+    "q": "How do people in your country celebrate a major holiday? How has it changed compared to the past, and what do you think about the change?",
+    "qko": "당신 나라 사람들은 큰 명절을 어떻게 보내나요? 예전과 비교해 어떻게 바뀌었고, 그 변화를 어떻게 생각하나요?",
+    "template": "{명절} is one of the biggest holidays in my country. It goes without saying that {전통 모습}. When I was a child, I used to {어릴 때 경험}. By contrast, these days {요즘 모습}. From what I've seen, {관찰}. This is partly because {원인}. What's more, {추가 원인}. It seems to me that {내 의견}. All things considered, {결론}. In the future, I {미래 계획}.",
+    "sample": "Chuseok is one of the biggest holidays in Korea. It goes without saying that it used to be all about family, food, and visiting our ancestors' graves. When I was a child, I used to spend three days at my grandmother's house, making rice cakes with my cousins until late at night. By contrast, these days many families keep the ceremony very simple, and some young people even travel abroad instead. From what I've seen, my friends usually visit their parents for one day and then rest. This is partly because the traffic is terrible, and partly because people are simply exhausted from work. What's more, the preparation used to put a heavy burden on women, and many families wanted to change that. It seems to me that the change is natural and even healthy. All things considered, the meaning of the holiday is spending time together, not following every rule. In the future, I want to keep a small tradition with my own family, like cooking one special dish together."
+   }
+  }
+ ]
+}

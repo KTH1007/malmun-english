@@ -1,0 +1,599 @@
+{
+ "id": "ih-s7",
+ "units": [
+  {
+   "id": "ih-01",
+   "title": "우리 집, 예전과 지금",
+   "goal": "예전 집과 지금 집을 비교해 말하기",
+   "words": [
+    [
+     "used to",
+     "예전에 ~했다"
+    ],
+    [
+     "back then",
+     "그때는"
+    ],
+    [
+     "these days",
+     "요즘은"
+    ],
+    [
+     "bigger",
+     "더 큰"
+    ],
+    [
+     "smaller",
+     "더 작은"
+    ],
+    [
+     "compared to",
+     "~와 비교하면"
+    ],
+    [
+     "changed",
+     "바뀌었다"
+    ],
+    [
+     "still",
+     "여전히"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "I used to live in a small apartment.",
+     "ko": "예전에는 작은 아파트에 살았어요.",
+     "tip": "used to + 동사원형 = 예전에 ~했어요"
+    },
+    {
+     "en": "Back then, I shared a room with my brother.",
+     "ko": "그때는 형이랑 방을 같이 썼어요.",
+     "tip": "Back then으로 과거 장면을 열어요."
+    },
+    {
+     "en": "These days, I have my own room.",
+     "ko": "요즘은 제 방이 따로 있어요.",
+     "tip": "These days로 현재로 넘어와요."
+    },
+    {
+     "en": "Compared to my old house, this one is much quieter.",
+     "ko": "예전 집과 비교하면 여기가 훨씬 조용해요.",
+     "tip": "Compared to A, B is 비교급"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "How is your house different from your old one?",
+     "지금 집은 예전 집과 어떻게 달라요?"
+    ],
+    [
+     "B",
+     "I used to live in a small apartment downtown.",
+     "예전에는 시내의 작은 아파트에 살았어요."
+    ],
+    [
+     "A",
+     "What was it like back then?",
+     "그때는 어땠어요?"
+    ],
+    [
+     "B",
+     "It was noisy, and I shared a room with my brother.",
+     "시끄러웠고 형이랑 방을 같이 썼어요."
+    ],
+    [
+     "A",
+     "And now?",
+     "지금은요?"
+    ],
+    [
+     "B",
+     "These days, I have my own room. Compared to my old house, this one is much quieter.",
+     "요즘은 제 방이 있어요. 예전 집과 비교하면 훨씬 조용해요."
+    ]
+   ],
+   "task": {
+    "q": "Compare the home you live in now with the home you lived in before. What has changed?",
+    "qko": "지금 사는 집과 예전 집을 비교해 주세요. 뭐가 바뀌었나요?",
+    "template": "I used to live in {예전 집, 예: a small apartment}. Back then, {그때 모습, 예: it was noisy}. These days, I live in {지금 집}. Compared to my old house, this one is {비교급, 예: much quieter}. The biggest change is {가장 큰 변화}. Still, I sometimes miss {그리운 점}.",
+    "sample": "I used to live in a small apartment downtown. Back then, it was noisy, and I shared a room with my brother. These days, I live in a two-room apartment near a park. Compared to my old house, this one is much quieter and brighter. The biggest change is that I have my own room now. Still, I sometimes miss the restaurants near my old place."
+   }
+  },
+  {
+   "id": "ih-02",
+   "title": "동네가 이렇게 바뀌었어요",
+   "goal": "동네 변화와 그 이유 말하기",
+   "words": [
+    [
+     "neighborhood",
+     "동네"
+    ],
+    [
+     "new",
+     "새로운"
+    ],
+    [
+     "built",
+     "지어졌다"
+    ],
+    [
+     "crowded",
+     "붐비는"
+    ],
+    [
+     "convenient",
+     "편리한"
+    ],
+    [
+     "because of",
+     "~때문에"
+    ],
+    [
+     "nowadays",
+     "요즘에는"
+    ],
+    [
+     "used to be",
+     "예전엔 ~였다"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "My neighborhood used to be very quiet.",
+     "ko": "우리 동네는 예전엔 아주 조용했어요.",
+     "tip": "used to be + 형용사"
+    },
+    {
+     "en": "A lot of new buildings were built.",
+     "ko": "새 건물이 많이 지어졌어요.",
+     "tip": "were built = 지어졌다 (수동태)"
+    },
+    {
+     "en": "Nowadays, it is much more crowded.",
+     "ko": "요즘에는 훨씬 더 붐벼요.",
+     "tip": "much more + 형용사 = 훨씬 더"
+    },
+    {
+     "en": "It changed because of the new subway line.",
+     "ko": "새 지하철 노선 때문에 바뀌었어요.",
+     "tip": "because of + 명사로 이유 말하기"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Has your neighborhood changed?",
+     "동네가 바뀌었나요?"
+    ],
+    [
+     "B",
+     "Yes, a lot. It used to be very quiet.",
+     "네, 많이요. 예전엔 아주 조용했어요."
+    ],
+    [
+     "A",
+     "What happened?",
+     "무슨 일이 있었어요?"
+    ],
+    [
+     "B",
+     "A new subway line opened, and many new buildings were built.",
+     "새 지하철 노선이 생기고 새 건물이 많이 지어졌어요."
+    ],
+    [
+     "A",
+     "Do you like the change?",
+     "그 변화가 좋아요?"
+    ],
+    [
+     "B",
+     "It's more convenient, but nowadays it is much more crowded.",
+     "더 편리하지만 요즘엔 훨씬 붐벼요."
+    ]
+   ],
+   "task": {
+    "q": "How has your neighborhood changed over the years? Why did it change?",
+    "qko": "몇 년 사이 동네가 어떻게 바뀌었나요? 왜 바뀌었나요?",
+    "template": "My neighborhood used to be {예전 모습, 예: very quiet}. But a few years ago, {생긴 일, 예: a new subway line opened}. Because of that, {결과}. Nowadays, it is much more {지금 모습}. I think the change is {좋다/나쁘다} because {이유}.",
+    "sample": "My neighborhood used to be very quiet, and there were only small shops. But a few years ago, a new subway line opened. Because of that, many new buildings and cafes were built. Nowadays, it is much more crowded, especially on weekends. I think the change is mostly good because it is very convenient now, but I miss the quiet streets."
+   }
+  },
+  {
+   "id": "ih-03",
+   "title": "휴대폰과 기술의 변화",
+   "goal": "기술이 예전과 지금 어떻게 다른지 말하기",
+   "words": [
+    [
+     "technology",
+     "기술"
+    ],
+    [
+     "smartphone",
+     "스마트폰"
+    ],
+    [
+     "online",
+     "온라인으로"
+    ],
+    [
+     "anything",
+     "무엇이든"
+    ],
+    [
+     "easier",
+     "더 쉬운"
+    ],
+    [
+     "in the past",
+     "과거에는"
+    ],
+    [
+     "without",
+     "~없이"
+    ],
+    [
+     "depend on",
+     "~에 의존하다"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "In the past, phones were only for calling.",
+     "ko": "과거에는 휴대폰이 전화용이었어요.",
+     "tip": "In the past로 시작해 과거형"
+    },
+    {
+     "en": "Now we can do almost anything online.",
+     "ko": "지금은 거의 모든 걸 온라인으로 해요.",
+     "tip": "Now we can ~ 로 현재 대비"
+    },
+    {
+     "en": "Life is much easier than before.",
+     "ko": "예전보다 생활이 훨씬 쉬워요.",
+     "tip": "than before = 예전보다"
+    },
+    {
+     "en": "But we depend on our phones too much.",
+     "ko": "하지만 우리는 휴대폰에 너무 의존해요.",
+     "tip": "장점 뒤에 But으로 단점 추가"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "How has technology changed since you were young?",
+     "어릴 때부터 기술이 어떻게 바뀌었나요?"
+    ],
+    [
+     "B",
+     "In the past, phones were only for calling and texting.",
+     "예전엔 휴대폰이 전화와 문자용이었어요."
+    ],
+    [
+     "A",
+     "And now?",
+     "지금은요?"
+    ],
+    [
+     "B",
+     "Now we can shop, bank, and study online.",
+     "지금은 쇼핑, 은행, 공부를 다 온라인으로 해요."
+    ],
+    [
+     "A",
+     "Is that a good thing?",
+     "그게 좋은 일일까요?"
+    ],
+    [
+     "B",
+     "Life is much easier, but we depend on our phones too much.",
+     "생활은 훨씬 쉽지만 휴대폰에 너무 의존해요."
+    ]
+   ],
+   "task": {
+    "q": "Talk about how a piece of technology you use has changed compared to the past.",
+    "qko": "자주 쓰는 기술이 예전과 비교해 어떻게 바뀌었는지 말해 주세요.",
+    "template": "In the past, {예전 기술, 예: phones were only for calling}. When I was {나이/시절}, I used to {예전 습관}. Now, {지금 모습}. For example, {예시}. Life is much {easier/faster} than before. But {단점}.",
+    "sample": "In the past, phones were only for calling and sending short messages. When I was in middle school, I used to carry a map and a music player too. Now, my smartphone does everything. For example, I pay, take the subway, and watch videos with one phone. Life is much easier than before. But I think we depend on our phones too much, and I check mine way too often."
+   }
+  },
+  {
+   "id": "ih-04",
+   "title": "내 취미는 이렇게 변했어요",
+   "goal": "취미가 바뀐 과정과 계기 말하기",
+   "words": [
+    [
+     "hobby",
+     "취미"
+    ],
+    [
+     "got into",
+     "~에 빠졌다"
+    ],
+    [
+     "gave up",
+     "그만뒀다"
+    ],
+    [
+     "these days",
+     "요즘"
+    ],
+    [
+     "instead",
+     "대신에"
+    ],
+    [
+     "because",
+     "왜냐하면"
+    ],
+    [
+     "started",
+     "시작했다"
+    ],
+    [
+     "enjoy",
+     "즐기다"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "I used to play computer games every day.",
+     "ko": "예전엔 매일 컴퓨터 게임을 했어요.",
+     "tip": "used to로 예전 취미"
+    },
+    {
+     "en": "Then I got into running.",
+     "ko": "그러다 달리기에 빠졌어요.",
+     "tip": "got into = ~에 빠졌다, 재미 붙였다"
+    },
+    {
+     "en": "I gave up games because I wanted to be healthier.",
+     "ko": "더 건강해지고 싶어서 게임을 그만뒀어요.",
+     "tip": "gave up + 이유"
+    },
+    {
+     "en": "These days, I run three times a week instead.",
+     "ko": "요즘은 대신 일주일에 세 번 달려요.",
+     "tip": "instead = 대신에, 문장 끝에"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Have your hobbies changed?",
+     "취미가 바뀌었나요?"
+    ],
+    [
+     "B",
+     "Yes. I used to play computer games every day.",
+     "네. 예전엔 매일 게임을 했어요."
+    ],
+    [
+     "A",
+     "What made you change?",
+     "왜 바뀌었어요?"
+    ],
+    [
+     "B",
+     "I wanted to be healthier, so I started running.",
+     "더 건강해지고 싶어서 달리기를 시작했어요."
+    ],
+    [
+     "A",
+     "Do you still play games?",
+     "지금도 게임 해요?"
+    ],
+    [
+     "B",
+     "Not really. These days, I run three times a week instead.",
+     "거의 안 해요. 요즘은 대신 일주일에 세 번 달려요."
+    ]
+   ],
+   "task": {
+    "q": "Tell me how your free-time activities have changed. What made them change?",
+    "qko": "여가 활동이 어떻게 바뀌었는지, 왜 바뀌었는지 말해 주세요.",
+    "template": "When I was {시절}, I used to {예전 취미}. Then {계기, 예: I wanted to be healthier}. So I got into {새 취미}. These days, I {지금 하는 것}. Compared to before, {비교}. I enjoy it because {이유}.",
+    "sample": "When I was a student, I used to play computer games every day after school. Then I started working, and I felt tired all the time. So I got into running with a coworker. These days, I run three times a week along the river. Compared to before, I sleep better and I feel more energetic. I enjoy it because it clears my head."
+   }
+  },
+  {
+   "id": "ih-05",
+   "title": "여행하는 방식의 변화",
+   "goal": "예전 여행과 요즘 여행을 비교하기",
+   "words": [
+    [
+     "trip",
+     "여행"
+    ],
+    [
+     "plan",
+     "계획하다"
+    ],
+    [
+     "package tour",
+     "패키지 여행"
+    ],
+    [
+     "on my own",
+     "혼자 힘으로"
+    ],
+    [
+     "book",
+     "예약하다"
+    ],
+    [
+     "cheaper",
+     "더 싼"
+    ],
+    [
+     "freedom",
+     "자유"
+    ],
+    [
+     "prefer",
+     "더 좋아하다"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "I used to go on package tours with my family.",
+     "ko": "예전엔 가족과 패키지 여행을 갔어요.",
+     "tip": "go on a tour = 여행을 가다"
+    },
+    {
+     "en": "Now I plan my trips on my own.",
+     "ko": "지금은 혼자 여행을 계획해요.",
+     "tip": "on my own = 혼자 힘으로"
+    },
+    {
+     "en": "I book everything with an app.",
+     "ko": "앱으로 모든 걸 예약해요.",
+     "tip": "book = 예약하다"
+    },
+    {
+     "en": "I prefer traveling freely because I can change my plans.",
+     "ko": "계획을 바꿀 수 있어서 자유 여행이 더 좋아요.",
+     "tip": "prefer + ~ing + because"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "How do you usually travel these days?",
+     "요즘은 보통 어떻게 여행해요?"
+    ],
+    [
+     "B",
+     "I plan my trips on my own and book everything with an app.",
+     "혼자 계획하고 앱으로 다 예약해요."
+    ],
+    [
+     "A",
+     "Was it different before?",
+     "예전엔 달랐어요?"
+    ],
+    [
+     "B",
+     "Yes, I used to go on package tours with my family.",
+     "네, 예전엔 가족과 패키지 여행을 갔어요."
+    ],
+    [
+     "A",
+     "Which do you prefer?",
+     "어느 쪽이 더 좋아요?"
+    ],
+    [
+     "B",
+     "I prefer traveling freely because I can change my plans anytime.",
+     "언제든 계획을 바꿀 수 있어서 자유 여행이 좋아요."
+    ]
+   ],
+   "task": {
+    "q": "How is the way you travel now different from the way you traveled in the past?",
+    "qko": "지금 여행하는 방식은 예전과 어떻게 다른가요?",
+    "template": "In the past, I used to {예전 여행 방식}. Back then, {그때 모습}. These days, I {지금 방식}. For example, {예시}. I prefer {선호} because {이유}. The only problem is {단점}.",
+    "sample": "In the past, I used to go on package tours with my family. Back then, a guide planned everything, and we just followed the schedule. These days, I plan my trips on my own. For example, last spring I booked a flight and a small hotel in Osaka with an app. I prefer traveling freely because I can change my plans anytime. The only problem is that planning takes a lot of time."
+   }
+  },
+  {
+   "id": "ih-06",
+   "title": "IH 비교 콤보",
+   "goal": "예전-계기-지금-생각을 한 번에 길게 말하기",
+   "words": [
+    [
+     "first of all",
+     "우선"
+    ],
+    [
+     "on the other hand",
+     "반면에"
+    ],
+    [
+     "as a result",
+     "그 결과"
+    ],
+    [
+     "for example",
+     "예를 들어"
+    ],
+    [
+     "personally",
+     "개인적으로"
+    ],
+    [
+     "overall",
+     "전반적으로"
+    ],
+    [
+     "difference",
+     "차이"
+    ],
+    [
+     "similar",
+     "비슷한"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "First of all, the biggest difference is the price.",
+     "ko": "우선 가장 큰 차이는 가격이에요.",
+     "tip": "First of all로 첫 논점을 열어요."
+    },
+    {
+     "en": "On the other hand, the quality is better now.",
+     "ko": "반면에 지금은 품질이 더 좋아요.",
+     "tip": "On the other hand = 반면에"
+    },
+    {
+     "en": "As a result, I go there less often.",
+     "ko": "그 결과 거기 덜 가요.",
+     "tip": "As a result = 그 결과"
+    },
+    {
+     "en": "Overall, I think the change is positive.",
+     "ko": "전반적으로 그 변화는 좋다고 생각해요.",
+     "tip": "Overall로 마무리"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Compare cafes now and ten years ago.",
+     "지금 카페와 10년 전 카페를 비교해 주세요."
+    ],
+    [
+     "B",
+     "First of all, the biggest difference is the price. Coffee used to be much cheaper.",
+     "우선 가장 큰 차이는 가격이에요. 커피가 훨씬 쌌어요."
+    ],
+    [
+     "A",
+     "Anything else?",
+     "또 있어요?"
+    ],
+    [
+     "B",
+     "On the other hand, cafes are much nicer now. As a result, people stay longer to study or work.",
+     "반면에 지금 카페는 훨씬 좋아요. 그래서 사람들이 공부하거나 일하려고 오래 있어요."
+    ],
+    [
+     "A",
+     "What do you think about it?",
+     "어떻게 생각해요?"
+    ],
+    [
+     "B",
+     "Overall, I think the change is positive, but it's a little expensive.",
+     "전반적으로 좋은 변화지만 좀 비싸요."
+    ]
+   ],
+   "task": {
+    "q": "Pick something in your country, like cafes or shopping. Compare it now and in the past, and give your opinion.",
+    "qko": "카페나 쇼핑처럼 한 가지를 골라 지금과 예전을 비교하고 의견을 말해 주세요.",
+    "template": "Let me talk about {주제}. First of all, {첫 번째 차이}. In the past, {예전 모습}. On the other hand, nowadays {지금 모습}. For example, {예시}. As a result, {결과}. Overall, I think {의견} because {이유}.",
+    "sample": "Let me talk about shopping in Korea. First of all, the biggest difference is where people shop. In the past, my parents used to go to the traditional market every weekend. On the other hand, nowadays most people order things online. For example, I ordered groceries last night, and they arrived this morning. As a result, many small shops have closed. Overall, I think online shopping is convenient, but I feel sorry for the small shop owners."
+   }
+  }
+ ]
+}

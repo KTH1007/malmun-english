@@ -1,0 +1,599 @@
+{
+ "id": "ih-s8",
+ "units": [
+  {
+   "id": "ih-07",
+   "title": "돌발: 재활용",
+   "goal": "익숙하지 않은 주제도 내 경험으로 풀어 말하기",
+   "words": [
+    [
+     "recycle",
+     "재활용하다"
+    ],
+    [
+     "separate",
+     "분리하다"
+    ],
+    [
+     "plastic",
+     "플라스틱"
+    ],
+    [
+     "trash",
+     "쓰레기"
+    ],
+    [
+     "rule",
+     "규칙"
+    ],
+    [
+     "strict",
+     "엄격한"
+    ],
+    [
+     "honestly",
+     "솔직히"
+    ],
+    [
+     "environment",
+     "환경"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "Honestly, I don't think about it much, but...",
+     "ko": "솔직히 많이 생각해 보진 않았지만...",
+     "tip": "모르는 주제는 솔직하게 시작해도 돼요."
+    },
+    {
+     "en": "In Korea, we have to separate our trash.",
+     "ko": "한국에서는 쓰레기를 분리해야 해요.",
+     "tip": "have to = ~해야 해요"
+    },
+    {
+     "en": "The rules are pretty strict.",
+     "ko": "규칙이 꽤 엄격해요.",
+     "tip": "pretty = 꽤"
+    },
+    {
+     "en": "Once, I forgot to separate the plastic.",
+     "ko": "한번은 플라스틱 분리하는 걸 깜빡했어요.",
+     "tip": "Once로 짧은 경험을 붙여요."
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Tell me about recycling in your country.",
+     "당신 나라의 재활용에 대해 말해 주세요."
+    ],
+    [
+     "B",
+     "Honestly, I don't think about it much, but in Korea we have to separate our trash.",
+     "솔직히 많이 생각해 보진 않았지만 한국에서는 쓰레기를 분리해야 해요."
+    ],
+    [
+     "A",
+     "How do you do it?",
+     "어떻게 해요?"
+    ],
+    [
+     "B",
+     "We separate plastic, paper, cans, and food waste. The rules are pretty strict.",
+     "플라스틱, 종이, 캔, 음식물을 나눠요. 규칙이 꽤 엄격해요."
+    ],
+    [
+     "A",
+     "Any experience with it?",
+     "관련 경험 있어요?"
+    ],
+    [
+     "B",
+     "Once, I forgot to separate the plastic, and my neighbor told me about it.",
+     "한번은 플라스틱 분리를 깜빡해서 이웃이 말해 줬어요."
+    ]
+   ],
+   "task": {
+    "q": "Describe how people recycle in your country, and tell me about a memorable experience related to recycling.",
+    "qko": "당신 나라의 재활용 방식과 기억나는 관련 경험을 말해 주세요.",
+    "template": "Honestly, I don't think about it much, but {일반 사실}. In Korea, we have to {규칙}. For example, {예시}. The rules are {느낌}. Once, {관련 경험, 과거형}. Since then, {변한 점}.",
+    "sample": "Honestly, I don't think about recycling much, but it is a big part of daily life in Korea. In Korea, we have to separate plastic, paper, cans, and food waste. For example, in my apartment, we can only throw out recycling on Wednesday evenings. The rules are pretty strict. Once, I put a plastic bag in the wrong bin, and the security guard asked me to take it back. Since then, I check the labels more carefully."
+   }
+  },
+  {
+   "id": "ih-08",
+   "title": "돌발: 은행과 생활 서비스",
+   "goal": "자주 안 쓰는 장소도 묘사하고 경험 말하기",
+   "words": [
+    [
+     "bank",
+     "은행"
+    ],
+    [
+     "branch",
+     "지점"
+    ],
+    [
+     "account",
+     "계좌"
+    ],
+    [
+     "line",
+     "줄"
+    ],
+    [
+     "wait",
+     "기다리다"
+    ],
+    [
+     "app",
+     "앱"
+    ],
+    [
+     "visit",
+     "방문하다"
+    ],
+    [
+     "anymore",
+     "더 이상"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "I rarely go to the bank anymore.",
+     "ko": "이제는 은행에 거의 안 가요.",
+     "tip": "rarely = 거의 ~하지 않다, anymore는 끝에"
+    },
+    {
+     "en": "I do most things on the app.",
+     "ko": "대부분 앱으로 해요.",
+     "tip": "do things on the app"
+    },
+    {
+     "en": "The last time I visited a branch was last year.",
+     "ko": "마지막으로 지점에 간 건 작년이었어요.",
+     "tip": "The last time I + 과거 was ~"
+    },
+    {
+     "en": "I had to wait in line for thirty minutes.",
+     "ko": "30분 동안 줄을 서야 했어요.",
+     "tip": "had to = ~해야 했다"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Tell me about the banks in your country.",
+     "당신 나라의 은행에 대해 말해 주세요."
+    ],
+    [
+     "B",
+     "Honestly, I rarely go to the bank anymore. I do most things on the app.",
+     "솔직히 이제 은행에 거의 안 가요. 대부분 앱으로 해요."
+    ],
+    [
+     "A",
+     "When did you last visit one?",
+     "마지막으로 언제 갔어요?"
+    ],
+    [
+     "B",
+     "The last time I visited a branch was last year, to open a new account.",
+     "마지막으로 간 건 작년에 새 계좌 만들 때였어요."
+    ],
+    [
+     "A",
+     "How was it?",
+     "어땠어요?"
+    ],
+    [
+     "B",
+     "I had to wait in line for thirty minutes, but the staff was very kind.",
+     "30분 줄 서야 했지만 직원이 아주 친절했어요."
+    ]
+   ],
+   "task": {
+    "q": "Tell me about the banks in your country and the last time you visited one.",
+    "qko": "당신 나라의 은행과 마지막으로 은행에 갔던 일을 말해 주세요.",
+    "template": "Honestly, I rarely {잘 안 하는 일}. These days, I {요즘 방식}. The last time I {마지막 방문} was {언제}. I went there to {목적}. I had to {겪은 일}. It was {느낌}, but {좋았던 점}.",
+    "sample": "Honestly, I rarely go to the bank anymore. These days, I send money and pay bills with an app on my phone. The last time I visited a branch was last year. I went there to open a new account for my salary. I had to wait in line for about thirty minutes because it was lunch time. It was a bit boring, but the staff explained everything very kindly."
+   }
+  },
+  {
+   "id": "ih-09",
+   "title": "돌발: 건강과 음식",
+   "goal": "건강 습관과 바꾼 점 이유 들어 말하기",
+   "words": [
+    [
+     "healthy",
+     "건강한"
+    ],
+    [
+     "diet",
+     "식단"
+    ],
+    [
+     "vegetables",
+     "채소"
+    ],
+    [
+     "skip",
+     "거르다"
+    ],
+    [
+     "meal",
+     "식사"
+    ],
+    [
+     "habit",
+     "습관"
+    ],
+    [
+     "try to",
+     "~하려고 노력하다"
+    ],
+    [
+     "energy",
+     "에너지"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "I try to eat more vegetables these days.",
+     "ko": "요즘 채소를 더 먹으려고 해요.",
+     "tip": "try to + 동사 = ~하려고 노력해요"
+    },
+    {
+     "en": "I used to skip breakfast all the time.",
+     "ko": "예전엔 아침을 늘 걸렀어요.",
+     "tip": "skip = 거르다"
+    },
+    {
+     "en": "It became a good habit.",
+     "ko": "좋은 습관이 됐어요.",
+     "tip": "became a habit"
+    },
+    {
+     "en": "I have more energy in the morning.",
+     "ko": "아침에 더 힘이 나요.",
+     "tip": "결과를 말할 때"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "What do you do to stay healthy?",
+     "건강을 위해 뭘 하세요?"
+    ],
+    [
+     "B",
+     "I try to eat more vegetables and drink a lot of water.",
+     "채소를 더 먹고 물을 많이 마시려고 해요."
+    ],
+    [
+     "A",
+     "Have you always done that?",
+     "늘 그렇게 했어요?"
+    ],
+    [
+     "B",
+     "No. I used to skip breakfast all the time and eat fast food.",
+     "아니요. 예전엔 아침을 늘 거르고 패스트푸드를 먹었어요."
+    ],
+    [
+     "A",
+     "What changed?",
+     "뭐가 바뀌었어요?"
+    ],
+    [
+     "B",
+     "I felt tired, so I changed my diet. Now it's a good habit, and I have more energy.",
+     "피곤해서 식단을 바꿨어요. 이제 좋은 습관이 됐고 힘이 더 나요."
+    ]
+   ],
+   "task": {
+    "q": "What do you do to stay healthy? How have your habits changed?",
+    "qko": "건강을 위해 뭘 하나요? 습관이 어떻게 바뀌었나요?",
+    "template": "To stay healthy, I try to {노력하는 일}. I used to {예전 습관}. But {계기}. So I started {바꾼 일}. Now, {결과}. It's not easy, but {마무리}.",
+    "sample": "To stay healthy, I try to eat more vegetables and walk at least thirty minutes a day. I used to skip breakfast and eat instant noodles late at night. But last year, I felt tired all the time, and my health check results were not good. So I started making simple salads and going to bed earlier. Now, I have more energy in the morning. It's not easy, but it became a good habit."
+   }
+  },
+  {
+   "id": "ih-10",
+   "title": "돌발: 교통",
+   "goal": "교통수단 묘사와 문제 상황 이야기하기",
+   "words": [
+    [
+     "public transportation",
+     "대중교통"
+    ],
+    [
+     "subway",
+     "지하철"
+    ],
+    [
+     "traffic jam",
+     "교통 체증"
+    ],
+    [
+     "rush hour",
+     "출퇴근 시간"
+    ],
+    [
+     "transfer",
+     "환승하다"
+    ],
+    [
+     "on time",
+     "제시간에"
+    ],
+    [
+     "delayed",
+     "지연된"
+    ],
+    [
+     "commute",
+     "통근"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "Public transportation in Seoul is very convenient.",
+     "ko": "서울 대중교통은 아주 편리해요.",
+     "tip": "주제 문장으로 시작"
+    },
+    {
+     "en": "During rush hour, the subway is packed.",
+     "ko": "출퇴근 시간엔 지하철이 꽉 차요.",
+     "tip": "packed = 꽉 찬"
+    },
+    {
+     "en": "I have to transfer once on my commute.",
+     "ko": "출근길에 한 번 갈아타야 해요.",
+     "tip": "transfer = 갈아타다"
+    },
+    {
+     "en": "One day, the train was delayed, so I was late.",
+     "ko": "하루는 열차가 지연돼서 지각했어요.",
+     "tip": "One day로 사건 시작"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "How do people get around in your city?",
+     "당신 도시 사람들은 어떻게 이동해요?"
+    ],
+    [
+     "B",
+     "Most people use the subway and buses. Public transportation is very convenient.",
+     "대부분 지하철과 버스를 타요. 대중교통이 아주 편해요."
+    ],
+    [
+     "A",
+     "How about your commute?",
+     "출퇴근은 어때요?"
+    ],
+    [
+     "B",
+     "I take the subway and transfer once. During rush hour, it's packed.",
+     "지하철 타고 한 번 갈아타요. 출근 시간엔 꽉 차요."
+    ],
+    [
+     "A",
+     "Any problems?",
+     "문제 있었던 적은요?"
+    ],
+    [
+     "B",
+     "One day, the train was delayed for twenty minutes, so I was late for a meeting.",
+     "하루는 열차가 20분 지연돼서 회의에 늦었어요."
+    ]
+   ],
+   "task": {
+    "q": "Describe the transportation in your city, and tell me about a problem you had while traveling.",
+    "qko": "당신 도시의 교통을 묘사하고 이동 중 겪은 문제를 말해 주세요.",
+    "template": "In my city, most people {주된 교통수단}. It is {특징}. On my commute, I {내 통근}. During rush hour, {출퇴근 시간 모습}. One day, {문제 상황, 과거형}. So I {대처}. After that, {배운 점}.",
+    "sample": "In Seoul, most people use the subway and buses. It is cheap, clean, and very convenient. On my commute, I take line two and transfer once. During rush hour, the subway is packed, so I can't even move. One day, the train stopped for twenty minutes because of a problem with the doors. So I called my team leader and told him I would be late. After that, I always leave home ten minutes earlier."
+   }
+  },
+  {
+   "id": "ih-11",
+   "title": "돌발: 날씨와 계절",
+   "goal": "계절 묘사, 예전과 비교, 좋아하는 이유",
+   "words": [
+    [
+     "season",
+     "계절"
+    ],
+    [
+     "spring",
+     "봄"
+    ],
+    [
+     "humid",
+     "습한"
+    ],
+    [
+     "freezing",
+     "몹시 추운"
+    ],
+    [
+     "fine dust",
+     "미세먼지"
+    ],
+    [
+     "getting",
+     "점점 ~해지다"
+    ],
+    [
+     "climate",
+     "기후"
+    ],
+    [
+     "favorite",
+     "가장 좋아하는"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "Korea has four distinct seasons.",
+     "ko": "한국은 사계절이 뚜렷해요.",
+     "tip": "distinct = 뚜렷한"
+    },
+    {
+     "en": "Summer is hot and humid.",
+     "ko": "여름은 덥고 습해요.",
+     "tip": "날씨 형용사 두 개 연결"
+    },
+    {
+     "en": "Summers are getting hotter every year.",
+     "ko": "여름이 해마다 점점 더 더워져요.",
+     "tip": "be getting + 비교급 = 점점 ~해져요"
+    },
+    {
+     "en": "My favorite season is fall because it's cool and clear.",
+     "ko": "선선하고 맑아서 가을을 제일 좋아해요.",
+     "tip": "favorite + because"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "What is the weather like in your country?",
+     "당신 나라 날씨는 어때요?"
+    ],
+    [
+     "B",
+     "Korea has four distinct seasons. Summer is hot and humid, and winter is freezing.",
+     "사계절이 뚜렷해요. 여름은 덥고 습하고 겨울은 몹시 추워요."
+    ],
+    [
+     "A",
+     "Has it changed?",
+     "변했나요?"
+    ],
+    [
+     "B",
+     "Yes, summers are getting hotter every year, and spring has a lot of fine dust now.",
+     "네, 여름이 해마다 더워지고 봄엔 미세먼지가 많아요."
+    ],
+    [
+     "A",
+     "Which season do you like?",
+     "어느 계절이 좋아요?"
+    ],
+    [
+     "B",
+     "My favorite season is fall because it's cool and clear.",
+     "선선하고 맑아서 가을이 제일 좋아요."
+    ]
+   ],
+   "task": {
+    "q": "Describe the seasons in your country. How has the weather changed compared to when you were young?",
+    "qko": "당신 나라 계절을 묘사하고, 어릴 때와 비교해 날씨가 어떻게 변했는지 말해 주세요.",
+    "template": "In Korea, {계절 특징}. {계절별 묘사}. When I was young, {예전 날씨}. But these days, {요즘 날씨}. I think it's because of {이유}. My favorite season is {계절} because {이유}.",
+    "sample": "In Korea, we have four distinct seasons. Summer is hot and humid, and winter is freezing and dry. When I was young, it snowed a lot, and I made snowmen with my friends every winter. But these days, summers are getting hotter, and there is less snow. I think it's because of climate change. My favorite season is fall because the weather is cool and the mountains are beautiful."
+   }
+  },
+  {
+   "id": "ih-12",
+   "title": "의견과 이유 말하기",
+   "goal": "찬반 의견을 이유 두 개와 예시로 말하기",
+   "words": [
+    [
+     "in my opinion",
+     "제 생각에는"
+    ],
+    [
+     "agree",
+     "동의하다"
+    ],
+    [
+     "disagree",
+     "동의하지 않다"
+    ],
+    [
+     "reason",
+     "이유"
+    ],
+    [
+     "first",
+     "첫째로"
+    ],
+    [
+     "second",
+     "둘째로"
+    ],
+    [
+     "for instance",
+     "예를 들어"
+    ],
+    [
+     "that's why",
+     "그래서"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "In my opinion, working from home is a good idea.",
+     "ko": "제 생각에 재택근무는 좋은 생각이에요.",
+     "tip": "In my opinion으로 의견 시작"
+    },
+    {
+     "en": "There are two reasons.",
+     "ko": "이유가 두 가지 있어요.",
+     "tip": "이유 개수를 먼저 말하면 구조가 생겨요."
+    },
+    {
+     "en": "First, I can save time. Second, I can focus better.",
+     "ko": "첫째, 시간을 아껴요. 둘째, 더 집중할 수 있어요.",
+     "tip": "First, Second로 나열"
+    },
+    {
+     "en": "That's why I agree with it.",
+     "ko": "그래서 저는 동의해요.",
+     "tip": "결론으로 다시 돌아오기"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Do you think working from home is a good idea?",
+     "재택근무가 좋은 생각이라고 생각해요?"
+    ],
+    [
+     "B",
+     "In my opinion, yes. There are two reasons.",
+     "제 생각엔 그래요. 이유가 두 가지 있어요."
+    ],
+    [
+     "A",
+     "What are they?",
+     "뭔데요?"
+    ],
+    [
+     "B",
+     "First, I can save two hours of commuting. Second, I can focus better at home.",
+     "첫째, 통근 2시간을 아껴요. 둘째, 집에서 더 집중돼요."
+    ],
+    [
+     "A",
+     "Any downside?",
+     "단점은요?"
+    ],
+    [
+     "B",
+     "For instance, I feel lonely sometimes. But overall, that's why I agree with it.",
+     "예를 들어 가끔 외로워요. 그래도 전반적으로 그래서 찬성해요."
+    ]
+   ],
+   "task": {
+    "q": "Some people think everyone should learn to cook. Do you agree? Give reasons and examples.",
+    "qko": "모두가 요리를 배워야 한다는 의견에 동의하나요? 이유와 예시를 들어 주세요.",
+    "template": "In my opinion, {의견}. There are two reasons. First, {이유 1}. Second, {이유 2}. For instance, {예시, 과거 경험}. Of course, {반대 의견 인정}. But that's why I {agree/disagree}.",
+    "sample": "In my opinion, everyone should learn to cook at least a few simple dishes. There are two reasons. First, home cooking is healthier and cheaper than eating out. Second, cooking is a useful skill when you live alone. For instance, when I moved out last year, I ate delivery food every day and spent too much money. Of course, some people are too busy to cook. But that's why I agree that basic cooking is important."
+   }
+  }
+ ]
+}

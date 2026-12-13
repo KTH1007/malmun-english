@@ -1,0 +1,119 @@
+{
+  "id": "im3-s4",
+  "units": [
+    {
+      "id": "im3-19", "title": "음악 듣기", "goal": "좋아하는 음악과 듣는 때 말하기",
+      "words": [["listen to","~을 듣다"],["song","노래"],["singer","가수"],["kind","종류"],["earphones","이어폰"],["when","~할 때"],["feel","느끼다"],["ballad","발라드"]],
+      "patterns": [
+        {"en":"I listen to music every day.","ko":"저는 매일 음악을 들어요.","tip":"listen 다음에는 to를 붙여요."},
+        {"en":"I like K-pop and ballads.","ko":"케이팝과 발라드를 좋아해요.","tip":"A and B로 두 가지를 말해요."},
+        {"en":"I listen to music when I go to work.","ko":"출근할 때 음악을 들어요.","tip":"when + 문장 = ~할 때"},
+        {"en":"Music makes me feel good.","ko":"음악은 기분을 좋게 해 줘요.","tip":"make me feel + 형용사 = 나를 ~하게 느끼게 해요"}
+      ],
+      "dialog": [
+        ["A","What kind of music do you like?","어떤 음악 좋아해요?"],
+        ["B","I like K-pop and ballads.","케이팝과 발라드를 좋아해요."],
+        ["A","When do you listen to music?","언제 음악 들어요?"],
+        ["B","I listen to music when I go to work.","출근할 때 들어요."],
+        ["A","Why do you like music?","음악을 왜 좋아해요?"],
+        ["B","Because music makes me feel good.","음악이 기분을 좋게 해 주니까요."]
+      ],
+      "task": {"q":"You indicated that you like listening to music. What kind of music do you like, and when do you listen to it?","qko":"음악 듣기를 좋아한다고 했어요. 어떤 음악을 좋아하고 언제 들어요?","template":"I like {장르, 예: K-pop} music. My favorite singer is {가수}. I usually listen to music when I {언제, 예: go to work}. Music makes me feel {기분, 예: happy}.","sample":"I like K-pop music. My favorite singer is IU. I usually listen to music when I go to work. Music makes me feel happy."}
+    },
+    {
+      "id": "im3-20", "title": "영화 보기", "goal": "좋아하는 영화 장르와 보는 방법 말하기",
+      "words": [["watch","보다"],["movie theater","영화관"],["action","액션"],["comedy","코미디"],["popcorn","팝콘"],["actor","배우"],["story","줄거리, 이야기"],["exciting","신나는"]],
+      "patterns": [
+        {"en":"I like action movies.","ko":"저는 액션 영화를 좋아해요.","tip":"장르 + movies"},
+        {"en":"I usually watch movies on weekends.","ko":"저는 보통 주말에 영화를 봐요.","tip":"on weekends = 주말에"},
+        {"en":"I go to the movie theater with my friends.","ko":"친구들과 영화관에 가요.","tip":"with + 사람 = ~와 함께"},
+        {"en":"The story was exciting.","ko":"줄거리가 흥미진진했어요.","tip":"was는 is의 과거형이에요."}
+      ],
+      "dialog": [
+        ["A","What kind of movies do you like?","어떤 영화 좋아해요?"],
+        ["B","I like action movies and comedies.","액션 영화랑 코미디 좋아해요."],
+        ["A","Where do you watch movies?","어디서 영화 봐요?"],
+        ["B","I usually watch movies at home.","보통 집에서 봐요."],
+        ["A","Who do you watch movies with?","누구랑 봐요?"],
+        ["B","I watch them with my friends.","친구들이랑 봐요."]
+      ],
+      "task": {"q":"What kind of movies do you like? Where and with whom do you watch them?","qko":"어떤 영화를 좋아하고, 어디서 누구와 봐요?","template":"I like {장르, 예: action} movies. I usually watch movies {장소, 예: at home}. I watch them with {누구와, 예: my friends}. My favorite movie is {영화 제목}.","sample":"I like action movies. I usually watch movies at home. I watch them with my friends. My favorite movie is Iron Man."}
+    },
+    {
+      "id": "im3-21", "title": "공원 가기", "goal": "공원 모습과 거기서 하는 일 말하기",
+      "words": [["park","공원"],["take a walk","산책하다"],["bench","벤치"],["tree","나무"],["fresh air","맑은 공기"],["trail","산책로"],["peaceful","평화로운"],["for","~동안"]],
+      "patterns": [
+        {"en":"I go to the park near my house.","ko":"집 근처 공원에 가요.","tip":"go to the + 장소"},
+        {"en":"I take a walk for 30 minutes.","ko":"30분 동안 산책해요.","tip":"for + 시간 = ~동안"},
+        {"en":"There are many trees and benches.","ko":"나무와 벤치가 많아요.","tip":"many + 복수 명사"},
+        {"en":"I feel peaceful there.","ko":"거기 있으면 마음이 편해요.","tip":"I feel + 형용사"}
+      ],
+      "dialog": [
+        ["A","How often do you go to the park?","공원에 얼마나 자주 가요?"],
+        ["B","I go to the park twice a week.","일주일에 두 번 가요."],
+        ["A","What do you do there?","거기서 뭐 해요?"],
+        ["B","I take a walk and get some fresh air.","산책하고 바람을 쐬어요."],
+        ["A","What does the park look like?","공원은 어떻게 생겼어요?"],
+        ["B","It's big. There are many trees.","커요. 나무가 많아요."]
+      ],
+      "task": {"q":"Tell me about the park you often go to.","qko":"자주 가는 공원에 대해 말해 주세요.","template":"I go to {공원, 예: the park near my house} {빈도, 예: twice a week}. It is {공원 모습, 예: big and quiet}. There are many {보이는 것, 예: trees}. I {공원에서 하는 일, 예: take a walk} there. I feel {기분, 예: peaceful}.","sample":"I go to the park near my house twice a week. It is big and quiet. There are many trees. I take a walk there. I feel peaceful."}
+    },
+    {
+      "id": "im3-22", "title": "조깅과 운동", "goal": "운동 루틴을 before, after로 말하기",
+      "words": [["jog","조깅하다"],["run","달리다"],["exercise","운동하다"],["stretch","스트레칭하다"],["healthy","건강한"],["before","~전에"],["after","~후에"],["about","약, 대략"]],
+      "patterns": [
+        {"en":"I jog in the morning.","ko":"저는 아침에 조깅해요.","tip":"in the morning = 아침에"},
+        {"en":"Before I jog, I stretch.","ko":"조깅 전에 스트레칭해요.","tip":"Before + 문장 = ~하기 전에"},
+        {"en":"I run for about 30 minutes.","ko":"약 30분 동안 뛰어요.","tip":"about = 약"},
+        {"en":"Exercise keeps me healthy.","ko":"운동은 저를 건강하게 해 줘요.","tip":"keep me + 형용사 = 나를 ~하게 유지해 줘요"}
+      ],
+      "dialog": [
+        ["A","When do you jog?","언제 조깅해요?"],
+        ["B","I jog early in the morning.","아침 일찍 해요."],
+        ["A","What do you do before you jog?","조깅 전에 뭐 해요?"],
+        ["B","I stretch for 5 minutes.","5분 동안 스트레칭해요."],
+        ["A","How long do you run?","얼마나 오래 뛰어요?"],
+        ["B","I run for about 30 minutes.","약 30분 뛰어요."]
+      ],
+      "task": {"q":"Tell me about your exercise routine.","qko":"운동 루틴을 말해 주세요.","template":"I {운동, 예: jog} {언제, 예: in the evening}. Before I {운동}, I {준비, 예: stretch}. I {운동} for about {시간, 예: 30 minutes}. After that, I feel {기분, 예: great}.","sample":"I jog in the evening. Before I jog, I stretch. I jog for about 30 minutes. After that, I feel great."}
+    },
+    {
+      "id": "im3-23", "title": "국내 여행", "goal": "여행지, 교통, 하는 일 말하기",
+      "words": [["travel","여행하다"],["trip","여행"],["beach","해변"],["mountain","산"],["train","기차"],["take","타다"],["famous","유명한"],["seafood","해산물"]],
+      "patterns": [
+        {"en":"I like to travel in Korea.","ko":"저는 국내 여행을 좋아해요.","tip":"like to + 동사 = ~하는 걸 좋아해요"},
+        {"en":"I usually go to the beach in summer.","ko":"여름에는 보통 바다에 가요.","tip":"in summer = 여름에"},
+        {"en":"I take the KTX to Busan.","ko":"부산까지 KTX를 타요.","tip":"take + 교통수단 = ~을 타다"},
+        {"en":"Busan is famous for its beaches.","ko":"부산은 해변으로 유명해요.","tip":"be famous for = ~로 유명하다"}
+      ],
+      "dialog": [
+        ["A","Where do you like to travel?","어디로 여행 가는 걸 좋아해요?"],
+        ["B","I like to go to Busan.","부산 가는 걸 좋아해요."],
+        ["A","How do you get there?","거기까지 어떻게 가요?"],
+        ["B","I take the KTX. It's fast.","KTX를 타요. 빨라요."],
+        ["A","What do you do there?","거기서 뭐 해요?"],
+        ["B","I walk on the beach and eat seafood.","해변을 걷고 해산물을 먹어요."]
+      ],
+      "task": {"q":"Where do you like to travel in your country?","qko":"국내에서 어디로 여행 가는 걸 좋아해요?","template":"I like to travel to {장소, 예: Busan}. I usually go there in {계절}. I take {교통수단, 예: the KTX}. There, I {하는 일}. It is famous for {유명한 것}.","sample":"I like to travel to Busan. I usually go there in summer. I take the KTX. There, I walk on the beach. It is famous for its beaches."}
+    },
+    {
+      "id": "im3-24", "title": "집에서 쉬기", "goal": "한가할 때 하는 일과 그 이유 말하기",
+      "words": [["rest","쉬다"],["stay home","집에 있다"],["video","영상"],["play games","게임하다"],["take a nap","낮잠 자다"],["snack","간식"],["free","한가한"],["help","돕다"]],
+      "patterns": [
+        {"en":"I like to stay home on weekends.","ko":"주말엔 집에 있는 걸 좋아해요.","tip":"on weekends = 주말에"},
+        {"en":"I watch YouTube videos.","ko":"유튜브 영상을 봐요.","tip":"watch + 영상"},
+        {"en":"Sometimes I take a nap.","ko":"가끔 낮잠을 자요.","tip":"Sometimes는 문장 맨 앞에도 쓸 수 있어요."},
+        {"en":"It helps me relax.","ko":"쉬는 데 도움이 돼요.","tip":"help me + 동사 = 내가 ~하게 도와줘요"}
+      ],
+      "dialog": [
+        ["A","What do you do when you're free?","한가할 때 뭐 해요?"],
+        ["B","I usually stay home and rest.","보통 집에서 쉬어요."],
+        ["A","What do you do at home?","집에서 뭐 해요?"],
+        ["B","I watch YouTube videos and play games.","유튜브를 보고 게임을 해요."],
+        ["A","Why do you like that?","그게 왜 좋아요?"],
+        ["B","Because it helps me relax.","쉬는 데 도움이 되니까요."]
+      ],
+      "task": {"q":"What do you do when you have free time at home?","qko":"집에서 한가할 때 뭐 해요?","template":"When I'm free, I {한가할 때 하는 일, 예: stay home}. I usually watch {보는 것, 예: YouTube videos}. Sometimes I {가끔 하는 일, 예: take a nap}. It helps me {효과, 예: relax}.","sample":"When I'm free, I stay home. I usually watch YouTube videos. Sometimes I take a nap. It helps me relax."}
+    }
+  ]
+}

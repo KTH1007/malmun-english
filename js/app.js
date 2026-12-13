@@ -1,0 +1,205 @@
+// 앱 조립: 환경에 맞는 부품(음성, 마이크, AI, 저장)을 골라 끼우고 화면을 연결한다.
+import { env } from "./platform/env.js";
+import { BrowserSpeaker, ClaudeSpeaker } from "./platform/speaker.js";
+import { BrowserListener, ClaudeListener } from "./platform/listener.js";
+import { MicRecorder, RecordingStore } from "./platform/recorder.js";
+import { ClaudeTutor, NoTutor } from "./platform/tutor.js";
+import { DbRemote, NoRemote } from "./platform/remote.js";
+import { ProgressStore } from "./platform/store.js";
+import { Notifier } from "./platform/notifier.js";
+import { capability } from "./platform/env.js";
+import { ContentRepository } from "./core/content.js";
+import { ymd } from "./core/dates.js";
+import * as G from "./core/game.js";
+import { h, icon, clear, toast, celebrate, mascot, ring } from "./ui/dom.js";
+import { homeView, checkpointView } from "./ui/views/home.js";
+import { unitView } from "./ui/views/unit.js";
+import { practiceView, reviewView, listenView, roleplayListView, roleplayView, k2eView, dailyView } from "./ui/views/practice.js";
+import { mockView } from "./ui/views/mock.js";
+import { profileView, recordingsView } from "./ui/views/personal.js";
+import { meView } from "./ui/views/me.js";
+import { startView, placementView } from "./ui/views/start.js";
+import { attachWordPop } from "./ui/wordpop.js";
+import { Glossary } from "./core/gloss.js";
+import { currentTrack, chooseTrack, nextUnit } from "./core/progress.js";
+import { dailyExpression } from "./core/opic.js";
+
+const ROUTES = [
+  [/^(home)?$/, homeView, "learn"],
+  [/^unit\/([\w-]+)$/, unitView, "learn"],
+  [/^checkpoint\/([\w-]+)$/, checkpointView, "learn"],
+  [/^practice$/, practiceView, "practice"],
+  [/^review$/, reviewView, "practice"],
+  [/^listen$/, listenView, "practice"],
+  [/^roleplay$/, roleplayListView, "practice"],
+  [/^roleplay\/([\w-]+)$/, roleplayView, "practice"],
+  [/^mock$/, mockView, "practice"],
+  [/^k2e$/, k2eView, "practice"],
+  [/^daily$/, dailyView, "practice"],
+  [/^profile$/, profileView, "practice"],
+  [/^recordings$/, recordingsView, "practice"],
+  [/^me$/, meView, "me"],
+  [/^start$/, startView, "start"],
+  [/^placement\/([\w-]+)$/, placementView, "start"]
+];
+
+export class App {
+  constructor(root) {
+    this.root = root;
+    this.env = env;
+    const browserSpeaker = new BrowserSpeaker();
+    const browserListener = new BrowserListener();
+    this.speaker = env.hasClaude ? new ClaudeSpeaker(browserSpeaker) : browserSpeaker;
+    this.listener = env.hasClaude ? new ClaudeListener(browserListener) : browserListener;
+    this.recorder = env.artifact ? { available: () => false, recording: () => false } : new MicRecorder();
+    this.recStore = new RecordingStore();
+    this.tutor = env.hasClaude ? new ClaudeTutor() : new NoTutor();
+    this.store = new ProgressStore(env.hasClaude ? new DbRemote() : new NoRemote());
+    this.notifier = new Notifier(null);
+    this.content = new ContentRepository(p => fetch(p, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(`${p} ${r.status}`); return r.json(); }));
+    this.cleanup = null;
+  }
+
+  today() { return ymd(); }
+  say(text, rate = 1) { return this.speaker.speak(text, { rate: rate * (this.store.state.settings.rate || 1) }); }
+  go(hash) { if (location.hash.slice(1) === hash) this.render(); else location.hash = hash; }
+
+  async boot() {
+    this.shell();
+    this.view.append(h("div", { class: "loading" }, mascot("happy", 80), h("p", null, "수업을 준비하고 있어요")));
+    try {
+      const idx = await this.content.index();
+      this.index = idx;
+      this.track = await this.content.track(currentTrack(this.store.state));
+      const [roleplays, mock, daily, glossary] = await Promise.all(["roleplays", "mock", "daily", "glossary"].map(n => this.content.extra(n)));
+      this.extras = { roleplays, mock, daily };
+      this.glossaryBase = glossary || {};
+      await this.buildGlossary();
+    } catch (e) {
+      clear(this.view).append(h("div", { class: "card center" }, mascot("sad", 80), h("h2", null, "수업 자료를 못 불러왔어요"), h("p", { class: "muted" }, "인터넷 연결을 확인하고 다시 열어 주세요."), h("button", { class: "btn primary", onclick: () => location.reload() }, "다시 시도")));
+      return;
+    }
+    // 보호권: 어제를 놓쳤으면 자동으로 지킨다
+    const used = this.store.update(s => G.applyFreeze(s, this.today()));
+    if (used) setTimeout(() => celebrate({ title: "보호권이 연속 기록을 지켰어요", sub: "어제 하루 빠졌지만 기록은 그대로예요. 오늘 이어 가요.", ic: "shield", confetti: false }), 600);
+    this.store.on(() => { this.paintTop(); if (this.routeName === "learn-home" || this.routeName === "me") this.render(); });
+    if (env.hasClaude) { this.store.connect(); ["dictation", "tts", "sample"].forEach(n => capability(n)); }
+    window.addEventListener("hashchange", () => this.render());
+    attachWordPop(this, this.view);
+    if (!this.store.state.settings.onboarded && !/^#(start|placement)/.test(location.hash)) location.replace("#start");
+    this.render();
+    this.registerSw();
+  }
+
+  // 단어 뜻은 가장 큰 코스(AL)의 모든 과에서 모은다. 목표가 낮아도 뜻은 다 보여 준다.
+  async buildGlossary() {
+    let units = Object.values(this.track.unitsById);
+    try { const all = await this.content.track("opic-al"); units = Object.values(all.unitsById); } catch {}
+    this.glossary = new Glossary({ units, daily: (this.extras.daily && this.extras.daily.items) || [], base: this.glossaryBase });
+  }
+  // 목표(코스) 바꾸기: 과 id로 진도를 저장하므로 바꿔도 끝낸 과는 그대로 남는다.
+  async setTrack(trackId) {
+    const tr = await this.content.track(trackId);
+    this.store.update(s => chooseTrack(s, tr.id));
+    this.track = tr;
+    this.updateNotifyPayload();
+    return tr;
+  }
+
+  shell() {
+    clear(this.root);
+    this.top = h("header", { class: "topbar" });
+    this.view = h("main", { class: "view", id: "view", tabindex: "-1" });
+    const tab = (id, hash, ic, label) => h("a", { class: "tab", href: "#" + hash, "data-tab": id }, icon(ic), h("span", null, label));
+    this.nav = h("nav", { class: "tabbar", "aria-label": "메뉴" }, tab("learn", "home", "map", "학습"), tab("practice", "practice", "dumbbell", "연습"), tab("me", "me", "user", "나"));
+    this.root.append(this.top, this.view, this.nav);
+    this.paintTop();
+  }
+
+  paintTop() {
+    const s = this.store.state, t = this.today();
+    const st = G.streak(s, t), xp = G.todayXp(s, t), goal = s.settings.goal || 50;
+    const lv = G.levelOf(G.totalXp(s));
+    clear(this.top).append(
+      h("a", { class: "brand", href: "#home", "aria-label": "말문 처음으로" }, mascot("happy", 30), h("span", null, "말문")),
+      h("div", { class: "stats" },
+        h("span", { class: `stat flame ${G.goalMet(s, t) ? "lit" : ""}`, title: "연속 학습일" }, icon("flame", "ic sm"), st),
+        h("span", { class: "stat shield", title: "보호권" }, icon("shield", "ic sm"), s.freezes),
+        h("span", { class: "stat xp", title: `오늘 경험치 ${xp}/${goal}` }, ring(xp, goal, 26, 4), h("b", null, xp)),
+        h("span", { class: "stat lv", title: G.levelTitle(lv.level) }, "Lv." + lv.level)));
+  }
+
+  render() {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    if (this.cleanup) { try { this.cleanup(); } catch {} this.cleanup = null; }
+    this.speaker.stop();
+    let route = ROUTES.find(r => r[0].test(hash)) || ROUTES[0];
+    const m = hash.match(route[0]) || [];
+    this.routeName = route[2] === "learn" && route[1] === homeView ? "learn-home" : route[2];
+    this.nav.querySelectorAll(".tab").forEach(a => a.classList.toggle("on", a.dataset.tab === route[2]));
+    document.body.classList.toggle("onboarding", route[2] === "start");
+    clear(this.view);
+    try {
+      const out = route[1](this, ...m.slice(1));
+      const el = out && out.el ? out.el : out;
+      if (out && out.cleanup) this.cleanup = out.cleanup;
+      this.view.append(el);
+    } catch (e) {
+      console.error(e);
+      this.view.append(h("div", { class: "card center" }, mascot("sad", 72), h("h2", null, "화면을 그리다 문제가 생겼어요"), h("p", { class: "muted small" }, String(e && e.message || e)), h("a", { class: "btn primary", href: "#home" }, "처음으로")));
+    }
+    window.scrollTo(0, 0);
+    this.paintTop();
+  }
+
+  // 경험치 주기 + 목표 달성, 레벨업, 보호권, 배지 축하
+  award(amount, why) {
+    if (!amount) return;
+    const t = this.today();
+    const ev = this.store.update(s => G.addXp(s, amount, t));
+    toast(`+${amount} XP${why ? "  " + why : ""}`, "xp", 1600);
+    if (ev.goalJustMet) celebrate({ title: "오늘 목표 달성!", sub: `연속 ${G.streak(this.store.state, t)}일째예요. 내일도 만나요.`, mood: "wow" });
+    if (ev.freezeEarned) celebrate({ title: "보호권 1개를 받았어요", sub: "하루를 놓쳐도 연속 기록을 지켜 줘요.", ic: "shield", confetti: false });
+    if (ev.levelUp) celebrate({ title: `레벨 ${ev.levelUp}!`, sub: G.levelTitle(ev.levelUp) + " 칭호를 얻었어요." });
+    this.checkBadges();
+    this.updateNotifyPayload();
+  }
+  checkBadges() {
+    const fresh = this.store.update(s => G.checkBadges(s, { trackId: this.track.id, stages: this.track.stages, today: this.today() }));
+    fresh.forEach(b => celebrate({ title: `배지: ${b.title}`, sub: b.desc, ic: "trophy" }));
+  }
+  bump(stat, n = 1) { this.store.update(s => { s.stats[stat] = (s.stats[stat] || 0) + n; }); this.checkBadges(); }
+
+  notifyPayload() {
+    const next = nextUnit(this.store.state, this.track.order);
+    const u = next && this.track.unitsById[next];
+    const d = dailyExpression(this.extras.daily, this.today());
+    return { title: u ? `오늘의 수업: ${u.title}` : "오늘의 복습", body: `오늘의 표현 ${d.en} (${d.ko})`, url: u ? `#unit/${u.id}` : "#review" };
+  }
+  updateNotifyPayload() {
+    if (!this.track || !this.extras) return;
+    this.notifier.updatePayload(this.notifyPayload());
+  }
+
+  async registerSw() {
+    if (!env.canSw) return;
+    try {
+      const reg = await navigator.serviceWorker.register("sw.js");
+      this.notifier = new Notifier(reg);
+      this.updateNotifyPayload();
+      const showUpdate = w => {
+        const bar = h("div", { class: "update-bar" }, "새 수업과 기능이 준비됐어요", h("button", { class: "btn sm primary", onclick: () => { w.postMessage("skip-waiting"); } }, "업데이트"));
+        document.body.append(bar);
+      };
+      if (reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
+      reg.addEventListener("updatefound", () => {
+        const w = reg.installing;
+        w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) showUpdate(w); });
+      });
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded) { reloaded = true; location.reload(); } });
+      setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+    } catch (e) { console.warn("sw", e); }
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); this.installPrompt = e; });
+  }
+}

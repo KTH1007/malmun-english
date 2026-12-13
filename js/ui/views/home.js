@@ -1,0 +1,109 @@
+// 학습 탭: 오늘의 목표, 이어서 하기, 단계별 길 지도, 건너뛰기 시험
+import { h, icon, mascot, ring, bar, celebrate, toast, clear } from "../dom.js";
+import * as P from "../../core/progress.js";
+import * as G from "../../core/game.js";
+import { counts } from "../../core/srs.js";
+import { dailyExpression } from "../../core/opic.js";
+import { checkpointQuiz } from "../../core/quiz.js";
+import { quizRunner } from "../quiz.js";
+import { XP } from "../../core/game.js";
+
+const STAGE_TONES = ["t1", "t2", "t3", "t4", "t5", "t6"];
+
+export function homeView(app) {
+  const s = app.store.state, t = app.today(), tr = app.track;
+  const next = P.nextUnit(s, tr.order);
+  const nextU = next && tr.unitsById[next];
+  const xp = G.todayXp(s, t), goal = s.settings.goal || 50;
+  const due = counts(s, t).due;
+  const d = dailyExpression(app.extras.daily, t);
+  const doneCount = tr.order.filter(id => P.isDone(s, id)).length;
+  const hour = new Date().getHours();
+  const hello = hour < 11 ? "좋은 아침이에요" : hour < 18 ? "오늘도 한 문장씩" : "오늘 하루도 수고했어요";
+
+  const hero = h("section", { class: "hero card" },
+    h("div", { class: "hero-text" },
+      h("p", { class: "eyebrow" }, hello),
+      h("h1", null, nextU ? `${tr.order.indexOf(next) + 1}과 ${nextU.title}` : "코스를 모두 마쳤어요"),
+      h("p", { class: "muted" }, nextU ? nextU.goal : "모의고사와 복습으로 실력을 굳혀요."),
+      nextU ? h("a", { class: "btn primary big", href: `#unit/${next}` }, icon("play", "ic sm"), s.units[next] && Object.keys(s.units[next].steps).length ? "이어서 하기" : "시작하기")
+        : h("a", { class: "btn primary big", href: "#mock" }, "모의고사 보기")),
+    h("div", { class: "hero-side" }, mascot(G.goalMet(s, t) ? "wow" : "happy", 84),
+      h("div", { class: "goal" }, ring(xp, goal, 64, 8, "goal-ring"), h("div", { class: "goal-num" }, h("b", null, xp), h("span", null, `/${goal}`))),
+      h("span", { class: "small muted" }, G.goalMet(s, t) ? "오늘 목표 완료" : "오늘 목표 XP")));
+
+  const quick = h("div", { class: "quick" },
+    h("a", { class: `qcard ${due ? "hot" : ""}`, href: "#review" }, icon("repeat"), h("b", null, due ? `복습 ${due}개` : "복습"), h("span", null, due ? "틀린 것만 다시" : "오늘 복습 끝")),
+    h("a", { class: "qcard daily", href: "#daily" }, icon("sparkle"), h("b", null, d.en), h("span", null, "오늘의 표현")));
+
+  const head = h("section", { class: "track-head" },
+    h("div", { class: "row between" }, h("h2", null, tr.title), h("span", { class: "pill" }, `${doneCount}/${tr.order.length}과`)),
+    bar(doneCount, tr.order.length, "track-bar"),
+    h("div", { class: "tracks" },
+      h("span", { class: "pill on" }, icon("trophy", "ic xs"), `목표 ${tr.target}`),
+      h("a", { class: "pill link", href: "#start" }, "목표 바꾸기")));
+
+  const path = h("div", { class: "path" });
+  let n = 0;
+  tr.stages.forEach((st, si) => {
+    const prog = P.stageProgress(s, st.unitIds);
+    const canSkip = P.canTakeCheckpoint(s, tr.stages, si) && !prog.cleared && prog.done < st.unitIds.length;
+    path.append(h("section", { class: `stage ${STAGE_TONES[si % 6]}` },
+      h("div", { class: "stage-band" },
+        h("div", null, h("span", { class: "eyebrow" }, `${si + 1}단계`), h("h3", null, st.title), h("p", null, st.desc)),
+        h("div", { class: "stage-meta" },
+          h("span", { class: `badge-chip ${prog.cleared ? "got" : ""}` }, icon("trophy", "ic xs"), st.badge),
+          h("span", { class: "small" }, `${prog.done}/${st.unitIds.length}`))),
+      canSkip ? h("a", { class: "skip-link", href: `#checkpoint/${st.id}` }, icon("bolt", "ic xs"), "이미 아는 단계면 건너뛰기 시험") : null,
+      h("div", { class: "nodes" }, st.unitIds.map(id => {
+        const u = tr.unitsById[id]; const rec = s.units[id] || {};
+        const open = P.isUnlocked(s, tr.order, id), done = P.isDone(s, id), cur = id === next;
+        const i = n++;
+        const cls = `node ${done ? "done" : open ? "open" : "locked"} ${cur ? "current" : ""} z${i % 4}`;
+        const inner = h("span", { class: "node-btn" }, done ? icon("check") : open ? h("b", null, i + 1) : icon("lock", "ic sm"));
+        return h(open ? "a" : "div", { class: cls, href: open ? `#unit/${id}` : null, "aria-label": `${i + 1}과 ${u.title}${done ? " 완료" : open ? "" : " 잠김"}` },
+          cur ? h("span", { class: "node-tip" }, "여기부터") : null,
+          inner,
+          h("span", { class: "node-title" }, u.title),
+          done ? h("span", { class: "stars" }, [1, 2, 3].map(k => icon("star", `ic xs ${k <= (rec.stars || 1) ? "on" : ""}`)), rec.skipped ? h("em", null, "건너뜀") : null) : null);
+      }))));
+  });
+
+  return h("div", { class: "home" }, hero, quick, head, path,
+    h("p", { class: "foot muted small" }, `콘텐츠 ${app.index.contentVersion}`));
+}
+
+// 단계 건너뛰기 시험: 12문제 중 10개 이상 맞히면 그 단계 전체를 끝낸 것으로 친다.
+export function checkpointView(app, stageId) {
+  const tr = app.track, s = app.store.state;
+  const si = tr.stages.findIndex(x => x.id === stageId);
+  const st = tr.stages[si];
+  if (!st) return h("p", null, "없는 단계예요");
+  if (!P.canTakeCheckpoint(s, tr.stages, si)) return h("div", { class: "card center" }, mascot("sad", 72), h("h2", null, "아직 볼 수 없는 시험이에요"), h("p", { class: "muted" }, "앞 단계를 먼저 끝내 주세요."), h("a", { class: "btn primary", href: "#home" }, "돌아가기"));
+  const wrap = h("div", { class: "page" });
+  const units = st.unitIds.map(id => tr.unitsById[id]);
+  const intro = h("div", { class: "card center" },
+    mascot("wow", 84), h("h2", null, `${st.title} 건너뛰기 시험`),
+    h("p", { class: "muted" }, "12문제 중 10개 이상 맞히면 이 단계 6과를 모두 끝낸 것으로 처리해요. 떨어져도 잃는 건 없어요."),
+    h("button", { class: "btn primary big", onclick: () => start() }, "시험 시작"),
+    h("a", { class: "btn ghost", href: "#home" }, "그냥 차례대로 할래요"));
+  wrap.append(h("a", { class: "back", href: "#home" }, icon("back", "ic sm"), "학습"), intro);
+  function start() {
+    const qs = checkpointQuiz(units, tr.allWords, Date.now(), { canListen: app.speaker.available() });
+    clear(wrap).append(h("a", { class: "back", href: "#home" }, icon("back", "ic sm"), "그만하기"),
+      quizRunner(app, qs, { src: `checkpoint:${st.id}`, onFinish: ({ correct, total }) => {
+        const pass = correct >= 10;
+        app.award(correct * XP.checkpointPerQ, "건너뛰기 시험");
+        if (pass) {
+          app.store.update(x => { P.skipStage(x, st.unitIds); G.earnStageFreeze(x, `${tr.id}:${st.id}`); });
+          app.checkBadges();
+          celebrate({ title: `${st.title} 통과!`, sub: "이 단계를 건너뛰었어요. 다음 단계가 열렸어요.", mood: "wow" });
+        }
+        return h("div", { class: "card center" }, mascot(pass ? "wow" : "happy", 84),
+          h("h2", null, pass ? "합격이에요" : `${correct}/12, 조금만 더`),
+          h("p", { class: "muted" }, pass ? "다음 단계로 바로 가요." : "차례대로 배우면 금방 넘을 수 있어요. 틀린 건 복습에 넣어 뒀어요."),
+          h("a", { class: "btn primary", href: "#home" }, "학습으로"));
+      } }));
+  }
+  return wrap;
+}

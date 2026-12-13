@@ -1,0 +1,91 @@
+{
+ "id": "opic-al",
+ "title": "오픽 AL 코스",
+ "level": "AL",
+ "stages": [
+  {
+   "id": "s1",
+   "title": "기초 문장 만들기",
+   "desc": "인사, I am, like, have, 질문",
+   "badge": "첫 문장 메이커",
+   "pack": "packs/im3-s1.json"
+  },
+  {
+   "id": "s2",
+   "title": "나의 하루",
+   "desc": "일과, 시간, 음식, 빈도, 가족, 날씨",
+   "badge": "하루 이야기꾼",
+   "pack": "packs/im3-s2.json"
+  },
+  {
+   "id": "s3",
+   "title": "내 주변 묘사하기",
+   "desc": "자기소개, 집, 방, 동네, 일, 카페",
+   "badge": "묘사 장인",
+   "pack": "packs/im3-s3.json"
+  },
+  {
+   "id": "s4",
+   "title": "취미와 여가",
+   "desc": "음악, 영화, 공원, 운동, 여행, 휴식",
+   "badge": "취미 부자",
+   "pack": "packs/im3-s4.json"
+  },
+  {
+   "id": "s5",
+   "title": "과거 경험 말하기",
+   "desc": "어제, 주말, 여행, 문제, 처음, 비교",
+   "badge": "경험 스토리텔러",
+   "pack": "packs/im3-s5.json"
+  },
+  {
+   "id": "s6",
+   "title": "롤플레이와 실전",
+   "desc": "질문하기, 문제 해결, 돌발, 답변 늘리기, 콤보",
+   "badge": "IM3 도전자",
+   "pack": "packs/im3-s6.json"
+  },
+  {
+   "id": "s7",
+   "title": "예전과 지금 비교",
+   "desc": "used to, 비교급, 변화와 이유",
+   "badge": "변화 해설가",
+   "pack": "packs/ih-s7.json"
+  },
+  {
+   "id": "s8",
+   "title": "돌발 질문과 의견",
+   "desc": "낯선 주제, 이유 두 개, 예시",
+   "badge": "돌발 해결사",
+   "pack": "packs/ih-s8.json"
+  },
+  {
+   "id": "s9",
+   "title": "문제 해결과 긴 이야기",
+   "desc": "롤플레이 대안, 사건 이야기",
+   "badge": "IH 도전자",
+   "pack": "packs/ih-s9.json"
+  },
+  {
+   "id": "s10",
+   "title": "문단으로 말하기",
+   "desc": "구조, 세부, 시제, 연결어",
+   "badge": "문단 건축가",
+   "pack": "packs/al-s10.json"
+  },
+  {
+   "id": "s11",
+   "title": "사회 이슈와 의견",
+   "desc": "장단점, 가정, 반론 다루기",
+   "badge": "토론가",
+   "pack": "packs/al-s11.json"
+  },
+  {
+   "id": "s12",
+   "title": "복잡한 상황과 실전",
+   "desc": "협상, 대안 셋, 긴 콤보",
+   "badge": "AL 도전자",
+   "pack": "packs/al-s12.json"
+  }
+ ]
+}

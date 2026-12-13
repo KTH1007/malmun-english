@@ -1,0 +1,123 @@
+{
+  "id": "im3-s6",
+  "units": [
+    {
+      "id": "im3-31", "title": "질문 3, 4개 하기", "goal": "롤플레이 1번 유형: 전화로 정보 묻기",
+      "words": [["ask","묻다"],["question","질문"],["open","문을 열다"],["close","문을 닫다"],["price","가격"],["reservation","예약"],["first","첫째로"],["second","둘째로"]],
+      "patterns": [
+        {"en":"Hi, I'd like to ask some questions.","ko":"안녕하세요, 몇 가지 여쭤보고 싶어요.","tip":"I'd like to = ~하고 싶어요 (공손한 말)"},
+        {"en":"What time do you open?","ko":"몇 시에 문 열어요?","tip":"What time do you + 동사?"},
+        {"en":"How much is it for one month?","ko":"한 달에 얼마예요?","tip":"How much is it for ~? = ~에 얼마예요?"},
+        {"en":"Can I make a reservation?","ko":"예약할 수 있어요?","tip":"make a reservation = 예약하다"}
+      ],
+      "dialog": [
+        ["A","Hello, this is City Gym.","안녕하세요, 시티 헬스장입니다."],
+        ["B","Hi, I'd like to ask some questions.","안녕하세요, 몇 가지 여쭤보고 싶어요."],
+        ["A","Sure, go ahead.","네, 말씀하세요."],
+        ["B","What time do you open?","몇 시에 문 열어요?"],
+        ["A","We open at 6 a.m.","오전 6시에 열어요."],
+        ["B","How much is it for one month?","한 달에 얼마예요?"],
+        ["A","It's 50,000 won.","5만 원이에요."],
+        ["B","Okay. Thank you for your help.","네. 도와주셔서 감사합니다."]
+      ],
+      "task": {"q":"I'd like to give you a situation. You want to join a new gym. Call the gym and ask three or four questions.","qko":"상황을 드릴게요. 새 헬스장에 등록하려고 해요. 전화해서 질문 서너 개를 하세요.","template":"Hi, I'd like to ask some questions. First, what time do you {물어볼 동사, 예: open}? Second, how much is {가격 물어볼 것, 예: one month}? Third, do you have {있는지 물어볼 것, 예: a shower room}? Thank you for your help.","sample":"Hi, I'd like to ask some questions. First, what time do you open? Second, how much is one month? Third, do you have a shower room? Thank you for your help."}
+    },
+    {
+      "id": "im3-32", "title": "문제 해결하기", "goal": "롤플레이 2번 유형: 사정 설명하고 대안 두세 개 내기",
+      "words": [["sorry","미안한"],["sick","아픈"],["can't","~할 수 없다"],["instead","대신에"],["option","선택지"],["refund","환불"],["next week","다음 주"],["online","온라인으로"]],
+      "patterns": [
+        {"en":"I'm sorry, but I have a problem.","ko":"미안하지만 문제가 생겼어요.","tip":"롤플레이 문제 해결 유형의 첫 문장"},
+        {"en":"I'm sick, so I can't go today.","ko":"아파서 오늘 못 가요.","tip":"so = 그래서, can't = 못 해요"},
+        {"en":"How about next week instead?","ko":"대신 다음 주는 어때요?","tip":"How about ~? = ~는 어때요?"},
+        {"en":"Or can I get a refund?","ko":"아니면 환불받을 수 있나요?","tip":"Or로 두 번째 대안을 내요."}
+      ],
+      "dialog": [
+        ["A","Hello?","여보세요?"],
+        ["B","Hi, it's Minsu. I'm sorry, but I have a problem.","안녕, 나 민수야. 미안한데 문제가 생겼어."],
+        ["A","What happened?","무슨 일이야?"],
+        ["B","I'm sick, so I can't go to the movie today.","아파서 오늘 영화 보러 못 가."],
+        ["A","Oh, that's okay.","아, 괜찮아."],
+        ["B","How about next Saturday instead?","대신 다음 주 토요일 어때?"],
+        ["A","Sounds good!","좋아!"]
+      ],
+      "task": {"q":"You made plans with a friend, but you can't go. Call your friend, explain the problem, and give two or three options.","qko":"친구와 약속했는데 못 가게 됐어요. 전화해서 사정을 설명하고 대안을 두세 개 제시하세요.","template":"Hi, it's me. I'm sorry, but I have a problem. I {문제 이유, 예: am sick}, so I can't {못 하게 된 일, 예: go to the movie today}. How about {대안 1, 예: next Saturday} instead? Or we can {대안 2, 예: watch it online}. Sorry again.","sample":"Hi, it's me. I'm sorry, but I have a problem. I am sick, so I can't go to the movie today. How about next Saturday instead? Or we can watch it online. Sorry again."}
+    },
+    {
+      "id": "im3-33", "title": "돌발 주제: 재활용과 인터넷", "goal": "준비 안 한 주제도 쉬운 문장으로 버티기",
+      "words": [["recycle","재활용하다"],["trash","쓰레기"],["plastic","플라스틱"],["separate","분리하다"],["internet","인터넷"],["search","검색하다"],["information","정보"],["useful","유용한"]],
+      "patterns": [
+        {"en":"In Korea, we separate the trash.","ko":"한국에서는 쓰레기를 분리해요.","tip":"In Korea, we ~ 로 시작하면 어떤 돌발 주제도 시작할 수 있어요."},
+        {"en":"We recycle plastic, paper, and cans.","ko":"플라스틱, 종이, 캔을 재활용해요.","tip":"A, B, and C로 세 가지를 나열해요."},
+        {"en":"I use the internet every day.","ko":"저는 인터넷을 매일 써요.","tip":"use = 쓰다, 사용하다"},
+        {"en":"I usually search for information online.","ko":"저는 보통 온라인으로 정보를 찾아요.","tip":"search for = ~을 찾다"}
+      ],
+      "dialog": [
+        ["A","How do people recycle in your country?","당신 나라에서는 어떻게 재활용해요?"],
+        ["B","In Korea, we separate the trash.","한국에서는 쓰레기를 분리해요."],
+        ["A","What do you recycle?","뭘 재활용해요?"],
+        ["B","We recycle plastic, paper, and cans.","플라스틱, 종이, 캔이요."],
+        ["A","When do you take out the trash?","쓰레기는 언제 내놔요?"],
+        ["B","I take it out every Sunday night.","매주 일요일 밤에 내놔요."]
+      ],
+      "task": {"q":"What do you usually do on the internet?","qko":"인터넷으로 보통 뭘 해요?","template":"I use the internet {빈도, 예: every day}. I usually {인터넷으로 하는 일 1, 예: watch videos}. I also {하는 일 2, 예: search for information}. The internet is very {형용사, 예: useful}.","sample":"I use the internet every day. I usually watch videos. I also search for information about coding. The internet is very useful."}
+    },
+    {
+      "id": "im3-34", "title": "답변 늘리기", "goal": "so, because, for example, also로 문장 잇기",
+      "words": [["so","그래서"],["because","왜냐하면"],["also","또한"],["for example","예를 들어"],["actually","사실은"],["good at","~을 잘하는"],["eat out","외식하다"],["often","자주"]],
+      "patterns": [
+        {"en":"I like coffee, so I go to cafes a lot.","ko":"커피를 좋아해서 카페에 자주 가요.","tip":"so = 그래서 (결과를 붙여요)"},
+        {"en":"I like my job because it's fun.","ko":"일이 재미있어서 좋아요.","tip":"because = 왜냐하면 (이유를 붙여요)"},
+        {"en":"For example, I go to the park on Sundays.","ko":"예를 들어, 일요일마다 공원에 가요.","tip":"For example로 예시를 하나 붙이면 답이 두 배로 길어져요."},
+        {"en":"Actually, I'm not good at cooking.","ko":"사실 저는 요리를 잘 못해요.","tip":"be good at = ~을 잘하다"}
+      ],
+      "dialog": [
+        ["A","Do you like cooking?","요리 좋아해요?"],
+        ["B","Actually, I'm not good at cooking.","사실 요리를 잘 못해요."],
+        ["A","So what do you eat?","그럼 뭐 먹어요?"],
+        ["B","I usually eat out because it's easy.","쉬워서 보통 사 먹어요."],
+        ["A","Do you have a favorite restaurant?","좋아하는 식당 있어요?"],
+        ["B","Yes. For example, I often go to a ramen place near my house.","네. 예를 들면 집 근처 라멘집에 자주 가요."]
+      ],
+      "task": {"q":"Do you like your neighborhood? Give a long answer.","qko":"동네가 좋아요? 길게 답해 보세요.","template":"Yes, I like my neighborhood because {이유, 예: it's quiet}. For example, {예시, 예: there is a big park near my house}. Also, {추가 장점, 예: the subway station is close}. So I {결론, 예: want to live here for a long time}.","sample":"Yes, I like my neighborhood because it's quiet. For example, there is a big park near my house. Also, the subway station is close. So I want to live here for a long time."}
+    },
+    {
+      "id": "im3-35", "title": "만능 시작과 마무리", "goal": "막힐 때 시간을 버는 문장과 마무리 문장",
+      "words": [["good question","좋은 질문"],["let me think","생각해 볼게요"],["honestly","솔직히"],["holiday","명절, 휴일"],["visit","방문하다"],["grandparents","조부모님"],["that's all","그게 다예요"],["answer","대답"]],
+      "patterns": [
+        {"en":"Oh, that's a good question.","ko":"오, 좋은 질문이네요.","tip":"질문을 듣고 바로 말할 수 있는 시작 문장"},
+        {"en":"Let me think about it.","ko":"생각 좀 해 볼게요.","tip":"말이 막힐 때 침묵 대신 쓰세요."},
+        {"en":"Honestly, I don't know much about it.","ko":"솔직히 그건 잘 몰라요.","tip":"모르는 주제에서 솔직하게 시작해도 괜찮아요."},
+        {"en":"That's all I can say. Thank you.","ko":"제가 말할 수 있는 건 여기까지예요. 감사합니다.","tip":"답변을 깔끔하게 끝내는 문장"}
+      ],
+      "dialog": [
+        ["A","Tell me about a holiday in your country.","당신 나라의 명절에 대해 말해 주세요."],
+        ["B","Oh, that's a good question. Let me think.","오, 좋은 질문이네요. 생각해 볼게요."],
+        ["B","In Korea, we have Chuseok.","한국에는 추석이 있어요."],
+        ["A","What do people do on Chuseok?","추석에 사람들은 뭐 해요?"],
+        ["B","We visit our family and eat delicious food.","가족을 방문하고 맛있는 음식을 먹어요."],
+        ["A","What did you do last Chuseok?","지난 추석엔 뭐 했어요?"],
+        ["B","I visited my grandparents. That's all I can say.","조부모님 댁에 갔어요. 여기까지예요."]
+      ],
+      "task": {"q":"Tell me about holidays in your country.","qko":"한국의 명절에 대해 말해 주세요.","template":"Oh, that's a good question. Let me think. In Korea, we have {명절, 예: Chuseok}. On that day, we {하는 일, 예: visit our family}. Last {명절}, I {작년에 한 일, 과거형}. That's all I can say. Thank you.","sample":"Oh, that's a good question. Let me think. In Korea, we have Chuseok. On that day, we visit our family. Last Chuseok, I visited my grandparents. That's all I can say. Thank you."}
+    },
+    {
+      "id": "im3-36", "title": "오픽 콤보 실전", "goal": "묘사 -> 루틴 -> 최근 경험을 이어서 말하기",
+      "words": [["describe","묘사하다"],["routine","일과, 루틴"],["experience","경험"],["recently","최근에"],["prefer","더 좋아하다"],["place","장소"],["talked","이야기했다"],["that's why","그래서 ~해요"]],
+      "patterns": [
+        {"en":"First, let me describe it.","ko":"먼저 그곳을 묘사해 볼게요.","tip":"묘사 질문의 시작 문장"},
+        {"en":"I usually go there on weekends.","ko":"보통 주말에 거기 가요.","tip":"루틴 질문은 usually로 시작해요."},
+        {"en":"Recently, I went there with my friend.","ko":"최근에 친구랑 거기 갔어요.","tip":"경험 질문은 Recently + 과거형"},
+        {"en":"That's why I like this place.","ko":"그래서 저는 이곳이 좋아요.","tip":"That's why = 그래서 ~해요, 마무리용"}
+      ],
+      "dialog": [
+        ["A","Describe the park you often go to.","자주 가는 공원을 묘사해 주세요."],
+        ["B","The park is near my house. It's big and quiet.","집 근처에 있어요. 크고 조용해요."],
+        ["A","What do you usually do there?","거기서 보통 뭐 해요?"],
+        ["B","I usually take a walk on weekends.","보통 주말에 산책해요."],
+        ["A","Tell me about a recent visit.","최근에 갔던 일을 말해 주세요."],
+        ["B","Recently, I went there with my friend. We talked a lot.","최근에 친구랑 갔어요. 이야기를 많이 했어요."]
+      ],
+      "task": {"q":"Describe a place you often go to, what you usually do there, and your last visit.","qko":"자주 가는 장소를 묘사하고, 거기서 보통 뭘 하는지, 최근 방문을 말해 주세요.","template":"First, let me describe {장소, 예: my favorite park}. It is {묘사, 예: big and quiet}. I usually {보통 하는 일, 예: take a walk} there. Recently, I {최근에 한 일, 과거형}. It was {느낌, 예: really nice}. That's why I like this place.","sample":"First, let me describe my favorite park. It is big and quiet. I usually take a walk there on weekends. Recently, I went there with my friend. It was really nice. That's why I like this place."}
+    }
+  ]
+}

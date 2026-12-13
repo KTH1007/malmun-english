@@ -1,0 +1,271 @@
+{
+ "id": "opic-mock",
+ "answerSeconds": 90,
+ "sets": [
+  {
+   "slot": "intro",
+   "items": [
+    {
+     "q": "Let's start the interview now. Tell me something about yourself.",
+     "ko": "인터뷰를 시작할게요. 자기소개를 해 주세요.",
+     "type": "intro"
+    }
+   ]
+  },
+  {
+   "slot": "survey",
+   "items": [
+    {
+     "topic": "집",
+     "qs": [
+      {
+       "q": "Describe your house. What does it look like? How many rooms are there?",
+       "ko": "집을 묘사해 주세요. 어떻게 생겼고 방은 몇 개예요?",
+       "type": "describe"
+      },
+      {
+       "q": "What do you usually do at home on weekdays and on weekends?",
+       "ko": "평일과 주말에 집에서 보통 뭘 해요?",
+       "type": "routine"
+      },
+      {
+       "q": "Tell me about a memorable thing that happened at your home.",
+       "ko": "집에서 있었던 기억에 남는 일을 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    },
+    {
+     "topic": "음악 듣기",
+     "qs": [
+      {
+       "q": "What kind of music do you like? Who are your favorite singers?",
+       "ko": "어떤 음악을 좋아해요? 좋아하는 가수는요?",
+       "type": "describe"
+      },
+      {
+       "q": "When and where do you usually listen to music?",
+       "ko": "언제, 어디서 음악을 들어요?",
+       "type": "routine"
+      },
+      {
+       "q": "Tell me about a time you went to a concert or heard music live.",
+       "ko": "콘서트에 가거나 라이브 음악을 들었던 경험을 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    },
+    {
+     "topic": "공원 가기",
+     "qs": [
+      {
+       "q": "Describe a park you often go to.",
+       "ko": "자주 가는 공원을 묘사해 주세요.",
+       "type": "describe"
+      },
+      {
+       "q": "What do you usually do when you go to the park?",
+       "ko": "공원에 가면 보통 뭘 해요?",
+       "type": "routine"
+      },
+      {
+       "q": "Tell me about a memorable day at the park.",
+       "ko": "공원에서 기억에 남는 날을 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    },
+    {
+     "topic": "영화 보기",
+     "qs": [
+      {
+       "q": "What kinds of movies do you like? Why?",
+       "ko": "어떤 영화를 좋아하고 왜요?",
+       "type": "describe"
+      },
+      {
+       "q": "Tell me what you usually do before and after watching a movie.",
+       "ko": "영화 보기 전후에 보통 뭘 해요?",
+       "type": "routine"
+      },
+      {
+       "q": "Tell me about the most memorable movie you have seen.",
+       "ko": "가장 기억에 남는 영화를 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    },
+    {
+     "topic": "국내 여행",
+     "qs": [
+      {
+       "q": "Where do you like to travel in your country? Describe the place.",
+       "ko": "국내 어디로 여행 가는 걸 좋아해요? 그곳을 묘사해 주세요.",
+       "type": "describe"
+      },
+      {
+       "q": "How do you prepare for a trip?",
+       "ko": "여행 준비는 어떻게 해요?",
+       "type": "routine"
+      },
+      {
+       "q": "Tell me about your most memorable trip.",
+       "ko": "가장 기억에 남는 여행을 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "unexpected",
+   "items": [
+    {
+     "topic": "재활용",
+     "qs": [
+      {
+       "q": "How do people recycle in your country?",
+       "ko": "한국에서는 어떻게 재활용해요?",
+       "type": "describe"
+      },
+      {
+       "q": "What do you do to recycle at home?",
+       "ko": "집에서 재활용을 어떻게 해요?",
+       "type": "routine"
+      },
+      {
+       "q": "Tell me about a time you had a problem with recycling.",
+       "ko": "재활용하다가 문제가 있었던 경험을 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    },
+    {
+     "topic": "날씨",
+     "qs": [
+      {
+       "q": "What is the weather like in your country?",
+       "ko": "한국의 날씨는 어때요?",
+       "type": "describe"
+      },
+      {
+       "q": "What do you do on rainy days?",
+       "ko": "비 오는 날에는 뭘 해요?",
+       "type": "routine"
+      },
+      {
+       "q": "How has the weather changed compared to the past?",
+       "ko": "예전에 비해 날씨가 어떻게 바뀌었어요?",
+       "type": "compare"
+      }
+     ]
+    },
+    {
+     "topic": "인터넷",
+     "qs": [
+      {
+       "q": "What do you usually do on the internet?",
+       "ko": "인터넷으로 보통 뭘 해요?",
+       "type": "describe"
+      },
+      {
+       "q": "How did you first start using the internet?",
+       "ko": "인터넷을 처음 쓰기 시작한 건 어땠어요?",
+       "type": "experience"
+      },
+      {
+       "q": "How is the internet different now compared to the past?",
+       "ko": "요즘 인터넷은 예전과 어떻게 달라요?",
+       "type": "compare"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "roleplay",
+   "items": [
+    {
+     "topic": "헬스장",
+     "qs": [
+      {
+       "q": "I'd like to give you a situation. You want to join a gym. Call the gym and ask three or four questions.",
+       "ko": "헬스장에 등록하려고 해요. 전화해서 질문 서너 개를 하세요.",
+       "type": "roleplay-ask"
+      },
+      {
+       "q": "You went to the gym, but there is a problem with your membership. Explain the situation and give two or three solutions.",
+       "ko": "헬스장에 갔는데 회원권에 문제가 생겼어요. 상황을 설명하고 대안 두세 개를 제시하세요.",
+       "type": "roleplay-solve"
+      },
+      {
+       "q": "Have you ever had a problem when you were exercising? Tell me what happened.",
+       "ko": "운동하다가 문제가 생긴 적 있어요? 무슨 일이었는지 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    },
+    {
+     "topic": "친구 약속",
+     "qs": [
+      {
+       "q": "Your friend wants to go to a movie with you this weekend. Call your friend and ask three or four questions about the plan.",
+       "ko": "친구가 주말에 영화를 보자고 해요. 전화해서 계획에 대해 질문 서너 개를 하세요.",
+       "type": "roleplay-ask"
+      },
+      {
+       "q": "You can't go to the movie because you are sick. Call your friend, explain, and give two or three options.",
+       "ko": "아파서 영화를 못 가게 됐어요. 친구에게 설명하고 대안 두세 개를 제시하세요.",
+       "type": "roleplay-solve"
+      },
+      {
+       "q": "Tell me about a time when you had to change plans with a friend.",
+       "ko": "친구와 약속을 바꿔야 했던 경험을 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slot": "advanced",
+   "items": [
+    {
+     "q": "Compare the place you live now with the place you lived in the past. What has changed?",
+     "ko": "지금 사는 곳과 예전에 살던 곳을 비교해 주세요. 뭐가 바뀌었어요?",
+     "type": "compare"
+    },
+    {
+     "q": "Tell me about a recent news story or issue that people talk about in your country.",
+     "ko": "요즘 한국에서 사람들이 이야기하는 뉴스나 이슈를 말해 주세요.",
+     "type": "issue"
+    }
+   ]
+  },
+  {
+   "slot": "advanced-hard",
+   "items": [
+    {
+     "q": "Compare how people in your country found jobs ten years ago with how they find jobs now. What caused the change, and what do you think about it?",
+     "ko": "10년 전과 지금, 사람들이 일자리를 찾는 방식을 비교하고 원인과 생각을 말해 주세요.",
+     "type": "compare"
+    },
+    {
+     "q": "Talk about a social issue related to technology that people in your country are concerned about. Explain why it is a concern and what should be done.",
+     "ko": "당신 나라 사람들이 걱정하는 기술 관련 사회 문제를 말해 주세요. 왜 걱정인지, 무엇을 해야 하는지 설명해 주세요.",
+     "type": "issue"
+    },
+    {
+     "q": "Housing has become a big issue in many cities. Describe the situation in your country and give your opinion on how it could be improved.",
+     "ko": "많은 도시에서 주거가 큰 문제예요. 당신 나라 상황을 설명하고 개선 방법에 대한 의견을 주세요.",
+     "type": "issue"
+    },
+    {
+     "q": "Compare the way young people and older people in your country use their free time. Why do you think they are different?",
+     "ko": "당신 나라의 젊은 세대와 나이 든 세대가 여가를 보내는 방식을 비교하고 왜 다른지 말해 주세요.",
+     "type": "compare"
+    }
+   ]
+  }
+ ]
+}

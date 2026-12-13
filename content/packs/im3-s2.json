@@ -1,0 +1,119 @@
+{
+  "id": "im3-s2",
+  "units": [
+    {
+      "id": "im3-07", "title": "아침 일과", "goal": "일어나서 출근까지 순서대로 말하기",
+      "words": [["get up","일어나다"],["take a shower","샤워하다"],["eat breakfast","아침을 먹다"],["go to work","출근하다"],["then","그다음에"],["usually","보통"],["at","~시에"],["next","다음에"]],
+      "patterns": [
+        {"en":"I get up at 7.","ko":"저는 7시에 일어나요.","tip":"at + 시간 = ~시에"},
+        {"en":"I usually eat breakfast.","ko":"저는 보통 아침을 먹어요.","tip":"usually는 동사 바로 앞에 넣어요."},
+        {"en":"Then, I take a shower.","ko":"그다음에 샤워를 해요.","tip":"Then으로 순서를 이어 말해요."},
+        {"en":"I go to work at 9.","ko":"저는 9시에 출근해요.","tip":"go to work = 출근하다"}
+      ],
+      "dialog": [
+        ["A","What time do you get up?","몇 시에 일어나요?"],
+        ["B","I get up at 7.","7시에 일어나요."],
+        ["A","What do you do next?","그다음엔 뭐 해요?"],
+        ["B","I take a shower. Then, I eat breakfast.","샤워를 해요. 그다음에 아침을 먹어요."],
+        ["A","What time do you go to work?","몇 시에 출근해요?"],
+        ["B","I go to work at 9.","9시에 출근해요."]
+      ],
+      "task": {"q":"Tell me about your morning routine.","qko":"아침 일과를 말해 주세요.","template":"I get up at {일어나는 시간, 숫자|wakeup}. Then, I {다음에 하는 일, 예: take a shower}. I usually {보통 하는 일, 예: eat bread}.","sample":"I get up at 7. Then, I take a shower. I usually eat bread."}
+    },
+    {
+      "id": "im3-08", "title": "시간과 요일", "goal": "몇 시인지, 무슨 요일인지 말하기",
+      "words": [["Monday","월요일"],["Friday","금요일"],["weekday","평일"],["weekend","주말"],["today","오늘"],["tomorrow","내일"],["o'clock","~시 정각"],["rest","쉬다"]],
+      "patterns": [
+        {"en":"What time is it?","ko":"몇 시예요?","tip":"시간을 물을 때 쓰는 기본 질문이에요."},
+        {"en":"It's 3 o'clock.","ko":"3시예요.","tip":"It's + 숫자 + o'clock"},
+        {"en":"Today is Monday.","ko":"오늘은 월요일이에요.","tip":"요일은 대문자로 시작해요."},
+        {"en":"I work from Monday to Friday.","ko":"저는 월요일부터 금요일까지 일해요.","tip":"from A to B = A부터 B까지"}
+      ],
+      "dialog": [
+        ["A","What day is it today?","오늘 무슨 요일이에요?"],
+        ["B","Today is Friday.","오늘은 금요일이에요."],
+        ["A","Great! Do you work on weekends?","좋네요! 주말에도 일해요?"],
+        ["B","No, I work from Monday to Friday.","아니요, 월요일부터 금요일까지 일해요."],
+        ["A","What time is it now?","지금 몇 시예요?"],
+        ["B","It's 6 o'clock.","6시예요."]
+      ],
+      "task": {"q":"What do you do on weekdays and weekends?","qko":"평일과 주말에 뭐 해요?","template":"I {평일에 하는 일, 예: study} from Monday to Friday. On weekends, I {주말에 하는 일, 예: rest at home}.","sample":"I study from Monday to Friday. On weekends, I rest at home."}
+    },
+    {
+      "id": "im3-09", "title": "먹는 것", "goal": "아침, 점심, 저녁에 뭘 먹는지 말하기",
+      "words": [["breakfast","아침 식사"],["lunch","점심"],["dinner","저녁"],["rice","밥"],["bread","빵"],["noodles","국수, 면"],["cook","요리하다"],["coworker","직장 동료"]],
+      "patterns": [
+        {"en":"I eat lunch at 12.","ko":"저는 12시에 점심을 먹어요.","tip":"eat + 식사 이름"},
+        {"en":"I usually eat rice.","ko":"저는 보통 밥을 먹어요.","tip":"usually로 습관을 말해요."},
+        {"en":"I cook dinner at home.","ko":"저는 집에서 저녁을 요리해요.","tip":"at home = 집에서"},
+        {"en":"It is delicious.","ko":"맛있어요.","tip":"delicious = 맛있는"}
+      ],
+      "dialog": [
+        ["A","What do you eat for breakfast?","아침으로 뭐 먹어요?"],
+        ["B","I usually eat bread.","보통 빵을 먹어요."],
+        ["A","What about lunch?","점심은요?"],
+        ["B","I eat lunch with my coworkers.","동료들과 점심을 먹어요."],
+        ["A","Do you cook?","요리해요?"],
+        ["B","Sometimes. I cook noodles.","가끔요. 면 요리를 해요."]
+      ],
+      "task": {"q":"What do you usually eat?","qko":"보통 뭘 먹어요?","template":"For breakfast, I eat {아침 메뉴}. For lunch, I eat {점심 메뉴|food}. It is delicious.","sample":"For breakfast, I eat bread. For lunch, I eat rice and soup. It is delicious."}
+    },
+    {
+      "id": "im3-10", "title": "얼마나 자주", "goal": "always, sometimes 같은 빈도 표현 쓰기",
+      "words": [["always","항상"],["often","자주"],["sometimes","가끔"],["never","전혀 ~않다"],["every day","매일"],["once a week","일주일에 한 번"],["twice","두 번"],["gym","헬스장"]],
+      "patterns": [
+        {"en":"I always drink coffee in the morning.","ko":"저는 아침에 항상 커피를 마셔요.","tip":"always는 동사 앞에 넣어요."},
+        {"en":"I sometimes go to the gym.","ko":"저는 가끔 헬스장에 가요.","tip":"sometimes = 가끔"},
+        {"en":"I never eat breakfast.","ko":"저는 아침을 전혀 안 먹어요.","tip":"never = 절대, 전혀 ~않다"},
+        {"en":"I go there once a week.","ko":"저는 거기에 일주일에 한 번 가요.","tip":"once a week는 한 번, twice a week는 두 번"}
+      ],
+      "dialog": [
+        ["A","How often do you drink coffee?","커피를 얼마나 자주 마셔요?"],
+        ["B","I drink coffee every day.","매일 마셔요."],
+        ["A","Do you exercise?","운동해요?"],
+        ["B","Sometimes. I go to the gym twice a week.","가끔요. 일주일에 두 번 헬스장에 가요."],
+        ["A","Do you eat late at night?","밤늦게 먹어요?"],
+        ["B","No, I never eat late.","아니요, 늦게는 절대 안 먹어요."]
+      ],
+      "task": {"q":"How often do you exercise?","qko":"얼마나 자주 운동해요?","template":"I {빈도 단어, 예: sometimes} exercise. I go to the gym {횟수, 예: twice a week}.","sample":"I sometimes exercise. I go to the gym twice a week."}
+    },
+    {
+      "id": "im3-11", "title": "가족 소개", "goal": "He, She로 가족을 소개하기",
+      "words": [["father","아버지"],["mother","어머니"],["parents","부모님"],["works","일한다 (그가)"],["lives","산다 (그가)"],["kind","친절한"],["funny","재미있는"],["together","함께"]],
+      "patterns": [
+        {"en":"My father works at a bank.","ko":"아버지는 은행에서 일하세요.","tip":"He, She 뒤의 동사에는 -s를 붙여요."},
+        {"en":"My mother is very kind.","ko":"어머니는 정말 친절하세요.","tip":"사람 성격은 is + 형용사"},
+        {"en":"My sister lives in Busan.","ko":"누나는 부산에 살아요.","tip":"live가 lives로 바뀌어요."},
+        {"en":"We have dinner together.","ko":"우리는 함께 저녁을 먹어요.","tip":"have dinner = 저녁을 먹다"}
+      ],
+      "dialog": [
+        ["A","Tell me about your family.","가족에 대해 말해 주세요."],
+        ["B","There are four people in my family.","우리 가족은 네 명이에요."],
+        ["A","What does your father do?","아버지는 무슨 일 하세요?"],
+        ["B","He works at a bank.","은행에서 일하세요."],
+        ["A","What is your mother like?","어머니는 어떤 분이세요?"],
+        ["B","She is very kind and funny.","정말 친절하고 재미있으세요."]
+      ],
+      "task": {"q":"Tell me about your family.","qko":"가족에 대해 말해 주세요.","template":"There are {숫자, 예: four} people in my family. My {가족 한 명, 예: mother} is {성격, 예: kind}. We {함께 하는 일, 예: have dinner} together.","sample":"There are four people in my family. My mother is very kind. We have dinner together."}
+    },
+    {
+      "id": "im3-12", "title": "날씨와 계절", "goal": "날씨를 말하고 because로 이유 붙이기",
+      "words": [["weather","날씨"],["sunny","맑은"],["rainy","비 오는"],["cold","추운"],["warm","따뜻한"],["spring","봄"],["winter","겨울"],["favorite","가장 좋아하는"]],
+      "patterns": [
+        {"en":"It's sunny today.","ko":"오늘 맑아요.","tip":"날씨는 It's로 시작해요."},
+        {"en":"It's very cold in winter.","ko":"겨울에는 정말 추워요.","tip":"in + 계절 = ~에는"},
+        {"en":"My favorite season is spring.","ko":"제가 가장 좋아하는 계절은 봄이에요.","tip":"My favorite ~ is ... 로 제일 좋아하는 것을 말해요."},
+        {"en":"Because it's warm.","ko":"왜냐하면 따뜻하니까요.","tip":"because로 이유를 붙여요."}
+      ],
+      "dialog": [
+        ["A","How's the weather today?","오늘 날씨 어때요?"],
+        ["B","It's cold and windy.","춥고 바람이 불어요."],
+        ["A","What's your favorite season?","가장 좋아하는 계절이 뭐예요?"],
+        ["B","My favorite season is spring.","봄이요."],
+        ["A","Why?","왜요?"],
+        ["B","Because it's warm and beautiful.","따뜻하고 예쁘니까요."]
+      ],
+      "task": {"q":"What is the weather like in your country?","qko":"한국 날씨는 어때요?","template":"In Korea, it's {여름 날씨, 예: hot} in summer. It's {겨울 날씨, 예: cold} in winter. My favorite season is {계절} because {이유, 예: it's cool}.","sample":"In Korea, it's hot in summer. It's very cold in winter. My favorite season is fall because it's cool."}
+    }
+  ]
+}

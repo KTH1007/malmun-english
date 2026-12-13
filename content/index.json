@@ -1,0 +1,52 @@
+{
+ "contentVersion": "2026.12.13-2",
+ "tracks": [
+  {
+   "id": "opic-im1",
+   "target": "IM1",
+   "title": "오픽 IM1 코스",
+   "desc": "자기소개와 일상을 짧은 문장 몇 개로 이어 말하기. 3단계 18과",
+   "file": "tracks/opic-im1.json",
+   "status": "open"
+  },
+  {
+   "id": "opic-im2",
+   "target": "IM2",
+   "title": "오픽 IM2 코스",
+   "desc": "익숙한 주제를 묘사하고 하루 일과를 이어 말하기. 4단계 24과",
+   "file": "tracks/opic-im2.json",
+   "status": "open"
+  },
+  {
+   "id": "opic-im3",
+   "target": "IM3",
+   "title": "오픽 IM3 코스",
+   "desc": "묘사, 루틴, 과거 경험, 질문하기까지 고르게. 6단계 36과",
+   "file": "tracks/opic-im3.json",
+   "status": "open"
+  },
+  {
+   "id": "opic-ih",
+   "target": "IH",
+   "title": "오픽 IH 코스",
+   "desc": "예전과 지금 비교, 돌발 질문, 롤플레이 문제 해결. 9단계 54과",
+   "file": "tracks/opic-ih.json",
+   "status": "open"
+  },
+  {
+   "id": "opic-al",
+   "target": "AL",
+   "title": "오픽 AL 코스",
+   "desc": "문단 구조, 사회 이슈 의견, 복잡한 협상까지. 12단계 72과",
+   "file": "tracks/opic-al.json",
+   "status": "open"
+  }
+ ],
+ "extras": {
+  "roleplays": "packs/roleplays.json",
+  "mock": "packs/opic-mock.json",
+  "daily": "packs/daily-expressions.json",
+  "glossary": "glossary.json"
+ },
+ "defaultTrack": "opic-im3"
+}

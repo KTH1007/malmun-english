@@ -1,0 +1,14 @@
+{
+  "name": "malmun-english",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node tests/e2e/t1-onboarding-unit.mjs && node tests/e2e/t2-levels.mjs && node tests/e2e/t3-practice.mjs",
+    "build:sw": "node scripts/build-sw.mjs"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^26.1.0"
+  }
+}

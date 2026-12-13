@@ -1,0 +1,120 @@
+{
+  "id": "im3-s1",
+  "units": [
+    {
+      "id": "im3-01", "title": "인사와 이름", "goal": "영어로 인사하고 이름 말하기",
+      "words": [["hello","안녕하세요"],["name","이름"],["my","나의"],["nice","좋은, 반가운"],["meet","만나다"],["good","좋은"],["thank you","고마워요"],["too","나도, 역시"]],
+      "patterns": [
+        {"en":"Hello, I'm Minsu.","ko":"안녕하세요, 저는 민수예요.","tip":"I'm은 I am을 줄인 말이에요. 저는 ~예요."},
+        {"en":"My name is Minsu.","ko":"제 이름은 민수예요.","tip":"My name is 뒤에 이름을 넣어요."},
+        {"en":"Nice to meet you.","ko":"만나서 반가워요.","tip":"처음 만났을 때 쓰는 인사예요."},
+        {"en":"Nice to meet you, too.","ko":"저도 만나서 반가워요.","tip":"too를 붙이면 저도, 나도라는 뜻이 돼요."}
+      ],
+      "dialog": [
+        ["A","Hello! I'm Jenny.","안녕하세요! 저는 제니예요."],
+        ["B","Hi! I'm Minsu.","안녕하세요! 저는 민수예요."],
+        ["A","Nice to meet you, Minsu.","만나서 반가워요, 민수."],
+        ["B","Nice to meet you, too.","저도 만나서 반가워요."],
+        ["A","How are you?","잘 지내요?"],
+        ["B","I'm good. Thank you.","잘 지내요. 고마워요."]
+      ],
+      "task": {"q":"What is your name?","qko":"이름이 뭐예요?","template":"Hello, my name is {영어 이름|name}. Nice to meet you.","sample":"Hello, my name is Minsu. Nice to meet you."}
+    },
+    {
+      "id": "im3-02", "title": "나는 ~예요", "goal": "I am으로 직업과 기분 말하기",
+      "words": [["student","학생"],["developer","개발자"],["happy","행복한"],["tired","피곤한"],["busy","바쁜"],["friend","친구"],["very","정말, 아주"],["a little","조금"]],
+      "patterns": [
+        {"en":"I am a developer.","ko":"저는 개발자예요.","tip":"I am + a + 직업. 직업 앞에는 a를 붙여요."},
+        {"en":"I am happy.","ko":"저는 행복해요.","tip":"기분이나 상태 앞에는 a를 붙이지 않아요."},
+        {"en":"You are my friend.","ko":"너는 내 친구야.","tip":"You 다음에는 are를 써요."},
+        {"en":"He is busy.","ko":"그는 바빠요.","tip":"He, She 다음에는 is를 써요."}
+      ],
+      "dialog": [
+        ["A","Are you a student?","학생이에요?"],
+        ["B","No, I am a developer.","아니요, 저는 개발자예요."],
+        ["A","Oh, cool! Are you busy?","오, 멋지네요! 바빠요?"],
+        ["B","Yes, I am very busy.","네, 정말 바빠요."],
+        ["A","Are you tired?","피곤해요?"],
+        ["B","A little. But I am happy.","조금요. 하지만 행복해요."]
+      ],
+      "task": {"q":"What do you do? How do you feel today?","qko":"무슨 일을 하세요? 오늘 기분은 어때요?","template":"I am a {직업이나 학생|job}. I am {기분 단어, 예: happy} today.","sample":"I am a developer. I am happy today."}
+    },
+    {
+      "id": "im3-03", "title": "나이와 사는 곳", "goal": "몇 살인지, 어디 사는지 말하기",
+      "words": [["live","살다"],["in","~에, ~안에"],["city","도시"],["with","~와 함께"],["alone","혼자"],["family","가족"],["near","가까운"],["years old","~살"]],
+      "patterns": [
+        {"en":"I am 27 years old.","ko":"저는 27살이에요.","tip":"숫자 + years old = ~살"},
+        {"en":"I live in Seoul.","ko":"저는 서울에 살아요.","tip":"live in + 장소 = ~에 살다"},
+        {"en":"I live with my family.","ko":"저는 가족과 함께 살아요.","tip":"with = ~와 함께"},
+        {"en":"It is near Seoul.","ko":"서울에서 가까워요.","tip":"near는 가까운, far는 먼"}
+      ],
+      "dialog": [
+        ["A","Where do you live?","어디 살아요?"],
+        ["B","I live in Seoul.","저는 서울에 살아요."],
+        ["A","Do you live alone?","혼자 살아요?"],
+        ["B","No, I live with my family.","아니요, 가족과 함께 살아요."],
+        ["A","How old are you?","몇 살이에요?"],
+        ["B","I am 27 years old.","저는 27살이에요."]
+      ],
+      "task": {"q":"Where do you live? Who do you live with?","qko":"어디 살아요? 누구와 살아요?","template":"I live in {사는 도시|city}. I live with {같이 사는 사람, 예: my family|livewith}. I am {나이, 숫자|age} years old.","sample":"I live in Seoul. I live with my family. I am 27 years old."}
+    },
+    {
+      "id": "im3-04", "title": "좋아하는 것", "goal": "like로 좋아하는 것과 싫어하는 것 말하기",
+      "words": [["like","좋아하다"],["love","아주 좋아하다"],["coffee","커피"],["music","음악"],["movie","영화"],["spicy","매운"],["food","음식"],["really","정말"]],
+      "patterns": [
+        {"en":"I like coffee.","ko":"저는 커피를 좋아해요.","tip":"I like + 좋아하는 것"},
+        {"en":"I really like music.","ko":"저는 음악을 정말 좋아해요.","tip":"really는 like 바로 앞에 넣어요."},
+        {"en":"I don't like spicy food.","ko":"저는 매운 음식을 안 좋아해요.","tip":"don't + 동사 = ~하지 않아요"},
+        {"en":"I love watching movies.","ko":"저는 영화 보는 걸 아주 좋아해요.","tip":"love + 동사ing = ~하는 걸 아주 좋아해요"}
+      ],
+      "dialog": [
+        ["A","What do you like?","뭐 좋아해요?"],
+        ["B","I like coffee.","커피 좋아해요."],
+        ["A","Do you like music?","음악 좋아해요?"],
+        ["B","Yes, I really like music.","네, 음악 정말 좋아해요."],
+        ["A","Do you like spicy food?","매운 음식 좋아해요?"],
+        ["B","No, I don't like spicy food.","아니요, 매운 음식은 안 좋아해요."]
+      ],
+      "task": {"q":"What do you like? What don't you like?","qko":"뭘 좋아하고 뭘 안 좋아해요?","template":"I like {좋아하는 것|like}. I really like {정말 좋아하는 것|hobby1}. I don't like {싫어하는 것}.","sample":"I like coffee. I really like music. I don't like spicy food."}
+    },
+    {
+      "id": "im3-05", "title": "~이 있어요 (have)", "goal": "have로 가진 것, 가족, 반려동물 말하기",
+      "words": [["have","가지고 있다"],["pet","반려동물"],["dog","개"],["cat","고양이"],["car","자동차"],["brother","형, 오빠, 남동생"],["sister","누나, 언니, 여동생"],["time","시간"]],
+      "patterns": [
+        {"en":"I have a dog.","ko":"저는 개가 있어요.","tip":"have = 가지고 있다, ~이 있다"},
+        {"en":"I have one sister.","ko":"저는 여자 형제가 한 명 있어요.","tip":"숫자를 넣어 몇 명인지 말해요."},
+        {"en":"I don't have a car.","ko":"저는 차가 없어요.","tip":"don't have = 없어요"},
+        {"en":"Do you have time?","ko":"시간 있어요?","tip":"Do you have ~? = ~ 있어요?"}
+      ],
+      "dialog": [
+        ["A","Do you have a pet?","반려동물 있어요?"],
+        ["B","Yes, I have a dog.","네, 개가 있어요."],
+        ["A","Do you have a car?","차 있어요?"],
+        ["B","No, I don't have a car.","아니요, 차는 없어요."],
+        ["A","Do you have time now?","지금 시간 있어요?"],
+        ["B","Yes, I have time.","네, 시간 있어요."]
+      ],
+      "task": {"q":"Tell me about your family or pets.","qko":"가족이나 반려동물에 대해 말해 주세요.","template":"I have {가족이나 반려동물, 예: one sister}. I don't have {없는 것, 예: a car}.","sample":"I have one sister. I don't have a car."}
+    },
+    {
+      "id": "im3-06", "title": "질문하기", "goal": "What, Where, Do you, Can I로 묻기",
+      "words": [["what","무엇"],["where","어디"],["when","언제"],["who","누구"],["how","어떻게"],["how much","얼마"],["can","~할 수 있다"],["there","거기, 저쪽"]],
+      "patterns": [
+        {"en":"What is this?","ko":"이게 뭐예요?","tip":"What is ~? = ~는 뭐예요?"},
+        {"en":"Where is the bathroom?","ko":"화장실 어디예요?","tip":"Where is ~? = ~는 어디예요?"},
+        {"en":"Do you like coffee?","ko":"커피 좋아해요?","tip":"Do you + 동사? = ~해요?"},
+        {"en":"Can I ask you something?","ko":"뭐 하나 물어봐도 돼요?","tip":"Can I ~? = ~해도 돼요?"}
+      ],
+      "dialog": [
+        ["A","Hi, can I help you?","안녕하세요, 도와드릴까요?"],
+        ["B","Yes. Where is the bathroom?","네. 화장실 어디예요?"],
+        ["A","It's over there.","저쪽에 있어요."],
+        ["B","Thank you. What is this?","고마워요. 이건 뭐예요?"],
+        ["A","It's a coffee cake.","커피 케이크예요."],
+        ["B","How much is it?","얼마예요?"],
+        ["A","It's five dollars.","5달러예요."]
+      ],
+      "task": {"q":"Ask me three questions.","qko":"저에게 질문 세 개를 해 보세요.","template":"What is your {물어볼 것, 예: name}? Do you like {좋아하는지 물어볼 것}? Where do you {동사, 예: live}?","sample":"What is your name? Do you like coffee? Where do you live?"}
+    }
+  ]
+}

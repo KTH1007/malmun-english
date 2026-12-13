@@ -1,0 +1,599 @@
+{
+ "id": "ih-s9",
+ "units": [
+  {
+   "id": "ih-13",
+   "title": "롤플레이: 예약에 문제가 생겼어요",
+   "goal": "상황 설명하고 대안 두 개 제시하기",
+   "words": [
+    [
+     "reservation",
+     "예약"
+    ],
+    [
+     "problem",
+     "문제"
+    ],
+    [
+     "unfortunately",
+     "안타깝게도"
+    ],
+    [
+     "available",
+     "가능한"
+    ],
+    [
+     "instead",
+     "대신"
+    ],
+    [
+     "how about",
+     "~는 어때요"
+    ],
+    [
+     "either",
+     "둘 중 하나"
+    ],
+    [
+     "apologize",
+     "사과하다"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "I'm afraid there's a problem with my reservation.",
+     "ko": "제 예약에 문제가 생긴 것 같아요.",
+     "tip": "I'm afraid로 부드럽게 문제 알리기"
+    },
+    {
+     "en": "Unfortunately, I can't come on Friday.",
+     "ko": "안타깝게도 금요일에 못 가요.",
+     "tip": "Unfortunately로 나쁜 소식"
+    },
+    {
+     "en": "How about Saturday instead?",
+     "ko": "대신 토요일은 어때요?",
+     "tip": "대안 1"
+    },
+    {
+     "en": "Or could I get a refund?",
+     "ko": "아니면 환불받을 수 있을까요?",
+     "tip": "Or could I ~ ? 대안 2"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Hello, City Restaurant. How can I help you?",
+     "안녕하세요, 시티 레스토랑입니다. 무엇을 도와드릴까요?"
+    ],
+    [
+     "B",
+     "Hi, I'm afraid there's a problem with my reservation for Friday.",
+     "안녕하세요, 금요일 예약에 문제가 생겼어요."
+    ],
+    [
+     "A",
+     "What's the problem?",
+     "무슨 문제인가요?"
+    ],
+    [
+     "B",
+     "Unfortunately, I have to work late that day. How about Saturday at seven instead?",
+     "안타깝게도 그날 야근해야 해요. 대신 토요일 7시는 어때요?"
+    ],
+    [
+     "A",
+     "Sorry, Saturday is fully booked.",
+     "죄송하지만 토요일은 꽉 찼어요."
+    ],
+    [
+     "B",
+     "Then could you move it to Sunday, or cancel it without a fee?",
+     "그럼 일요일로 옮기거나 수수료 없이 취소해 주실 수 있나요?"
+    ]
+   ],
+   "task": {
+    "q": "You booked a table for Friday, but you can't go. Call the restaurant, explain, and offer two or three alternatives.",
+    "qko": "금요일 식당 예약을 했는데 못 가게 됐어요. 전화해서 설명하고 대안을 두세 개 제시해 보세요.",
+    "template": "Hi, I'm afraid there's a problem with {예약 내용}. Unfortunately, {못 가는 이유}. I'm really sorry. How about {대안 1}? If that's not possible, could you {대안 2}? Or {대안 3}? Please let me know. Thank you.",
+    "sample": "Hi, this is Kim. I'm afraid there's a problem with my reservation for four people on Friday at seven. Unfortunately, I have to work late that day because of an urgent project. I'm really sorry about this. How about Saturday at the same time instead? If that's not possible, could you move it to Sunday evening? Or could you cancel it without a fee? Please let me know which one works. Thank you so much."
+   }
+  },
+  {
+   "id": "ih-14",
+   "title": "롤플레이: 산 물건이 고장났어요",
+   "goal": "문제 설명, 요구, 대안까지 말하기",
+   "words": [
+    [
+     "broken",
+     "고장난"
+    ],
+    [
+     "receipt",
+     "영수증"
+    ],
+    [
+     "exchange",
+     "교환하다"
+    ],
+    [
+     "refund",
+     "환불"
+    ],
+    [
+     "repair",
+     "수리하다"
+    ],
+    [
+     "work",
+     "작동하다"
+    ],
+    [
+     "bought",
+     "샀다"
+    ],
+    [
+     "warranty",
+     "보증"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "I bought this speaker here last week.",
+     "ko": "지난주에 여기서 이 스피커를 샀어요.",
+     "tip": "언제, 어디서 산 건지 먼저"
+    },
+    {
+     "en": "It doesn't work anymore.",
+     "ko": "더 이상 작동하지 않아요.",
+     "tip": "doesn't work = 작동 안 해요"
+    },
+    {
+     "en": "Could I exchange it for a new one?",
+     "ko": "새 걸로 교환할 수 있을까요?",
+     "tip": "요구 1"
+    },
+    {
+     "en": "If not, I'd like a refund.",
+     "ko": "안 되면 환불받고 싶어요.",
+     "tip": "If not으로 대안"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Hi, can I help you?",
+     "안녕하세요, 도와드릴까요?"
+    ],
+    [
+     "B",
+     "Yes. I bought this speaker here last week, but it doesn't work anymore.",
+     "네. 지난주에 이 스피커를 샀는데 더 이상 작동을 안 해요."
+    ],
+    [
+     "A",
+     "Do you have the receipt?",
+     "영수증 있으세요?"
+    ],
+    [
+     "B",
+     "Yes, here it is. Could I exchange it for a new one?",
+     "네, 여기요. 새 걸로 교환할 수 있을까요?"
+    ],
+    [
+     "A",
+     "We're out of that model right now.",
+     "지금 그 모델이 품절이에요."
+    ],
+    [
+     "B",
+     "Then could you repair it, or give me a refund?",
+     "그럼 수리해 주시거나 환불해 주실 수 있나요?"
+    ]
+   ],
+   "task": {
+    "q": "You bought something that broke. Go to the store, explain the problem, and suggest two or three ways to solve it.",
+    "qko": "산 물건이 고장 났어요. 가게에 가서 문제를 설명하고 해결 방법을 두세 개 제안해 보세요.",
+    "template": "Hi, I bought {물건} here {언제}. But {문제}. I {해 본 것, 예: tried charging it}, but it still doesn't work. Here is my receipt. Could I {요구 1}? If that's not possible, {대안 2}. Or {대안 3}. Thank you for your help.",
+    "sample": "Hi, I bought this wireless speaker here last Saturday. But since yesterday, it doesn't turn on at all. I tried charging it all night and changing the cable, but it still doesn't work. Here is my receipt. Could I exchange it for a new one? If that's not possible, could you repair it under the warranty? Or I would like a full refund. Thank you for your help."
+   }
+  },
+  {
+   "id": "ih-15",
+   "title": "롤플레이: 친구와의 약속을 바꿔야 해요",
+   "goal": "친구에게 사정 설명하고 다른 계획 제안하기",
+   "words": [
+    [
+     "plan",
+     "계획"
+    ],
+    [
+     "something came up",
+     "일이 생겼다"
+    ],
+    [
+     "cancel",
+     "취소하다"
+    ],
+    [
+     "reschedule",
+     "일정을 바꾸다"
+    ],
+    [
+     "make it up",
+     "보상하다"
+    ],
+    [
+     "free",
+     "시간이 되는"
+    ],
+    [
+     "instead",
+     "대신"
+    ],
+    [
+     "sorry",
+     "미안한"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "I'm so sorry, but something came up.",
+     "ko": "정말 미안한데 일이 생겼어.",
+     "tip": "something came up = 갑자기 일이 생겼어"
+    },
+    {
+     "en": "I don't think I can make it tonight.",
+     "ko": "오늘 밤에 못 갈 것 같아.",
+     "tip": "make it = (약속에) 가다"
+    },
+    {
+     "en": "Are you free next weekend instead?",
+     "ko": "대신 다음 주말에 시간 돼?",
+     "tip": "대안 제안"
+    },
+    {
+     "en": "Let me make it up to you. Dinner's on me.",
+     "ko": "보상할게. 저녁은 내가 살게.",
+     "tip": "make it up to you = 보상할게"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Hey, are we still meeting at seven?",
+     "야, 우리 7시에 만나는 거 맞지?"
+    ],
+    [
+     "B",
+     "I'm so sorry, but something came up at work. I don't think I can make it tonight.",
+     "정말 미안한데 회사에 일이 생겼어. 오늘 밤엔 못 갈 것 같아."
+    ],
+    [
+     "A",
+     "Oh no. I already bought the movie tickets.",
+     "아이고. 영화표 벌써 샀는데."
+    ],
+    [
+     "B",
+     "I'm really sorry. Could you go with someone else, or can we change the tickets?",
+     "진짜 미안해. 다른 사람이랑 가거나 표를 바꿀 수 있을까?"
+    ],
+    [
+     "A",
+     "Maybe. What about us?",
+     "아마도. 우리는?"
+    ],
+    [
+     "B",
+     "Are you free next weekend instead? Let me make it up to you. Dinner's on me.",
+     "대신 다음 주말 시간 돼? 보상할게. 저녁은 내가 살게."
+    ]
+   ],
+   "task": {
+    "q": "You can't keep plans with a friend. Leave a message explaining why and suggest two or three alternatives.",
+    "qko": "친구와의 약속을 못 지키게 됐어요. 이유를 설명하고 대안을 두세 개 제안하는 메시지를 남겨 보세요.",
+    "template": "Hi {친구 이름}, I'm so sorry, but something came up. {이유}. So I don't think I can make it {언제}. How about {대안 1}? Or {대안 2}? If you want, {대안 3}. Let me make it up to you. {보상}. Call me back, okay?",
+    "sample": "Hi Minji, it's me. I'm so sorry, but something came up. My boss just asked me to finish a report by tomorrow morning. So I don't think I can make it to the concert tonight. How about giving my ticket to your sister? Or we could go to the next show on Sunday. If you want, I can also pay for both tickets. Let me make it up to you. Dinner's on me next time. Call me back, okay?"
+   }
+  },
+  {
+   "id": "ih-16",
+   "title": "잊지 못할 경험 이야기",
+   "goal": "배경-사건-해결-느낌 순서로 길게 이야기하기",
+   "words": [
+    [
+     "unforgettable",
+     "잊지 못할"
+    ],
+    [
+     "suddenly",
+     "갑자기"
+    ],
+    [
+     "at first",
+     "처음에는"
+    ],
+    [
+     "luckily",
+     "다행히"
+    ],
+    [
+     "in the end",
+     "결국"
+    ],
+    [
+     "realized",
+     "깨달았다"
+    ],
+    [
+     "scared",
+     "무서운"
+    ],
+    [
+     "happened",
+     "일어났다"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "It happened about three years ago.",
+     "ko": "약 3년 전에 일어난 일이에요.",
+     "tip": "언제 일어났는지로 시작"
+    },
+    {
+     "en": "Suddenly, it started raining heavily.",
+     "ko": "갑자기 비가 세차게 오기 시작했어요.",
+     "tip": "Suddenly로 사건 시작"
+    },
+    {
+     "en": "Luckily, a stranger helped us.",
+     "ko": "다행히 낯선 사람이 도와줬어요.",
+     "tip": "Luckily로 해결"
+    },
+    {
+     "en": "In the end, I realized that kindness matters.",
+     "ko": "결국 친절이 중요하다는 걸 깨달았어요.",
+     "tip": "In the end + 느낀 점"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Tell me about an unforgettable trip.",
+     "잊지 못할 여행 이야기를 해 주세요."
+    ],
+    [
+     "B",
+     "It happened about three years ago on Jeju Island. I was hiking with my friend.",
+     "3년 전쯤 제주도에서 있었던 일이에요. 친구랑 등산하고 있었어요."
+    ],
+    [
+     "A",
+     "What happened?",
+     "무슨 일이 있었어요?"
+    ],
+    [
+     "B",
+     "Suddenly, it started raining heavily, and we got lost. At first, we were really scared.",
+     "갑자기 비가 세차게 와서 길을 잃었어요. 처음엔 정말 무서웠어요."
+    ],
+    [
+     "A",
+     "How did you get back?",
+     "어떻게 돌아왔어요?"
+    ],
+    [
+     "B",
+     "Luckily, a local man helped us. In the end, I realized that kindness matters.",
+     "다행히 동네 아저씨가 도와줬어요. 결국 친절이 중요하다는 걸 깨달았어요."
+    ]
+   ],
+   "task": {
+    "q": "Tell me about an unforgettable experience. Explain when, where, what happened, and how it ended.",
+    "qko": "잊지 못할 경험을 말해 주세요. 언제, 어디서, 무슨 일이, 어떻게 끝났는지 말해 주세요.",
+    "template": "It happened {언제}, in {어디}. I was {하고 있던 일} with {누구}. Suddenly, {사건}. At first, {처음 반응}. Then {이어진 일}. Luckily, {해결}. In the end, {결말}. I realized that {깨달은 점}.",
+    "sample": "It happened about three years ago, on Jeju Island. I was hiking Hallasan with my best friend. Suddenly, it started raining heavily, and we took the wrong trail. At first, we laughed, but soon it got dark, and we were really scared. Then my phone battery died. Luckily, a local man passed by and walked us down to the parking lot. In the end, we got back safely and ate hot noodles together. I realized that kindness from strangers really matters."
+   }
+  },
+  {
+   "id": "ih-17",
+   "title": "실수했던 경험",
+   "goal": "실수 상황을 생생하게 말하고 교훈 붙이기",
+   "words": [
+    [
+     "mistake",
+     "실수"
+    ],
+    [
+     "embarrassed",
+     "창피한"
+    ],
+    [
+     "by mistake",
+     "실수로"
+    ],
+    [
+     "apologized",
+     "사과했다"
+    ],
+    [
+     "laughed",
+     "웃었다"
+    ],
+    [
+     "lesson",
+     "교훈"
+    ],
+    [
+     "ever since",
+     "그 뒤로 계속"
+    ],
+    [
+     "careful",
+     "조심하는"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "I made a big mistake at work once.",
+     "ko": "한번은 회사에서 큰 실수를 했어요.",
+     "tip": "made a mistake"
+    },
+    {
+     "en": "I sent the email to the wrong person by mistake.",
+     "ko": "실수로 엉뚱한 사람에게 이메일을 보냈어요.",
+     "tip": "by mistake = 실수로"
+    },
+    {
+     "en": "I was so embarrassed.",
+     "ko": "너무 창피했어요.",
+     "tip": "감정 말하기"
+    },
+    {
+     "en": "Ever since then, I double-check everything.",
+     "ko": "그 뒤로는 모든 걸 다시 확인해요.",
+     "tip": "Ever since then + 현재형"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Have you ever made a mistake you remember?",
+     "기억에 남는 실수를 한 적 있어요?"
+    ],
+    [
+     "B",
+     "Yes, I made a big mistake at my first job.",
+     "네, 첫 직장에서 큰 실수를 했어요."
+    ],
+    [
+     "A",
+     "What did you do?",
+     "뭘 했는데요?"
+    ],
+    [
+     "B",
+     "I sent a funny message about my boss to my boss by mistake.",
+     "실수로 상사에 대한 농담 메시지를 상사에게 보냈어요."
+    ],
+    [
+     "A",
+     "Oh no! What happened next?",
+     "저런! 그다음엔요?"
+    ],
+    [
+     "B",
+     "I was so embarrassed and apologized. Luckily, he laughed. Ever since then, I double-check everything.",
+     "너무 창피해서 사과했어요. 다행히 웃으셨어요. 그 뒤로는 다 다시 확인해요."
+    ]
+   ],
+   "task": {
+    "q": "Tell me about a mistake you made. What happened, how did you handle it, and what did you learn?",
+    "qko": "했던 실수를 말해 주세요. 무슨 일이 있었고, 어떻게 대처했고, 무엇을 배웠나요?",
+    "template": "I made a mistake {언제/어디서}. {배경}. I {실수 내용} by mistake. I was so {감정}. So I {대처}. Luckily, {결과}. Ever since then, I {바뀐 습관}. The lesson was {교훈}.",
+    "sample": "I made a big mistake during my first month at work. My team was preparing a presentation for a client. I sent the old version of the file to the client by mistake. I was so embarrassed that my face turned red. So I called the client right away, apologized, and sent the right file. Luckily, they said it was no problem. Ever since then, I check the file name twice before I send anything. The lesson was that it is better to be slow and careful."
+   }
+  },
+  {
+   "id": "ih-18",
+   "title": "IH 실전 콤보",
+   "goal": "돌발 + 롤플레이 + 경험을 이어 길게 말하기",
+   "words": [
+    [
+     "let me think",
+     "생각 좀 해 볼게요"
+    ],
+    [
+     "that reminds me",
+     "그러고 보니"
+    ],
+    [
+     "to be honest",
+     "솔직히 말하면"
+    ],
+    [
+     "what I mean is",
+     "제 말은"
+    ],
+    [
+     "anyway",
+     "어쨌든"
+    ],
+    [
+     "actually",
+     "사실은"
+    ],
+    [
+     "in short",
+     "간단히 말해"
+    ],
+    [
+     "by the way",
+     "그런데"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "Let me think. That's a good question.",
+     "ko": "생각 좀 해 볼게요. 좋은 질문이네요.",
+     "tip": "막혔을 때 시간 벌기"
+    },
+    {
+     "en": "That reminds me of something that happened last month.",
+     "ko": "그러고 보니 지난달 일이 떠올라요.",
+     "tip": "경험으로 자연스럽게 넘어가기"
+    },
+    {
+     "en": "What I mean is, it was more stressful than I expected.",
+     "ko": "제 말은, 예상보다 스트레스였다는 거예요.",
+     "tip": "다시 정리할 때"
+    },
+    {
+     "en": "Anyway, in short, it was a great experience.",
+     "ko": "어쨌든 간단히 말해 좋은 경험이었어요.",
+     "tip": "마무리 신호"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Tell me about a time you had a problem with a delivery.",
+     "배송에 문제가 있었던 때를 말해 주세요."
+    ],
+    [
+     "B",
+     "Let me think. That reminds me of something that happened last month.",
+     "생각 좀 해 볼게요. 지난달 일이 떠오르네요."
+    ],
+    [
+     "A",
+     "Go ahead.",
+     "말해 보세요."
+    ],
+    [
+     "B",
+     "I ordered a jacket online, but they sent the wrong size. To be honest, I was really annoyed.",
+     "온라인으로 재킷을 샀는데 사이즈가 잘못 왔어요. 솔직히 정말 짜증 났어요."
+    ],
+    [
+     "A",
+     "What did you do?",
+     "어떻게 했어요?"
+    ],
+    [
+     "B",
+     "I called the store and asked for an exchange. Anyway, in short, they sent a new one the next day.",
+     "가게에 전화해 교환을 요청했어요. 어쨌든 간단히 말해 다음 날 새 걸 보내 줬어요."
+    ]
+   ],
+   "task": {
+    "q": "Tell me about a time something didn't go as planned, like a delivery or an event. How did you deal with it?",
+    "qko": "배송이나 행사처럼 계획대로 안 됐던 때를 말해 주세요. 어떻게 대처했나요?",
+    "template": "Let me think. That reminds me of {언제 일어난 일}. {배경}. But {문제}. To be honest, I was {감정}. What I mean is, {설명}. So I {대처 1}, and I also {대처 2}. Anyway, in short, {결말}. Since then, {배운 점}.",
+    "sample": "Let me think. That reminds me of my friend's birthday party last month. I planned a surprise party at a small restaurant. But on the day, the restaurant called me and said the reservation was missing. To be honest, I was really panicked. What I mean is, ten people were already on their way. So I called another restaurant nearby, and I also sent a quick message to everyone with the new address. Anyway, in short, the party was a big success, and my friend didn't notice anything. Since then, I always confirm reservations the day before."
+   }
+  }
+ ]
+}

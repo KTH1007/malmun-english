@@ -1,0 +1,599 @@
+{
+ "id": "al-s11",
+ "units": [
+  {
+   "id": "al-07",
+   "title": "기술과 사회",
+   "goal": "기술이 사회에 준 영향을 장단점으로 논하기",
+   "words": [
+    [
+     "artificial intelligence",
+     "인공지능"
+    ],
+    [
+     "replace",
+     "대체하다"
+    ],
+    [
+     "privacy",
+     "사생활"
+    ],
+    [
+     "benefit",
+     "이점"
+    ],
+    [
+     "concern",
+     "우려"
+    ],
+    [
+     "society",
+     "사회"
+    ],
+    [
+     "impact",
+     "영향"
+    ],
+    [
+     "on the downside",
+     "단점으로는"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "Artificial intelligence has had a huge impact on society.",
+     "ko": "인공지능은 사회에 큰 영향을 줬어요.",
+     "tip": "주제 문장"
+    },
+    {
+     "en": "One major benefit is that it saves time.",
+     "ko": "주요 이점 하나는 시간을 아껴 준다는 거예요.",
+     "tip": "One major benefit is that ~"
+    },
+    {
+     "en": "On the downside, some people worry it will replace jobs.",
+     "ko": "단점으로는 일자리를 대체할까 걱정하는 사람들이 있어요.",
+     "tip": "단점 전환"
+    },
+    {
+     "en": "Privacy is another big concern.",
+     "ko": "사생활도 또 다른 큰 우려예요.",
+     "tip": "another concern"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "What do you think about AI in daily life?",
+     "일상 속 AI에 대해 어떻게 생각해요?"
+    ],
+    [
+     "B",
+     "I think artificial intelligence has had a huge impact on society.",
+     "인공지능이 사회에 큰 영향을 줬다고 생각해요."
+    ],
+    [
+     "A",
+     "Is it positive?",
+     "긍정적이에요?"
+    ],
+    [
+     "B",
+     "Mostly. One major benefit is that it saves time. I use it at work every day.",
+     "대체로요. 주요 이점은 시간을 아껴 준다는 거예요. 회사에서 매일 써요."
+    ],
+    [
+     "A",
+     "Any worries?",
+     "걱정되는 건요?"
+    ],
+    [
+     "B",
+     "On the downside, it may replace some jobs, and privacy is another big concern.",
+     "단점으로는 일부 일자리를 대체할 수 있고, 사생활도 큰 우려예요."
+    ]
+   ],
+   "task": {
+    "q": "How has technology like AI affected people in your country? Talk about both the benefits and the concerns.",
+    "qko": "AI 같은 기술이 당신 나라 사람들에게 어떤 영향을 줬나요? 이점과 우려를 모두 말해 주세요.",
+    "template": "In my view, {기술} has had a huge impact on {영역}. One major benefit is that {이점}. For example, {예시}. Moreover, {이점 2}. On the downside, {우려 1}. Another concern is {우려 2}. Personally, I think {내 입장} as long as {조건}.",
+    "sample": "In my view, artificial intelligence has had a huge impact on how people in Korea work and study. One major benefit is that it saves a lot of time on repetitive tasks. For example, I use an AI tool to summarize long documents, and it cuts my work time in half. Moreover, students can get explanations anytime, even late at night. On the downside, many people worry that AI will replace jobs such as customer service or translation. Another concern is privacy, because we share a lot of personal data with these services. Personally, I think AI is a powerful tool as long as people learn to use it wisely and companies protect our data."
+   }
+  },
+  {
+   "id": "al-08",
+   "title": "환경 문제",
+   "goal": "사회 문제를 원인, 현상, 해결책으로 말하기",
+   "words": [
+    [
+     "pollution",
+     "오염"
+    ],
+    [
+     "single-use",
+     "일회용"
+    ],
+    [
+     "reduce",
+     "줄이다"
+    ],
+    [
+     "government",
+     "정부"
+    ],
+    [
+     "individual",
+     "개인"
+    ],
+    [
+     "cause",
+     "원인"
+    ],
+    [
+     "solution",
+     "해결책"
+    ],
+    [
+     "responsibility",
+     "책임"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "One of the biggest causes is single-use plastic.",
+     "ko": "가장 큰 원인 중 하나는 일회용 플라스틱이에요.",
+     "tip": "원인 제시"
+    },
+    {
+     "en": "The government should make stricter rules.",
+     "ko": "정부가 더 엄격한 규칙을 만들어야 해요.",
+     "tip": "should로 해결책"
+    },
+    {
+     "en": "At the same time, individuals have a responsibility too.",
+     "ko": "동시에 개인에게도 책임이 있어요.",
+     "tip": "At the same time으로 균형"
+    },
+    {
+     "en": "For my part, I try to reduce waste by using a tumbler.",
+     "ko": "저로서는 텀블러를 써서 쓰레기를 줄이려 해요.",
+     "tip": "For my part = 저로서는"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "What environmental problems does your country have?",
+     "당신 나라엔 어떤 환경 문제가 있나요?"
+    ],
+    [
+     "B",
+     "Plastic waste is a big problem. One of the biggest causes is single-use plastic from delivery food.",
+     "플라스틱 쓰레기가 큰 문제예요. 큰 원인 중 하나는 배달 음식의 일회용 플라스틱이에요."
+    ],
+    [
+     "A",
+     "What can be done?",
+     "뭘 할 수 있을까요?"
+    ],
+    [
+     "B",
+     "The government should make stricter rules for companies.",
+     "정부가 기업에 더 엄격한 규칙을 만들어야 해요."
+    ],
+    [
+     "A",
+     "Is that enough?",
+     "그걸로 충분해요?"
+    ],
+    [
+     "B",
+     "No. At the same time, individuals have a responsibility. For my part, I use a tumbler and say no to extra spoons.",
+     "아니요. 동시에 개인도 책임이 있어요. 저는 텀블러를 쓰고 일회용 숟가락은 거절해요."
+    ]
+   ],
+   "task": {
+    "q": "What is an environmental problem in your country? Explain its causes and what should be done about it.",
+    "qko": "당신 나라의 환경 문제는 무엇인가요? 원인과 해결책을 설명해 주세요.",
+    "template": "One serious environmental problem in my country is {문제}. One of the biggest causes is {원인}. As a result, {현상}. I think the government should {정부 해결책}. At the same time, individuals have a responsibility too. For my part, I {내 실천}. If everyone {조건}, {기대 결과}.",
+    "sample": "One serious environmental problem in Korea is plastic waste. One of the biggest causes is food delivery, which became extremely popular during the pandemic. As a result, every apartment complex has mountains of plastic containers on recycling day. I think the government should require restaurants to use reusable containers or charge for single-use ones. At the same time, individuals have a responsibility too. For my part, I carry a tumbler and always choose the no-spoon option when I order. If everyone made small changes like that, we could reduce a huge amount of waste."
+   }
+  },
+  {
+   "id": "al-09",
+   "title": "업계와 트렌드",
+   "goal": "내 분야의 최근 트렌드와 이유, 전망 말하기",
+   "words": [
+    [
+     "industry",
+     "업계"
+    ],
+    [
+     "trend",
+     "트렌드"
+    ],
+    [
+     "demand",
+     "수요"
+    ],
+    [
+     "remote",
+     "원격의"
+    ],
+    [
+     "competitive",
+     "경쟁이 치열한"
+    ],
+    [
+     "recently",
+     "최근"
+    ],
+    [
+     "predict",
+     "예측하다"
+    ],
+    [
+     "skill",
+     "기술, 역량"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "A big trend in my industry recently is remote work.",
+     "ko": "최근 우리 업계의 큰 트렌드는 원격 근무예요.",
+     "tip": "트렌드 제시"
+    },
+    {
+     "en": "This is mainly because companies want to save costs.",
+     "ko": "주로 회사가 비용을 아끼고 싶어서예요.",
+     "tip": "mainly because"
+    },
+    {
+     "en": "As a result, the job market has become more competitive.",
+     "ko": "그 결과 취업 시장이 더 치열해졌어요.",
+     "tip": "결과"
+    },
+    {
+     "en": "I predict that this trend will continue for a while.",
+     "ko": "이 트렌드는 한동안 계속될 거라고 예상해요.",
+     "tip": "전망"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "What are some trends in your field?",
+     "당신 분야의 트렌드는 뭐가 있나요?"
+    ],
+    [
+     "B",
+     "In software, a big trend recently is using AI tools for coding.",
+     "소프트웨어에선 최근 코딩에 AI 도구를 쓰는 게 큰 트렌드예요."
+    ],
+    [
+     "A",
+     "Why is that?",
+     "왜 그런가요?"
+    ],
+    [
+     "B",
+     "It's mainly because companies want to work faster with smaller teams.",
+     "주로 회사가 작은 팀으로 더 빨리 일하고 싶어서예요."
+    ],
+    [
+     "A",
+     "How does it affect people?",
+     "사람들에게 어떤 영향이 있죠?"
+    ],
+    [
+     "B",
+     "As a result, the job market has become more competitive, and I predict that new skills will matter more.",
+     "그 결과 취업 시장이 더 치열해졌고, 새로운 역량이 더 중요해질 거라 예상해요."
+    ]
+   ],
+   "task": {
+    "q": "Talk about a recent trend in your field or an industry you're interested in. Why is it happening, and what will happen next?",
+    "qko": "당신 분야나 관심 업계의 최근 트렌드를 말해 주세요. 왜 생겼고 앞으로 어떻게 될까요?",
+    "template": "A big trend in {분야} recently is {트렌드}. This is mainly because {이유 1}. In addition, {이유 2}. As a result, {영향}. For example, {예시}. I predict that {전망}. That's why I'm {내 준비} these days.",
+    "sample": "A big trend in the software industry recently is using AI tools to write and review code. This is mainly because companies want to build products faster with smaller teams. In addition, the tools have become much more accurate over the last two years. As a result, the job market for junior developers has become more competitive. For example, many companies now ask applicants how they use AI in their projects. I predict that developers who understand system design and can check AI output carefully will be in high demand. That's why I'm practicing backend architecture and testing these days, not just coding."
+   }
+  },
+  {
+   "id": "al-10",
+   "title": "장단점 비교하고 결론 내리기",
+   "goal": "두 선택지를 공정하게 비교한 뒤 내 결론 말하기",
+   "words": [
+    [
+     "pros and cons",
+     "장단점"
+    ],
+    [
+     "advantage",
+     "장점"
+    ],
+    [
+     "disadvantage",
+     "단점"
+    ],
+    [
+     "whereas",
+     "반면"
+    ],
+    [
+     "depends on",
+     "~에 달려 있다"
+    ],
+    [
+     "weigh",
+     "따져 보다"
+    ],
+    [
+     "lean toward",
+     "~쪽으로 기울다"
+    ],
+    [
+     "in the long run",
+     "장기적으로"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "Both options have pros and cons.",
+     "ko": "두 선택지 모두 장단점이 있어요.",
+     "tip": "공정하게 시작"
+    },
+    {
+     "en": "City life is convenient, whereas country life is peaceful.",
+     "ko": "도시 생활은 편리한 반면 시골 생활은 평화로워요.",
+     "tip": "whereas로 대비"
+    },
+    {
+     "en": "It really depends on your situation.",
+     "ko": "정말 상황에 따라 달라요.",
+     "tip": "depends on"
+    },
+    {
+     "en": "Personally, I lean toward city life, at least for now.",
+     "ko": "개인적으로 적어도 지금은 도시 생활 쪽이에요.",
+     "tip": "lean toward로 부드러운 결론"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Would you rather live in a big city or the countryside?",
+     "큰 도시와 시골 중 어디에 살고 싶어요?"
+    ],
+    [
+     "B",
+     "Both options have pros and cons. City life is convenient, whereas country life is peaceful.",
+     "둘 다 장단점이 있어요. 도시는 편리하고 시골은 평화로워요."
+    ],
+    [
+     "A",
+     "What are the disadvantages?",
+     "단점은요?"
+    ],
+    [
+     "B",
+     "Cities are expensive and crowded. On the other hand, the countryside has fewer jobs.",
+     "도시는 비싸고 붐벼요. 반면 시골은 일자리가 적어요."
+    ],
+    [
+     "A",
+     "So which one?",
+     "그래서 어느 쪽이요?"
+    ],
+    [
+     "B",
+     "It depends on your situation, but I lean toward city life for now. In the long run, I'd like a quiet place.",
+     "상황에 따라 다르지만 지금은 도시 쪽이에요. 장기적으로는 조용한 곳이 좋아요."
+    ]
+   ],
+   "task": {
+    "q": "Compare living in a big city with living in the countryside. Which do you prefer and why?",
+    "qko": "큰 도시와 시골 생활을 비교하고 어느 쪽이 좋은지 이유와 함께 말해 주세요.",
+    "template": "Both {선택지 A} and {선택지 B} have pros and cons. The biggest advantage of A is {A 장점}, whereas B {B 장점}. However, A {A 단점}. On the other hand, B {B 단점}. It really depends on {조건}. Personally, I lean toward {선택} because {이유}. In the long run, {장기 생각}.",
+    "sample": "Both city life and country life have pros and cons. The biggest advantage of living in Seoul is convenience, whereas the countryside offers clean air and peace. However, the city is expensive, crowded, and noisy at night. On the other hand, the countryside has fewer jobs and hospitals, which can be a real problem. It really depends on your age and your job. Personally, I lean toward city life for now because my career opportunities are all here. In the long run, though, I'd love to move to a small town near the sea and work remotely."
+   }
+  },
+  {
+   "id": "al-11",
+   "title": "가정해서 말하기",
+   "goal": "만약 ~라면을 써서 상상과 이유 말하기",
+   "words": [
+    [
+     "if I could",
+     "내가 ~할 수 있다면"
+    ],
+    [
+     "would",
+     "~할 것이다"
+    ],
+    [
+     "if I had",
+     "내가 ~가 있다면"
+    ],
+    [
+     "imagine",
+     "상상하다"
+    ],
+    [
+     "dream",
+     "꿈"
+    ],
+    [
+     "wish",
+     "바라다"
+    ],
+    [
+     "probably",
+     "아마"
+    ],
+    [
+     "regret",
+     "후회하다"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "If I could live anywhere, I would live in Vancouver.",
+     "ko": "어디서든 살 수 있다면 밴쿠버에 살 거예요.",
+     "tip": "If I could ~, I would ~"
+    },
+    {
+     "en": "If I had more time, I would learn to play the piano.",
+     "ko": "시간이 더 있다면 피아노를 배울 거예요.",
+     "tip": "If I had ~, I would ~"
+    },
+    {
+     "en": "I wish I had started earlier.",
+     "ko": "더 일찍 시작했으면 좋았을 텐데요.",
+     "tip": "I wish I had + 과거분사 = 아쉬움"
+    },
+    {
+     "en": "I would probably spend my weekends hiking.",
+     "ko": "아마 주말마다 등산을 할 거예요.",
+     "tip": "would probably"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "If you could live in any country, where would you live?",
+     "어느 나라든 살 수 있다면 어디에 살래요?"
+    ],
+    [
+     "B",
+     "If I could live anywhere, I would live in Vancouver.",
+     "어디든 살 수 있다면 밴쿠버에 살 거예요."
+    ],
+    [
+     "A",
+     "Why there?",
+     "왜요?"
+    ],
+    [
+     "B",
+     "It has mountains and the sea. I would probably spend my weekends hiking.",
+     "산과 바다가 있어요. 아마 주말마다 등산할 거예요."
+    ],
+    [
+     "A",
+     "Is there anything stopping you?",
+     "막는 게 있어요?"
+    ],
+    [
+     "B",
+     "My English isn't good enough yet. I wish I had started studying earlier.",
+     "영어가 아직 부족해요. 더 일찍 공부를 시작했으면 좋았을 텐데요."
+    ]
+   ],
+   "task": {
+    "q": "If you could change one thing about your life, what would it be? Why, and what would be different?",
+    "qko": "인생에서 한 가지를 바꿀 수 있다면 무엇을 바꾸겠어요? 이유와 무엇이 달라질지 말해 주세요.",
+    "template": "If I could change one thing about my life, I would {바꾸고 싶은 것}. To be honest, I wish I had {과거 아쉬움}. If I had {조건}, I would {상상 1}. I would probably {상상 2}. Of course, {현실적 한계}. But {지금 할 수 있는 것}.",
+    "sample": "If I could change one thing about my life, I would start learning English ten years earlier. To be honest, I wish I had taken it more seriously in high school instead of just memorizing words for tests. If I had good English skills now, I would apply to global tech companies without hesitation. I would probably also travel alone more and make friends from different countries. Of course, I can't go back in time. But I can practice a little every day from now on, and that's exactly what I'm doing."
+   }
+  },
+  {
+   "id": "al-12",
+   "title": "반대 의견 다루기",
+   "goal": "상대 의견을 인정한 뒤 내 입장을 지키며 말하기",
+   "words": [
+    [
+     "some people argue",
+     "어떤 사람들은 주장한다"
+    ],
+    [
+     "that may be true",
+     "그럴 수도 있다"
+    ],
+    [
+     "however",
+     "하지만"
+    ],
+    [
+     "point of view",
+     "관점"
+    ],
+    [
+     "on balance",
+     "모든 걸 따져 보면"
+    ],
+    [
+     "fair",
+     "타당한"
+    ],
+    [
+     "convinced",
+     "확신하는"
+    ],
+    [
+     "counterargument",
+     "반론"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "Some people argue that video games are a waste of time.",
+     "ko": "어떤 사람들은 게임이 시간 낭비라고 주장해요.",
+     "tip": "반대 의견 소개"
+    },
+    {
+     "en": "That may be true in some cases.",
+     "ko": "어떤 경우엔 그럴 수도 있어요.",
+     "tip": "먼저 인정"
+    },
+    {
+     "en": "However, from my point of view, games can teach teamwork.",
+     "ko": "하지만 제 관점에선 게임이 팀워크를 가르쳐 줄 수 있어요.",
+     "tip": "내 입장으로 전환"
+    },
+    {
+     "en": "On balance, I'm convinced that games do more good than harm.",
+     "ko": "모든 걸 따져 보면, 게임은 해보다 득이 많다고 확신해요.",
+     "tip": "On balance로 결론"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Do you think video games are bad for young people?",
+     "게임이 젊은 사람들에게 나쁘다고 생각해요?"
+    ],
+    [
+     "B",
+     "Some people argue that games are a waste of time, and that may be true in some cases.",
+     "어떤 사람들은 시간 낭비라고 하는데, 어떤 경우엔 그럴 수도 있어요."
+    ],
+    [
+     "A",
+     "But?",
+     "하지만요?"
+    ],
+    [
+     "B",
+     "However, from my point of view, many games teach teamwork and problem solving.",
+     "하지만 제 관점에선 많은 게임이 팀워크와 문제 해결을 가르쳐요."
+    ],
+    [
+     "A",
+     "What about addiction?",
+     "중독 문제는요?"
+    ],
+    [
+     "B",
+     "That's a fair point. Parents should set limits. But on balance, I'm convinced games do more good than harm.",
+     "타당한 지적이에요. 부모가 제한을 둬야죠. 하지만 따져 보면 득이 더 많다고 확신해요."
+    ]
+   ],
+   "task": {
+    "q": "Some people say social media does more harm than good. What do you think? Mention the other side too.",
+    "qko": "소셜 미디어가 득보다 해가 많다는 의견이 있어요. 어떻게 생각하나요? 반대쪽 의견도 언급해 주세요.",
+    "template": "Some people argue that {반대 의견}. That may be true {인정 범위}. For example, {반대쪽 근거}. However, from my point of view, {내 입장}. {근거 1}. Moreover, {근거 2}. On balance, I'm convinced that {결론}, as long as {조건}.",
+    "sample": "Some people argue that social media does more harm than good, especially for teenagers. That may be true when people spend hours scrolling and comparing themselves to others. For example, studies show that heavy use is linked to anxiety and poor sleep. However, from my point of view, social media is just a tool, and it depends on how we use it. It helps small businesses find customers and lets people stay in touch with friends abroad. Moreover, I found my current study group through an online community. On balance, I'm convinced that social media does more good than harm, as long as we set clear limits on our screen time."
+   }
+  }
+ ]
+}

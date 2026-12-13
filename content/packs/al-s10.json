@@ -1,0 +1,599 @@
+{
+ "id": "al-s10",
+ "units": [
+  {
+   "id": "al-01",
+   "title": "서론-본론-결론 구조",
+   "goal": "한 답을 문단처럼 처음, 중간, 끝으로 짜기",
+   "words": [
+    [
+     "to begin with",
+     "먼저"
+    ],
+    [
+     "main point",
+     "핵심"
+    ],
+    [
+     "furthermore",
+     "게다가"
+    ],
+    [
+     "in addition",
+     "또한"
+    ],
+    [
+     "to sum up",
+     "요약하면"
+    ],
+    [
+     "structure",
+     "구조"
+    ],
+    [
+     "clearly",
+     "분명하게"
+    ],
+    [
+     "conclude",
+     "결론 내리다"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "To begin with, let me give you some background.",
+     "ko": "먼저 배경을 조금 말씀드릴게요.",
+     "tip": "서론: 배경 한 문장"
+    },
+    {
+     "en": "My main point is that it changed my daily life.",
+     "ko": "제 핵심은 그게 제 일상을 바꿨다는 거예요.",
+     "tip": "핵심 문장을 먼저 던지기"
+    },
+    {
+     "en": "Furthermore, it helped me meet new people.",
+     "ko": "게다가 새로운 사람을 만나게 해 줬어요.",
+     "tip": "본론 두 번째 근거"
+    },
+    {
+     "en": "To sum up, it was one of the best decisions I've made.",
+     "ko": "요약하면 제가 한 최고의 결정 중 하나였어요.",
+     "tip": "결론: 핵심을 다시 한 번"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Tell me about a decision that changed your life.",
+     "인생을 바꾼 결정을 말해 주세요."
+    ],
+    [
+     "B",
+     "To begin with, let me give you some background. Two years ago, I was working at a company I didn't enjoy.",
+     "먼저 배경을 말씀드릴게요. 2년 전 저는 즐겁지 않은 회사에 다니고 있었어요."
+    ],
+    [
+     "A",
+     "And then?",
+     "그리고요?"
+    ],
+    [
+     "B",
+     "I decided to learn programming. My main point is that it changed my daily life completely.",
+     "프로그래밍을 배우기로 했어요. 핵심은 그게 제 일상을 완전히 바꿨다는 거예요."
+    ],
+    [
+     "A",
+     "In what way?",
+     "어떤 식으로요?"
+    ],
+    [
+     "B",
+     "I study every evening, and furthermore, I met great people. To sum up, it was one of the best decisions I've made.",
+     "매일 저녁 공부하고, 게다가 좋은 사람들도 만났어요. 요약하면 최고의 결정 중 하나였어요."
+    ]
+   ],
+   "task": {
+    "q": "Tell me about an important decision you made. Organize your answer with an introduction, details, and a conclusion.",
+    "qko": "중요했던 결정을 말해 주세요. 서론, 세부 내용, 결론으로 구성해 주세요.",
+    "template": "To begin with, let me give you some background. {배경}. My main point is that {핵심}. First, {근거 1과 예시}. Furthermore, {근거 2}. In addition, {추가 세부}. To sum up, {핵심 다시}.",
+    "sample": "To begin with, let me give you some background. Two years ago, I was working in sales, and I felt stuck every single day. My main point is that deciding to study backend development changed my whole routine. First, I started taking online classes every evening, and I built small projects on weekends. Furthermore, I joined a study group, so I met people with the same goal. In addition, I became much more confident about solving problems. To sum up, it was one of the best decisions I've ever made, even though it was hard at the beginning."
+   }
+  },
+  {
+   "id": "al-02",
+   "title": "예시와 세부로 살 붙이기",
+   "goal": "주장마다 구체적 예시와 숫자, 장면을 붙이기",
+   "words": [
+    [
+     "specifically",
+     "구체적으로"
+    ],
+    [
+     "for example",
+     "예를 들어"
+    ],
+    [
+     "such as",
+     "~같은"
+    ],
+    [
+     "in particular",
+     "특히"
+    ],
+    [
+     "detail",
+     "세부 사항"
+    ],
+    [
+     "vivid",
+     "생생한"
+    ],
+    [
+     "scene",
+     "장면"
+    ],
+    [
+     "imagine",
+     "상상하다"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "Specifically, I spend about two hours there every Saturday.",
+     "ko": "구체적으로는 매주 토요일 두 시간쯤 거기 있어요.",
+     "tip": "숫자와 요일로 구체화"
+    },
+    {
+     "en": "In particular, I love the smell of the old books.",
+     "ko": "특히 오래된 책 냄새가 좋아요.",
+     "tip": "감각 묘사"
+    },
+    {
+     "en": "There are things such as board games and comics.",
+     "ko": "보드게임이나 만화 같은 것들이 있어요.",
+     "tip": "such as로 예 나열"
+    },
+    {
+     "en": "Imagine a quiet room with big windows and wooden tables.",
+     "ko": "큰 창문과 나무 탁자가 있는 조용한 방을 상상해 보세요.",
+     "tip": "장면을 그려 주는 문장"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Describe a place where you like to relax.",
+     "쉬기 좋아하는 장소를 묘사해 주세요."
+    ],
+    [
+     "B",
+     "It's a small library cafe near my office. Imagine a quiet room with big windows and wooden tables.",
+     "회사 근처 작은 북카페예요. 큰 창문과 나무 탁자가 있는 조용한 방을 상상해 보세요."
+    ],
+    [
+     "A",
+     "What do you do there?",
+     "거기서 뭐 해요?"
+    ],
+    [
+     "B",
+     "Specifically, I spend about two hours there every Saturday reading novels.",
+     "구체적으로 매주 토요일 두 시간쯤 소설을 읽어요."
+    ],
+    [
+     "A",
+     "Why that place?",
+     "왜 거기예요?"
+    ],
+    [
+     "B",
+     "In particular, I love the smell of old books, and they have things such as board games too.",
+     "특히 오래된 책 냄새가 좋고 보드게임 같은 것도 있어요."
+    ]
+   ],
+   "task": {
+    "q": "Describe a place you go to relax in as much detail as possible, and explain why it is special.",
+    "qko": "쉬러 가는 장소를 최대한 자세히 묘사하고 왜 특별한지 말해 주세요.",
+    "template": "The place I go to relax is {장소}. Imagine {장면 묘사}. There are things such as {있는 것들}. Specifically, I {구체적 행동, 숫자 포함}. In particular, I love {좋아하는 세부}. For example, last {언제}, {짧은 일화}. That's why this place is special to me: {이유}.",
+    "sample": "The place I go to relax is a small library cafe about ten minutes from my office. Imagine a quiet room on the second floor with big windows, wooden tables, and soft jazz music. There are things such as old novels, travel magazines, and board games on the shelves. Specifically, I spend about two hours there every Saturday morning with a cup of hand drip coffee. In particular, I love the warm light in the afternoon and the smell of old paper. For example, last week I finished a whole novel there without checking my phone even once. That's why this place is special to me: it is the only place where I can truly slow down."
+   }
+  },
+  {
+   "id": "al-03",
+   "title": "시제 넘나들기",
+   "goal": "과거-현재-미래를 한 답 안에서 자연스럽게 오가기",
+   "words": [
+    [
+     "used to",
+     "예전에 ~했다"
+    ],
+    [
+     "have been",
+     "계속 ~해 왔다"
+    ],
+    [
+     "currently",
+     "현재"
+    ],
+    [
+     "plan to",
+     "~할 계획이다"
+    ],
+    [
+     "in the future",
+     "앞으로"
+    ],
+    [
+     "so far",
+     "지금까지"
+    ],
+    [
+     "eventually",
+     "결국, 언젠가"
+    ],
+    [
+     "hopefully",
+     "바라건대"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "I used to hate exercising.",
+     "ko": "예전엔 운동을 정말 싫어했어요.",
+     "tip": "과거"
+    },
+    {
+     "en": "I have been going to the gym for a year now.",
+     "ko": "지금까지 1년째 헬스장에 다니고 있어요.",
+     "tip": "현재완료진행: 과거부터 지금까지"
+    },
+    {
+     "en": "Currently, I'm training for a ten-kilometer race.",
+     "ko": "현재 10킬로 대회를 준비하고 있어요.",
+     "tip": "현재진행"
+    },
+    {
+     "en": "Next year, I plan to run a half marathon.",
+     "ko": "내년엔 하프 마라톤을 뛸 계획이에요.",
+     "tip": "미래 계획"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "How has your interest in exercise changed?",
+     "운동에 대한 관심이 어떻게 바뀌었나요?"
+    ],
+    [
+     "B",
+     "Honestly, I used to hate exercising. I was always tired.",
+     "솔직히 예전엔 운동을 정말 싫어했어요. 늘 피곤했죠."
+    ],
+    [
+     "A",
+     "And now?",
+     "지금은요?"
+    ],
+    [
+     "B",
+     "I have been going to the gym for a year now. Currently, I'm training for a ten-kilometer race.",
+     "1년째 헬스장에 다니고 있어요. 지금은 10킬로 대회를 준비 중이에요."
+    ],
+    [
+     "A",
+     "What's next?",
+     "다음은요?"
+    ],
+    [
+     "B",
+     "Next year, I plan to run a half marathon. Hopefully, I'll run a full one eventually.",
+     "내년엔 하프 마라톤 계획이에요. 언젠가 풀코스도 뛰고 싶어요."
+    ]
+   ],
+   "task": {
+    "q": "Talk about how one of your interests started, how it is now, and what you plan to do with it in the future.",
+    "qko": "관심사 하나가 어떻게 시작됐고, 지금은 어떻고, 앞으로 어떻게 할지 말해 주세요.",
+    "template": "When I was {시절}, I used to {예전 모습}. Then {계기}. Since then, I have been {계속해 온 것}. So far, {지금까지 성과}. Currently, I'm {지금 하는 것}. In the future, I plan to {계획}. Hopefully, {바람}.",
+    "sample": "When I was in university, I used to hate exercising, and I took the elevator even for two floors. Then my doctor told me that my blood pressure was a little high. Since then, I have been going to the gym three times a week. So far, I have lost about seven kilograms, and I feel much lighter. Currently, I'm training for a ten-kilometer race in the spring. In the future, I plan to run a half marathon with my running club. Hopefully, I'll be able to finish a full marathon before I turn thirty-five."
+   }
+  },
+  {
+   "id": "al-04",
+   "title": "연결어를 다양하게",
+   "goal": "같은 연결어 반복 없이 흐름을 이어 말하기",
+   "words": [
+    [
+     "although",
+     "비록 ~지만"
+    ],
+    [
+     "whereas",
+     "반면"
+    ],
+    [
+     "meanwhile",
+     "그동안"
+    ],
+    [
+     "consequently",
+     "그 결과"
+    ],
+    [
+     "moreover",
+     "더욱이"
+    ],
+    [
+     "nevertheless",
+     "그럼에도"
+    ],
+    [
+     "as soon as",
+     "~하자마자"
+    ],
+    [
+     "while",
+     "~하는 동안"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "Although it was raining, we decided to go out.",
+     "ko": "비가 왔지만 우리는 나가기로 했어요.",
+     "tip": "Although + 문장, 주절"
+    },
+    {
+     "en": "As soon as we arrived, the power went out.",
+     "ko": "도착하자마자 정전이 됐어요.",
+     "tip": "As soon as = ~하자마자"
+    },
+    {
+     "en": "Consequently, we had to eat dinner by candlelight.",
+     "ko": "그 결과 촛불 아래서 저녁을 먹어야 했어요.",
+     "tip": "Consequently = 그 결과"
+    },
+    {
+     "en": "Nevertheless, it turned out to be a great night.",
+     "ko": "그럼에도 아주 좋은 밤이 됐어요.",
+     "tip": "Nevertheless = 그럼에도"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Tell me about a memorable evening.",
+     "기억에 남는 저녁을 말해 주세요."
+    ],
+    [
+     "B",
+     "Although it was raining heavily, my friends and I decided to go to a new restaurant.",
+     "비가 많이 왔지만 친구들과 새 식당에 가기로 했어요."
+    ],
+    [
+     "A",
+     "What happened there?",
+     "거기서 무슨 일이요?"
+    ],
+    [
+     "B",
+     "As soon as we arrived, the power went out. Consequently, we had to eat by candlelight.",
+     "도착하자마자 정전이 돼서 촛불 아래 먹어야 했어요."
+    ],
+    [
+     "A",
+     "That sounds terrible.",
+     "끔찍했겠네요."
+    ],
+    [
+     "B",
+     "Nevertheless, it turned out to be a great night. Moreover, the owner gave us free dessert.",
+     "그럼에도 아주 좋은 밤이었어요. 게다가 사장님이 디저트를 공짜로 줬어요."
+    ]
+   ],
+   "task": {
+    "q": "Tell me about an evening or event that didn't go as expected. Use a variety of connecting words.",
+    "qko": "예상과 다르게 흘러간 저녁이나 행사를 말해 주세요. 다양한 연결어를 써 보세요.",
+    "template": "Although {상황}, {결정}. As soon as {사건}, {결과}. Meanwhile, {동시에 일어난 일}. Consequently, {결과}. Nevertheless, {반전}. Moreover, {추가 좋은 점}. Looking back, {지금 생각}.",
+    "sample": "Although it was raining heavily last December, my friends and I decided to go to a new Italian restaurant downtown. As soon as we sat down, the whole building lost power. Meanwhile, the chef was still cooking with a gas stove in the back. Consequently, we ate pasta by candlelight in complete darkness. Nevertheless, it turned out to be one of the most fun dinners we have ever had. Moreover, the owner gave us free dessert to apologize. Looking back, the unexpected problem is exactly why we still talk about that night."
+   }
+  },
+  {
+   "id": "al-05",
+   "title": "깊이 있는 묘사",
+   "goal": "사람이나 장소를 외모, 성격, 영향까지 깊게 묘사하기",
+   "words": [
+    [
+     "personality",
+     "성격"
+    ],
+    [
+     "generous",
+     "너그러운"
+    ],
+    [
+     "influence",
+     "영향"
+    ],
+    [
+     "admire",
+     "존경하다"
+    ],
+    [
+     "appearance",
+     "외모"
+    ],
+    [
+     "attitude",
+     "태도"
+    ],
+    [
+     "whenever",
+     "~할 때마다"
+    ],
+    [
+     "thanks to",
+     "~덕분에"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "She has a warm smile and short gray hair.",
+     "ko": "그녀는 따뜻한 미소와 짧은 회색 머리를 가졌어요.",
+     "tip": "외모"
+    },
+    {
+     "en": "What I admire most is her attitude toward people.",
+     "ko": "제가 가장 존경하는 건 사람을 대하는 태도예요.",
+     "tip": "What I admire most is ~"
+    },
+    {
+     "en": "Whenever I had a problem, she listened patiently.",
+     "ko": "제가 문제가 있을 때마다 참을성 있게 들어줬어요.",
+     "tip": "Whenever + 과거"
+    },
+    {
+     "en": "Thanks to her, I became a more patient person.",
+     "ko": "그분 덕분에 저는 더 참을성 있는 사람이 됐어요.",
+     "tip": "영향으로 마무리"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "Describe someone who influenced you.",
+     "당신에게 영향을 준 사람을 묘사해 주세요."
+    ],
+    [
+     "B",
+     "My high school teacher, Ms. Park. She has a warm smile and short gray hair.",
+     "고등학교 박 선생님이요. 따뜻한 미소에 짧은 회색 머리예요."
+    ],
+    [
+     "A",
+     "What is she like?",
+     "어떤 분이에요?"
+    ],
+    [
+     "B",
+     "She is generous and calm. What I admire most is her attitude toward people.",
+     "너그럽고 차분해요. 가장 존경하는 건 사람을 대하는 태도예요."
+    ],
+    [
+     "A",
+     "How did she influence you?",
+     "어떻게 영향을 줬어요?"
+    ],
+    [
+     "B",
+     "Whenever I had a problem, she listened patiently. Thanks to her, I became more patient.",
+     "제가 고민이 있을 때마다 참을성 있게 들어 주셨어요. 덕분에 저도 더 참을성 있게 됐어요."
+    ]
+   ],
+   "task": {
+    "q": "Describe a person who has had a big influence on you: appearance, personality, and how they changed you.",
+    "qko": "당신에게 큰 영향을 준 사람을 외모, 성격, 당신을 어떻게 바꿨는지까지 묘사해 주세요.",
+    "template": "The person who influenced me the most is {사람}. {외모 묘사}. As for personality, {성격}. What I admire most is {존경하는 점}. For example, {일화}. Whenever {반복된 상황}, {그 사람 행동}. Thanks to {그 사람}, I {변한 점}.",
+    "sample": "The person who influenced me the most is my high school math teacher, Ms. Park. She is a small woman with short gray hair, round glasses, and a very warm smile. As for personality, she is calm, generous, and surprisingly funny. What I admire most is how she treated every student with respect, even the ones who never studied. For example, when I failed an exam badly, she stayed after school for two weeks to help me. Whenever I wanted to give up, she said that slow progress is still progress. Thanks to her, I learned to be patient with myself, and I still use that lesson at work."
+   }
+  },
+  {
+   "id": "al-06",
+   "title": "AL 구조 콤보",
+   "goal": "구조, 세부, 시제, 연결어를 한 답에 모두 쓰기",
+   "words": [
+    [
+     "overall",
+     "전반적으로"
+    ],
+    [
+     "key",
+     "핵심적인"
+    ],
+    [
+     "turning point",
+     "전환점"
+    ],
+    [
+     "looking back",
+     "돌이켜보면"
+    ],
+    [
+     "looking ahead",
+     "앞으로를 보면"
+    ],
+    [
+     "in contrast",
+     "대조적으로"
+    ],
+    [
+     "significant",
+     "중요한"
+    ],
+    [
+     "definitely",
+     "확실히"
+    ]
+   ],
+   "patterns": [
+    {
+     "en": "Looking back, that year was a turning point for me.",
+     "ko": "돌이켜보면 그해가 제 전환점이었어요.",
+     "tip": "회고형 서론"
+    },
+    {
+     "en": "In contrast, my life now is much more balanced.",
+     "ko": "대조적으로 지금 제 생활은 훨씬 균형 잡혀 있어요.",
+     "tip": "과거와 현재 대조"
+    },
+    {
+     "en": "The key change was learning to say no.",
+     "ko": "핵심 변화는 거절하는 법을 배운 거예요.",
+     "tip": "핵심을 한 문장으로"
+    },
+    {
+     "en": "Looking ahead, I definitely want to keep this balance.",
+     "ko": "앞으로도 이 균형을 꼭 유지하고 싶어요.",
+     "tip": "미래로 결론"
+    }
+   ],
+   "dialog": [
+    [
+     "A",
+     "How has your work-life balance changed over the years?",
+     "몇 년 사이 일과 삶의 균형이 어떻게 바뀌었나요?"
+    ],
+    [
+     "B",
+     "Looking back, my first year at work was a turning point. I worked until midnight almost every day.",
+     "돌이켜보면 입사 첫해가 전환점이었어요. 거의 매일 자정까지 일했어요."
+    ],
+    [
+     "A",
+     "What changed?",
+     "뭐가 바뀌었어요?"
+    ],
+    [
+     "B",
+     "I got sick, and I realized something had to change. The key change was learning to say no.",
+     "아파서 뭔가 바꿔야 한다는 걸 깨달았어요. 핵심은 거절하는 법을 배운 거예요."
+    ],
+    [
+     "A",
+     "And now?",
+     "지금은요?"
+    ],
+    [
+     "B",
+     "In contrast, my life now is much more balanced. Looking ahead, I definitely want to keep it that way.",
+     "대조적으로 지금은 훨씬 균형 잡혀 있어요. 앞으로도 꼭 그렇게 유지하고 싶어요."
+    ]
+   ],
+   "task": {
+    "q": "How has your lifestyle changed over the last few years? What caused the change, and how do you see it in the future?",
+    "qko": "지난 몇 년간 생활 방식이 어떻게 바뀌었나요? 원인은 무엇이고, 앞으로는 어떨 것 같나요?",
+    "template": "Looking back, {과거 상황}. At that time, I used to {과거 습관}. The turning point was when {계기}. The key change was {핵심 변화}. In contrast, these days {현재 모습}. For instance, {예시}. Overall, {평가}. Looking ahead, I {미래 계획}, because {이유}.",
+    "sample": "Looking back, my first two years at work were completely unbalanced. At that time, I used to work until midnight and eat dinner at my desk almost every day. The turning point was when I got sick for a week and couldn't even get out of bed. The key change was learning to set clear limits, such as not checking messages after eight. In contrast, these days I leave the office on time, cook dinner, and go running twice a week. For instance, last night I made pasta and watched a movie with my roommate. Overall, I am happier and, surprisingly, more productive at work. Looking ahead, I definitely want to protect this balance, because I realized that health is the foundation of everything."
+   }
+  }
+ ]
+}
