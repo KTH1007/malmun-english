@@ -683,3 +683,7 @@ h1 { font-size: 1.5rem; } h2 { font-size: 1.25rem; } h3 { font-size: 1.08rem; }
 .node-title { flex: 1; min-width: 0; }
 .node .stars { flex: none; }
 .home > .path { margin-top: 8px; }
+.stepper .st.st.on:not(.locked) .st-dot { background: var(--brand); color: #fff; }
+.pill.link { border-width: 1px; }
+.pill { font-weight: 600; }
+.dot-badge { font-size: .78rem; line-height: 1; }
