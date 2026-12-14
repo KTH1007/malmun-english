@@ -64,7 +64,7 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, c
     const pass = r.score >= PASS;
     clear(out).append(
       h("div", { class: `sc-score ${pass ? "good" : "bad"}` },
-        h("b", null, Math.round(r.score * 100) + "점"), h("span", null, verdict(r.score))),
+        h("b", null, Math.round(r.score * 100) + "점"), h("span", null, verdict(r.score).label)),
       said ? h("div", { class: "muted small" }, (how === "voice" ? "들린 말: " : "쓴 말: ") + said) : null,
       r.missed.length ? h("div", { class: "chips" }, h("span", { class: "small muted" }, "놓친 단어"),
         r.missed.map(w => h("button", { class: "chip miss", onclick: () => ctx.say(w, 0.8) }, icon("speaker", "ic sm"), w))) : null

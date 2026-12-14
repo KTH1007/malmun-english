@@ -59,9 +59,16 @@ export function helpers(w) {
     if (!el) throw new Error(`못 찾음: ${sel} ${t || ""}\n화면: ${text($("#view")).slice(0, 400)}`);
     el.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
     await sleep(15);
+    noJunk();
     return el;
   }
-  async function go(hash) { w.location.hash = hash; await sleep(40); }
+  // 화면에 null, undefined, NaN, [object Object] 같은 깨진 글자가 보이면 바로 실패
+  function noJunk() {
+    const t = w.document.body.textContent;
+    const m = t.match(/\[object \w+\]|\bundefined\b|\bNaN\b|\bnull\b/);
+    if (m) throw new Error(`화면에 깨진 글자 "${m[0]}": ...${t.slice(Math.max(0, m.index - 80), m.index + 40)}...`);
+  }
+  async function go(hash) { w.location.hash = hash; await sleep(40); noJunk(); }
   async function waitFor(fn, ms = 3000, what = "") {
     const t0 = Date.now();
     while (Date.now() - t0 < ms) { const v = fn(); if (v) return v; await sleep(10); }

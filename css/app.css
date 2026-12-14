@@ -504,3 +504,9 @@ textarea.answer-box { min-height: 140px; line-height: 1.6; }
 .pill.lv-AL, .pill.lv-IH { background: var(--mint-soft); color: var(--mint); }
 .pill.lv-NL, .pill.lv-NM, .pill.lv-NH, .pill.lv-IL { background: var(--coral-soft); color: var(--coral); }
 .answer { display: grid; gap: 10px; }
+
+/* 숨김 속성은 어떤 display 규칙보다 우선 (타이핑 칸이 처음부터 보이던 문제) */
+[hidden] { display: none !important; }
+.sc-type .btn { flex: 0 0 auto; white-space: nowrap; }
+.sc-type input { flex: 1 1 auto; min-width: 0; }
+.flash + .speak-check, .card + .speak-check { margin-top: 14px; }

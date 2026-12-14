@@ -2,6 +2,7 @@
 
 export function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
+  el.append = safeAppend;
   if (attrs) for (const [k, v] of Object.entries(attrs)) {
     if (v == null || v === false) continue;
     if (k === "class") el.className = v;
@@ -13,14 +14,18 @@ export function h(tag, attrs, ...kids) {
   append(el, kids);
   return el;
 }
+let NATIVE = null;
+const nativeAppend = { call: (el, c) => (NATIVE || (NATIVE = document.defaultView.Element.prototype.append)).call(el, c) };
 export function append(el, kids) {
   for (const c of kids.flat(Infinity)) {
     if (c == null || c === false) continue;
-    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    nativeAppend.call(el, c instanceof Node ? c : document.createTextNode(String(c)));
   }
   return el;
 }
-export function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
+// 기본 append는 null을 "null" 글자로 넣는다. 조건부 자식(cond ? x : null)을 안전하게 넣도록 바꿔 둔다.
+function safeAppend(...kids) { return append(this, kids); }
+export function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); el.append = safeAppend; return el; }
 
 const NS = "http://www.w3.org/2000/svg";
 export function svg(tag, attrs = {}, ...kids) {
