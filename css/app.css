@@ -510,3 +510,4 @@ textarea.answer-box { min-height: 140px; line-height: 1.6; }
 .sc-type .btn { flex: 0 0 auto; white-space: nowrap; }
 .sc-type input { flex: 1 1 auto; min-width: 0; }
 .flash + .speak-check, .card + .speak-check { margin-top: 14px; }
+.speak-check + .row { margin-top: 14px; }
