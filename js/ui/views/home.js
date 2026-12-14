@@ -33,7 +33,7 @@ export function homeView(app) {
       h("span", { class: "small muted" }, G.goalMet(s, t) ? "오늘 목표 완료" : "오늘 목표 XP")));
 
   const quick = h("div", { class: "quick" },
-    h("a", { class: `qcard ${due ? "hot" : ""}`, href: "#review" }, icon("repeat"), h("b", null, due ? `복습 ${due}개` : "복습"), h("span", null, due ? "틀린 것만 다시" : "오늘 복습 끝")),
+    h("a", { class: `qcard ${due ? "hot" : ""}`, href: "#review" }, icon("repeat"), h("b", null, due ? `복습 ${due}개` : "복습"), h("span", null, due ? "틀린 것만 다시" : (Object.keys(s.srs).length ? "오늘 복습 끝" : "아직 복습할 게 없어요"))),
     h("a", { class: "qcard daily", href: "#daily" }, icon("sparkle"), h("b", null, d.en), h("span", null, "오늘의 표현")));
 
   const head = h("section", { class: "track-head" },

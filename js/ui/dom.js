@@ -129,7 +129,8 @@ export function confirmBox({ title, body, ok = "확인", cancel = "취소", dang
           cancel ? h("button", { class: "btn ghost", onclick: () => close(false) }, cancel) : null,
           h("button", { class: `btn ${danger ? "danger" : "primary"}`, onclick: () => close(true) }, ok))));
     document.body.append(wrap);
-    wrap.querySelector(".btn:last-child").focus();
+    // 지우기처럼 되돌릴 수 없는 확인은 실수로 엔터를 눌러도 괜찮게 취소에 먼저 초점을 둔다
+    (danger && cancel ? wrap.querySelector(".btn.ghost") : wrap.querySelector(".btn:last-child")).focus();
   });
 }
 

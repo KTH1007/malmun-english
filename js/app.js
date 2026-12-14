@@ -50,6 +50,10 @@ const ROUTES = [
 
 const LISTEN_WORDS = /듣기|천천히|원어민/;
 // 소리를 내는 버튼인지: 큰 재생 버튼, 대화 줄, 놓친 단어 칩, 이름에 듣기가 들어간 버튼
+function statChip(cls, label, explain, ...kids) {
+  return h("button", { type: "button", class: cls, title: label, "aria-label": label, onclick: () => toast(explain, "info", 3200) }, ...kids);
+}
+
 export function isListenButton(el) {
   if (!el || !el.matches) return false;
   if (el.matches(".big-play, .line, .chip.miss")) return true;
@@ -186,10 +190,11 @@ export class App {
     clear(this.top).append(
       h("a", { class: "brand", href: "#home", "aria-label": "말문 처음으로" }, mascot("happy", 30), h("span", null, "말문")),
       h("div", { class: "stats" },
-        h("span", { class: `stat flame ${G.goalMet(s, t) ? "lit" : ""}`, title: "연속 학습일" }, icon("flame", "ic sm"), st),
-        h("span", { class: "stat shield", title: "보호권" }, icon("shield", "ic sm"), s.freezes),
-        h("span", { class: "stat xp", title: `오늘 경험치 ${xp}/${goal}` }, ring(xp, goal, 26, 4), h("b", null, xp)),
-        h("span", { class: "stat lv", title: G.levelTitle(lv.level) }, "Lv." + lv.level)));
+        // 아이콘만으로는 뜻을 모르니 누르면 짧게 알려 준다
+        statChip(`stat flame ${G.goalMet(s, t) ? "lit" : ""}`, "연속 학습일", `연속 학습 ${st}일째예요. 하루 목표 ${goal} XP를 채우면 하루가 이어져요.`, icon("flame", "ic sm"), st),
+        statChip("stat shield", "보호권", `보호권 ${s.freezes}개. 하루를 놓쳐도 연속 기록을 지켜 줘요. 7일 연속이면 하나 받아요.`, icon("shield", "ic sm"), s.freezes),
+        statChip("stat xp", `오늘 경험치 ${xp}/${goal}`, `오늘 ${xp} XP를 모았어요. 하루 목표는 ${goal} XP예요.`, ring(xp, goal, 26, 4), h("b", null, xp)),
+        statChip("stat lv", G.levelTitle(lv.level), `레벨 ${lv.level} ${G.levelTitle(lv.level)}. 경험치가 쌓이면 올라가요.`, "Lv." + lv.level)));
   }
 
   // 뒤로 가기. 시험처럼 그만두면 안 되는 화면은 leaveGuard로 먼저 물어본다.

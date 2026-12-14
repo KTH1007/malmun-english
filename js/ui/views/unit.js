@@ -252,12 +252,23 @@ function quizStep(app, u, done, unitId) {
   return wrap;
 }
 
+// 예시 답변에서 빈칸 자리에 들어간 말을 찾아 입력 안내로 쓴다. 못 찾으면 빈 문자열.
+export function sampleFill(template, sample) {
+  const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pieces = template.split(/\{[^}]*\}/);
+  if (pieces.length < 2) return [];
+  const re = new RegExp("^" + pieces.map(p => esc(p).replace(/\s+/g, "\\s+")).join("(.+?)") + "$", "i");
+  const m = String(sample || "").trim().match(re);
+  return m ? m.slice(1).map(x => x.trim()) : [];
+}
+
 // 6. 내 답변: 빈칸에 내 이야기를 넣어 오픽 답변을 만들고 말해 본다
 function answerStep(app, u, done, unitId) {
   const profile = app.store.profile();
   const saved = app.store.state.scripts[unitId];
   const { parts, fields } = parseTemplate(u.task.template);
-  const inputs = fields.map(f => h("input", { class: "input", type: "text", value: (f.key && profile[f.key]) || "", placeholder: f.label.replace(/^.*?예:\s*/, ""), autocomplete: "off", autocapitalize: "off", "aria-label": f.label }));
+  const eg = sampleFill(u.task.template, u.task.sample);
+  const inputs = fields.map((f, k) => h("input", { class: "input", type: "text", value: (f.key && profile[f.key]) || "", placeholder: eg[k] && eg[k].length <= 40 ? `예: ${eg[k]}` : f.label.replace(/^.*?예:\s*/, ""), autocomplete: "off", autocapitalize: "off", "aria-label": f.label }));
   const preview = h("p", { class: "answer-preview" });
   const scBox = h("div");
   const paintPreview = () => {
@@ -275,7 +286,7 @@ function answerStep(app, u, done, unitId) {
     scBox.scrollIntoView({ block: "start", behavior: "smooth" });
   };
   return h("div", { class: "step" },
-    h("div", { class: "card q-card" }, h("span", { class: "eyebrow" }, "오픽 스타일 질문"), h("p", { class: "q-en" }, u.task.q, " ", speakButtons(app, u.task.q)), h("p", { class: "muted" }, u.task.qko)),
+    h("div", { class: "card q-card" }, h("span", { class: "eyebrow" }, "오픽 스타일 질문"), h("div", { class: "q-en" }, h("p", { class: "q-text" }, u.task.q), speakButtons(app, u.task.q)), h("p", { class: "muted" }, u.task.qko)),
     h("div", { class: "card" }, h("p", { class: "small muted" }, "빈칸에 내 이야기를 영어로 넣어요. 나만의 답변에 적어 둔 정보는 자동으로 들어가요."),
       h("div", { class: "fields" }, fields.map((f, k) => h("label", { class: "field" }, h("span", null, f.label), inputs[k]))),
       h("div", { class: "preview-box" }, h("span", { class: "small muted" }, "완성된 답변"), preview),

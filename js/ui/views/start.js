@@ -34,9 +34,9 @@ export function startView(app) {
       h("button", { class: `target ${!first && t.id === cur ? "on" : ""}`, onclick: () => picked(t) },
         h("div", { class: "target-badge" }, t.target),
         h("div", { class: "target-body" },
-          h("b", null, t.title, !first && t.id === cur ? h("span", { class: "pill sm on" }, "지금 목표") : null),
+          h("b", null, t.title, !first && t.id === cur ? h("span", { class: "pill sm on" }, "지금 목표") : (first && (t.target === "IM2" || t.target === "IM3") ? h("span", { class: "pill sm" }, "추천") : null)),
           h("p", { class: "small" }, LEVEL_NOTE[t.target] || ""),
-          h("p", { class: "small muted" }, t.desc)))));
+          h("p", { class: "small muted" }, (String(t.desc).match(/\d+단계 \d+과/) || [""])[0])))));
     clear(root).append(
       h("h1", { class: "page-title" }, first ? "목표 등급을 골라요" : "목표 바꾸기"),
       h("p", { class: "muted" }, first ? "나중에 언제든 바꿀 수 있어요. 처음이라면 IM2나 IM3를 추천해요." : "목표를 바꿔도 끝낸 과는 그대로 남아요. 같은 과는 모든 코스가 함께 써요."),
@@ -61,7 +61,8 @@ export function startView(app) {
         h("button", { class: "bigchoice", onclick: () => app.go(`placement/${tr.id}`) },
           icon("bolt", "ic lg"),
           h("b", null, "배치 시험 보고 건너뛰기"),
-          h("span", { class: "small muted" }, `단계마다 2문제씩, 최대 ${Math.min(tr.stages.length, 9) * 2}문제. 아는 단계는 건너뛰어요.`))));
+          h("span", { class: "small muted" }, `단계마다 2문제씩, 최대 ${Math.min(tr.stages.length, 9) * 2}문제. 아는 단계는 건너뛰어요.`))),
+      h("button", { class: "btn ghost wide", onclick: chooseTarget }, icon("back", "ic sm"), "다른 등급 고르기"));
   };
 
   if (first) welcome(); else chooseTarget();

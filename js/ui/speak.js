@@ -15,7 +15,7 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, c
   const live = h("div", { class: "sc-live muted" });
   const words = en.split(/\s+/).map(w => h("span", { class: "w" }, w, " "));
   const line = h("div", { class: `sc-line ${showText ? "" : "hidden-text"}` }, words);
-  const typing = h("input", { class: "input", type: "text", placeholder: "들은 문장을 영어로 써 보세요", autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "done" });
+  const typing = h("input", { class: "input", type: "text", placeholder: /\s/.test(en.trim()) ? "들은 문장을 영어로 써 보세요" : "들은 단어를 영어로 써 보세요", autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "done" });
   const typeRow = h("form", { class: "row gap-s sc-type", hidden: true, onsubmit: e => { e.preventDefault(); judge(typing.value, "type"); } }, typing, h("button", { class: "btn primary", type: "submit" }, "확인"));
   let listening = false;
   const micBtn = h("button", { class: "btn mic", onclick: () => toggleMic() }, icon("mic"), h("span", null, "말하기"));

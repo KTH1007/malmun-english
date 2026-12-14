@@ -66,7 +66,7 @@ export function mockView(app) {
         h("p", { class: "small muted" }, "실제 시험의 자기 평가 단계처럼, 어렵게를 고르면 마지막에 고난도 비교와 사회 이슈 질문이 나와요."),
         level),
       h("button", { class: "btn primary big wide", onclick: begin }, "시험 시작"),
-      gradeNote());
+      h("details", { class: "fold" }, h("summary", null, "예상 등급은 어떻게 매기나요?"), gradeNote()));
   };
 
   const question = () => {

@@ -13,7 +13,9 @@ export function meView(app) {
   const tr = app.track;
   const done = tr.order.filter(id => isDone(s, id)).length;
   const c = counts(s, t);
-  const badges = G.badgeList({ trackId: tr.id, stages: tr.stages });
+  // AI 대화는 Claude 안에서 열었을 때만 된다. 못 쓰는 곳에서는 그 기록과 배지를 보이지 않는다 (이미 받은 배지는 둔다).
+  const hasAi = app.tutor.available() || app.env.hasClaude;
+  const badges = G.badgeList({ trackId: tr.id, stages: tr.stages }).filter(b => hasAi || b.id !== "talk-10" || s.badges[b.id]);
 
   const head = h("section", { class: "card me-head" },
     mascot(st >= 3 ? "wow" : "happy", 84),
@@ -28,7 +30,7 @@ export function meView(app) {
     statBox("shield", `${s.freezes}개`, "보호권"),
     statBox("map", `${done}/${tr.order.length}`, `${tr.target} 코스`),
     statBox("repeat", `${c.mastered}개`, "익힌 문장"),
-    statBox("chat", `${s.stats.talk || 0}번`, "AI 대화"),
+    hasAi ? statBox("chat", `${s.stats.talk || 0}번`, "AI 대화") : statBox("repeat", `${c.due}개`, "오늘 복습"),
     statBox("trophy", `${s.mocks.length}회`, "모의고사"));
 
   // 지난 7일: 날마다 얻은 경험치와 목표 달성 여부
