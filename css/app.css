@@ -210,7 +210,7 @@ details.sample p { margin-top: 8px; background: var(--bg); border-radius: 12px; 
 .stage-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
 .badge-chip { display: inline-flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, .22); padding: 4px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
 .badge-chip.got { background: var(--sun); color: #5a4200; }
-.skip-link { display: inline-flex; align-items: center; gap: 4px; margin: 10px 4px 0; font-size: .85rem; font-weight: 700; color: var(--tone); }
+.skip-link { display: inline-flex; align-items: center; gap: 4px; margin: 10px 4px 14px; font-size: .85rem; font-weight: 700; color: var(--tone); }
 .nodes { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px 0 6px; }
 .node { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 140px; color: var(--ink); }
 .node.z1 { transform: translateX(-56px); } .node.z3 { transform: translateX(56px); }
