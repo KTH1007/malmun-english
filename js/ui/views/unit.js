@@ -234,9 +234,10 @@ function quizStep(app, u, done, unitId) {
     clear(wrap).append(quizRunner(app, unitQuiz(u, app.track.allWords, Date.now(), { canListen: app.speaker.available() }), { src: unitId, onFinish: ({ correct, total }) => {
       const pass = correct >= 6;
       const stars = starsFor(correct, total);
-      // 이미 통과한 퀴즈를 다시 풀면 맞힌 개수만큼만 (같은 퀴즈 반복으로 경험치를 쌓지 않게)
+      // 같은 퀴즈를 되풀이해서 경험치를 쌓지 않게: 최고 기록을 넘은 만큼만 정가, 나머지는 문제당 1
       const again = !!(app.store.state.units[unitId] && app.store.state.units[unitId].steps.quiz);
-      app.award(correct * (again ? 1 : XP.quizPerQ), again ? "퀴즈 다시 풀기" : "퀴즈");
+      let gain = 0; app.store.update(s => { gain = G.bestScoreXp(s, "quiz:" + unitId, correct, XP.quizPerQ); });
+      app.award(gain, again ? "퀴즈 다시 풀기" : "퀴즈");
       if (correct === total) app.bump("perfect");
       if (pass) app.store.update(s => { const r = P.unitRec(s, unitId); r.best = Math.max(r.best || 0, correct); r.stars = Math.max(r.stars || 0, stars); });
       return h("div", { class: "card center result" },

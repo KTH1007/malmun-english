@@ -38,7 +38,7 @@ export function normalize(s) {
   const out = { ...base, ...s };
   out.stats = { ...base.stats, ...(s.stats || {}) };
   out.settings = { ...base.settings, ...(s.settings || {}) };
-  for (const k of ["days", "goals", "frozen", "freezeLog", "units", "srs", "badges", "scripts"]) out[k] = { ...(s[k] || {}) };
+  for (const k of ["days", "goals", "frozen", "freezeLog", "units", "srs", "badges", "scripts", "xpBest"]) out[k] = { ...(s[k] || {}) };
   out.mocks = Array.isArray(s.mocks) ? s.mocks.slice(-20) : [];
   out.v = SCHEMA;
   return out;
@@ -52,6 +52,7 @@ export function merge(aIn, bIn) {
   const out = normalize(a);
   for (const [d, x] of Object.entries(b.days)) out.days[d] = Math.max(out.days[d] || 0, x);
   for (const d of Object.keys(b.frozen)) out.frozen[d] = 1;
+  for (const [k, x] of Object.entries(b.xpBest)) out.xpBest[k] = Math.max(out.xpBest[k] || 0, x);
   for (const [k, x] of Object.entries(b.freezeLog)) out.freezeLog[k] = x;
   for (const [d, g] of Object.entries(b.goals)) out.goals[d] = out.goals[d] ? Math.min(out.goals[d], g) : g;
   // 보호권: 많이 가진 쪽을 기준으로, 그쪽이 모르는 날에 다른 기기에서 쓴 만큼은 뺀다 (두 번 쓰는 것 방지)

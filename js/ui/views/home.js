@@ -95,7 +95,8 @@ export function checkpointView(app, stageId) {
       quizRunner(app, qs, { src: `checkpoint:${st.id}`, onFinish: ({ correct, total }) => {
         app.leaveGuard = null;
         const pass = correct >= 10;
-        app.award(correct * XP.checkpointPerQ, "건너뛰기 시험");
+        let gain = 0; app.store.update(x => { gain = G.bestScoreXp(x, "checkpoint:" + st.id, correct, XP.checkpointPerQ); });
+        app.award(gain, "건너뛰기 시험");
         if (pass) {
           app.store.update(x => { P.skipStage(x, st.unitIds); G.earnStageFreeze(x, st.id); });
           app.checkBadges();

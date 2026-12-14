@@ -116,3 +116,13 @@ export function starsFor(correct, total) {
   if (r >= 0.85) return 2;
   return 1;
 }
+
+// 같은 시험을 되풀이해서 경험치를 쌓지 못하게: 지금까지 가장 많이 맞힌 개수를 넘은 만큼만 정가,
+// 나머지는 문제당 1점. 실패한 뒤 다시 풀어도 정가 경험치 합은 처음부터 다 맞힌 것보다 크지 않다.
+export function bestScoreXp(s, key, correct, perQ) {
+  s.xpBest = s.xpBest || {};
+  const prev = s.xpBest[key] || 0;
+  const fresh = Math.max(0, correct - prev);
+  s.xpBest[key] = Math.max(prev, correct);
+  return fresh * perQ + (correct - fresh) * 1;
+}

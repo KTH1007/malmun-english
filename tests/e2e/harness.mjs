@@ -11,6 +11,13 @@ export const ROOT = new URL("../../", import.meta.url).pathname;
 //   { stall: 1 }  시작해 놓고 아무 신호도 안 보냄 (아이폰 홈 화면 앱에서 본 증상)
 //   { hang }      중간 결과까지 보내고 끝내기 요청에도 끝 신호를 안 보냄
 // media: { deny: () => bool, bytes: Uint8Array } 가짜 마이크와 녹음기. bytes가 녹음 결과 소리가 된다.
+// 회차마다 다른 무작위: PASS 값을 씨앗으로 Math.random을 바꾼다 (보기 순서, 문구, 퀴즈 문제가 회차마다 달라짐)
+if (process.env.PASS) {
+  let x = (Number(process.env.PASS) * 2654435761) >>> 0 || 1;
+  Math.random = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+  const realNow = Date.now.bind(Date), shift = Number(process.env.PASS) * 7919;
+  Date.now = () => realNow() + shift; // 퀴즈 씨앗(Date.now)도 회차마다 다르게, 날짜는 같은 날
+}
 export async function makeWorld({ storage = null, say = () => "", stall = () => false, voice = null, media = null } = {}) {
   const html = (await readFile(ROOT + "index.html", "utf8")).replace(/<script[^>]*><\/script>/g, "").replace(/<link[^>]*>/g, "");
   const dom = new JSDOM(html, { url: "https://kth1007.github.io/malmun-english/index.html", pretendToBeVisual: true, runScripts: "outside-only" });

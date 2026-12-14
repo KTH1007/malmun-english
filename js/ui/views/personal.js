@@ -35,8 +35,10 @@ export function profileView(app) {
           speakCheck(app, { en: a.text, src: "profile", compact: true, hideLine: true }),
           h("div", { class: "row gap wrap" },
             h("button", { class: "btn ghost sm", onclick: () => {
+              // 같은 답변을 다시 저장하면 경험치 없음 (저장 버튼 반복으로 쌓지 않게)
+              const first = !app.store.state.scripts["my-" + a.id];
               app.store.update(s => { s.scripts["my-" + a.id] = { text: a.text, t: Date.now() }; });
-              app.award(XP.answer, "내 답변 저장");
+              if (first) app.award(XP.answer, "내 답변 저장");
               toast("내 답변에 저장했어요", "good");
             } }, icon("check", "ic sm"), "외울 답변으로 저장"),
             app.tutor.available() ? h("button", { class: "btn ghost sm", onclick: async e => {

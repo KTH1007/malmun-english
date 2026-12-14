@@ -456,3 +456,18 @@ test("복습 문제는 뜻이 없는 항목을 건너뛴다", async () => {
   const qs = reviewQuiz([{ key: "a", type: "word", en: "apple", ko: "사과" }, { key: "b", type: "word", en: "xx", ko: "" }], words, 1);
   assert.equal(qs.length, 1); assert.ok(qs[0].choices.every(c => c));
 });
+
+test("시험 되풀이로 경험치를 쌓을 수 없음 (퀴즈, 건너뛰기 시험)", async () => {
+  const G = await import("../js/core/game.js");
+  const P = await import("../js/core/progress.js");
+  const s = P.normalize({});
+  // 처음 3개 맞혀 실패 -> 15, 또 3개 -> 3, 다 맞혀 통과 -> 5*5+3 = 28. 정가 합은 8*5를 넘지 않음
+  assert.equal(G.bestScoreXp(s, "quiz:u1", 3, 5), 15);
+  assert.equal(G.bestScoreXp(s, "quiz:u1", 3, 5), 3);
+  assert.equal(G.bestScoreXp(s, "quiz:u1", 8, 5), 28);
+  assert.equal(G.bestScoreXp(s, "quiz:u1", 8, 5), 8);
+  assert.equal(G.bestScoreXp(s, "quiz:u2", 8, 5), 40, "다른 과는 따로");
+  // 다른 기기와 합칠 때 최고 기록이 큰 쪽을 따름
+  const m = P.merge({ xpBest: { "quiz:u1": 5 } }, { xpBest: { "quiz:u1": 8, "quiz:u3": 2 } });
+  assert.deepEqual(m.xpBest, { "quiz:u1": 8, "quiz:u3": 2 });
+});
