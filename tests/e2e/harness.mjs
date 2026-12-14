@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import "fake-indexeddb/auto";
 
 export const ROOT = new URL("../../", import.meta.url).pathname;
-export async function makeWorld({ storage = null, say = () => "" } = {}) {
+export async function makeWorld({ storage = null, say = () => "", stall = () => false } = {}) {
   const html = (await readFile(ROOT + "index.html", "utf8")).replace(/<script[^>]*><\/script>/g, "").replace(/<link[^>]*>/g, "");
   const dom = new JSDOM(html, { url: "https://kth1007.github.io/malmun-english/index.html", pretendToBeVisual: true, runScripts: "outside-only" });
   const w = dom.window;
@@ -19,6 +19,8 @@ export async function makeWorld({ storage = null, say = () => "" } = {}) {
   const heard = [];
   w.SpeechRecognition = class {
     start() {
+      // 아이폰처럼 시작만 하고 아무 이벤트도 보내지 않는 경우
+      if (stall()) { this.stalled = true; return; }
       setTimeout(() => {
         const text = say(heard.length); heard.push(text);
         if (text == null) { this.onerror && this.onerror({ error: "no-speech" }); this.onend && this.onend(); return; }
@@ -27,7 +29,8 @@ export async function makeWorld({ storage = null, say = () => "" } = {}) {
         if (!this.continuous) this.onend && this.onend();
       }, 2);
     }
-    stop() { setTimeout(() => this.onend && this.onend(), 1); }
+    stop() { if (this.stalled) return; setTimeout(() => this.onend && this.onend(), 1); }
+    abort() { this.aborted = true; }
   };
   const errors = [];
   w.console.error = (...a) => errors.push(a.map(String).join(" "));

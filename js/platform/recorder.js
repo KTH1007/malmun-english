@@ -6,7 +6,7 @@ export class MicRecorder {
   available() { return this.ok && !this.blocked; }
   async start() {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true }).catch(e => { this.blocked = true; throw e; });
-    const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", ""].find(t => !t || (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)));
+    const type = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", ""].find(t => !t || (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)));
     const rec = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
     const chunks = [];
     rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);

@@ -23,24 +23,53 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, c
   const canMic = ctx.listener.available();
   const canRec = record && ctx.recorder.available();
 
+  let safety = null;
+  function resetMic() {
+    listening = false; clearTimeout(safety);
+    micBtn.classList.remove("on"); micBtn.lastChild.textContent = "말하기";
+  }
+  function toTyping(msg) {
+    toast(msg, "warn", 3200);
+    if (!ctx.listener.available()) micBtn.hidden = true;
+    typeRow.hidden = false; typing.focus();
+  }
   function toggleMic() {
-    if (listening) { ctx.listener.stop(); return; }
-    listening = true; micBtn.classList.add("on"); micBtn.lastChild.textContent = "듣는 중... 탭하면 끝";
+    if (listening) {
+      // 끝내기를 눌렀는데 브라우저가 대답이 없으면 2.5초 뒤 화면만이라도 풀어 준다.
+      ctx.listener.stop();
+      clearTimeout(safety);
+      safety = setTimeout(() => {
+        if (!listening) return;
+        const heard = live.textContent.trim();
+        resetMic();
+        if (heard) judge(heard, "voice"); else toTyping("음성 인식이 대답하지 않았어요. 타이핑으로 해 볼게요");
+      }, 2500);
+      return;
+    }
+    if (ctx.recorder.recording && ctx.recorder.recording()) { ctx.recorder.stop(); recBtn.classList.remove("on"); }
+    listening = true; micBtn.classList.add("on"); micBtn.lastChild.textContent = "듣는 중, 다 말했으면 탭";
     live.textContent = "";
     ctx.speaker.stop();
     ctx.listener.start({
       lang: "en-US",
       onPartial: t => { live.textContent = t; },
       onEnd: ({ text, error }) => {
-        listening = false; micBtn.classList.remove("on"); micBtn.lastChild.textContent = "말하기";
-        if (error && !text) {
-          if (["not-allowed", "service-not-allowed", "not_granted", "start-failed", "unavailable"].includes(error)) {
-            toast("마이크를 쓸 수 없어서 타이핑으로 바꿨어요", "warn");
-            micBtn.hidden = true; typeRow.hidden = false; typing.focus();
-          } else if (error === "no-speech") toast("소리가 안 들렸어요. 조금 더 크게 말해 볼까요?", "warn");
-          return;
+        if (!listening) return;
+        resetMic();
+        if (text) { judge(text, "voice"); return; }
+        if (["not-allowed", "service-not-allowed", "not_granted"].includes(error)) {
+          toTyping("마이크 권한이 꺼져 있어요. 설정에서 마이크를 허용하거나 타이핑으로 연습해요");
+        } else if (error === "no-start") {
+          toTyping(ctx.listener.available()
+            ? "음성 인식이 시작되지 않았어요. 한 번 더 눌러 보거나 타이핑으로 해 보세요"
+            : "이 폰에서는 음성 인식이 멈춰서 타이핑으로 바꿨어요. 홈 화면 앱이라면 사파리에서 열면 될 수도 있어요");
+        } else if (["start-failed", "unavailable", "audio-capture", "network", "error"].includes(error)) {
+          toTyping("음성 인식을 쓸 수 없어서 타이핑으로 바꿨어요");
+        } else if (error === "aborted") {
+          // 다른 화면으로 넘어가며 끊긴 경우라 아무 말도 하지 않는다
+        } else {
+          toast("소리가 안 들렸어요. 조금 더 크게, 폰 가까이에서 말해 볼까요?", "warn");
         }
-        judge(text, "voice");
       }
     });
   }
@@ -51,6 +80,7 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, c
       if (blob && blob.size > 1000) { await ctx.recStore.save(en, ko, blob); toast("녹음을 저장했어요. 연습 탭에서 전후를 비교할 수 있어요", "ok"); }
       return;
     }
+    if (listening) { toast("말하기가 끝난 뒤에 녹음해 주세요", "warn"); return; }
     try { await ctx.recorder.start(); recBtn.classList.add("on"); toast("녹음 중이에요. 다시 누르면 저장해요"); }
     catch { toast("마이크 권한이 없어 녹음할 수 없어요", "warn"); recBtn.hidden = true; }
   }

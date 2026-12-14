@@ -24,23 +24,24 @@ import { Glossary } from "./core/gloss.js";
 import { currentTrack, chooseTrack, nextUnit } from "./core/progress.js";
 import { dailyExpression } from "./core/opic.js";
 
+// [주소 패턴, 화면, 탭, 뒤로 갈 곳, 뒤로 버튼 이름]. 뒤로 갈 곳이 없으면 탭의 첫 화면이다.
 const ROUTES = [
   [/^(home)?$/, homeView, "learn"],
-  [/^unit\/([\w-]+)$/, unitView, "learn"],
-  [/^checkpoint\/([\w-]+)$/, checkpointView, "learn"],
+  [/^unit\/([\w-]+)$/, unitView, "learn", "home", "학습 지도"],
+  [/^checkpoint\/([\w-]+)$/, checkpointView, "learn", "home", "학습 지도"],
   [/^practice$/, practiceView, "practice"],
-  [/^review$/, reviewView, "practice"],
-  [/^listen$/, listenView, "practice"],
-  [/^roleplay$/, roleplayListView, "practice"],
-  [/^roleplay\/([\w-]+)$/, roleplayView, "practice"],
-  [/^mock$/, mockView, "practice"],
-  [/^k2e$/, k2eView, "practice"],
-  [/^daily$/, dailyView, "practice"],
-  [/^profile$/, profileView, "practice"],
-  [/^recordings$/, recordingsView, "practice"],
+  [/^review$/, reviewView, "practice", "practice", "연습"],
+  [/^listen$/, listenView, "practice", "practice", "연습"],
+  [/^roleplay$/, roleplayListView, "practice", "practice", "연습"],
+  [/^roleplay\/([\w-]+)$/, roleplayView, "practice", "roleplay", "롤플레이 목록"],
+  [/^mock$/, mockView, "practice", "practice", "연습"],
+  [/^k2e$/, k2eView, "practice", "practice", "연습"],
+  [/^daily$/, dailyView, "practice", "practice", "연습"],
+  [/^profile$/, profileView, "practice", "practice", "연습"],
+  [/^recordings$/, recordingsView, "practice", "practice", "연습"],
   [/^me$/, meView, "me"],
-  [/^start$/, startView, "start"],
-  [/^placement\/([\w-]+)$/, placementView, "start"]
+  [/^start$/, startView, "start", "me", "나"],
+  [/^placement\/([\w-]+)$/, placementView, "start", "start", "목표 고르기"]
 ];
 
 export class App {
@@ -118,6 +119,17 @@ export class App {
 
   paintTop() {
     const s = this.store.state, t = this.today();
+    const r = this.route;
+    // 하위 화면: 왼쪽에 뒤로 가기만 크게 둔다. 처음 실행 중 목표 고르기에는 뒤로 갈 곳이 없다.
+    const parent = r && r[3] && !(r[3] === "me" && !s.settings.onboarded) ? r[3] : null;
+    this.top.classList.toggle("sub", !!parent);
+    if (parent) {
+      clear(this.top).append(
+        h("button", { class: "top-back", type: "button", "aria-label": "뒤로 가기: " + r[4], onclick: () => this.back(parent) },
+          icon("back"), h("span", null, r[4])),
+        h("span", { class: "top-stat", title: "연속 학습일" }, icon("flame", "ic sm"), G.streak(s, t)));
+      return;
+    }
     const st = G.streak(s, t), xp = G.todayXp(s, t), goal = s.settings.goal || 50;
     const lv = G.levelOf(G.totalXp(s));
     clear(this.top).append(
@@ -129,12 +141,21 @@ export class App {
         h("span", { class: "stat lv", title: G.levelTitle(lv.level) }, "Lv." + lv.level)));
   }
 
+  // 뒤로 가기. 시험처럼 그만두면 안 되는 화면은 leaveGuard로 먼저 물어본다.
+  async back(parent) {
+    if (this.leaveGuard) { const ok = await this.leaveGuard(); if (!ok) return; }
+    this.leaveGuard = null;
+    this.go(parent);
+  }
+
   render() {
     const hash = decodeURIComponent(location.hash.slice(1));
+    this.leaveGuard = null;
     if (this.cleanup) { try { this.cleanup(); } catch {} this.cleanup = null; }
     this.speaker.stop();
     let route = ROUTES.find(r => r[0].test(hash)) || ROUTES[0];
     const m = hash.match(route[0]) || [];
+    this.route = route;
     this.routeName = route[2] === "learn" && route[1] === homeView ? "learn-home" : route[2];
     this.nav.querySelectorAll(".tab").forEach(a => a.classList.toggle("on", a.dataset.tab === route[2]));
     document.body.classList.toggle("onboarding", route[2] === "start");

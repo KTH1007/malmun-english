@@ -29,9 +29,10 @@ export function mockView(app) {
   const stopAll = () => { clearInterval(timer); timer = null; if (listening) { listening = false; app.listener.stop(); } app.speaker.stop(); };
 
   const intro = () => {
+    app.leaveGuard = null;
     const last = app.store.state.mocks.slice(-1)[0];
     clear(root).append(
-      h("div", { class: "start-head" }, h("a", { class: "icon-btn", href: "#practice", "aria-label": "뒤로" }, icon("back")), h("h1", null, "오픽 모의고사")),
+      h("h1", { class: "page-title" }, "오픽 모의고사"),
       h("div", { class: "card mock-intro" }, mascot("happy", 72),
         h("p", null, `실제 시험처럼 질문 15개를 듣고 바로 영어로 말해요. 목표 ${target}에 맞춰 ${gradeRank(target) >= gradeRank("IH") ? "고난도 비교, 사회 이슈 질문이" : "비교 질문이"} 끝에 나와요.`),
         h("ul", { class: "start-list small" },
@@ -45,6 +46,8 @@ export function mockView(app) {
 
   const question = () => {
     stopAll();
+    // 시험 중 뒤로 가기를 누르면 먼저 물어본다
+    app.leaveGuard = () => confirmBox({ title: "모의고사를 그만둘까요?", body: "지금까지 답은 저장되지 않아요.", ok: "그만두기", danger: true }).then(ok => { if (ok) stopAll(); return ok; });
     if (i >= qs.length) { finish(); return; }
     const q = qs[i];
     let replays = 1, showText = false;
@@ -101,7 +104,7 @@ export function mockView(app) {
   };
 
   const finish = () => {
-    stopAll();
+    stopAll(); app.leaveGuard = null;
     const items = qs.map((q, k) => ({ type: q.type, q: q.q, text: answers[k] || "" }));
     const g = estimateGrade(items, target);
     app.store.update(s => {

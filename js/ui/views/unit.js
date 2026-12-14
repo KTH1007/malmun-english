@@ -67,7 +67,7 @@ export function unitView(app, unitId, stepArg) {
       h("h2", null, s.units[unitId] && s.units[unitId].done ? "이 과를 끝냈어요" : "잘했어요"),
       h("p", { class: "muted" }, "새로 배운 문장은 복습에서 다시 나와요."),
       nextId && nextId !== unitId ? h("a", { class: "btn primary big", href: `#unit/${nextId}` }, "다음 과로", icon("next", "ic sm")) : null,
-      h("a", { class: "btn ghost", href: "#home" }, "길 지도로")));
+      h("a", { class: "btn ghost", href: "#home" }, "학습 지도로")));
   };
 
   const paint = () => {
@@ -81,7 +81,6 @@ export function unitView(app, unitId, stepArg) {
   paint();
   return h("div", { class: "page unit" },
     h("div", { class: "unit-head" },
-      h("a", { class: "back", href: "#home", "aria-label": "길 지도로" }, icon("back", "ic sm")),
       h("div", null, h("span", { class: "eyebrow" }, `${no}과`), h("h1", null, u.title), h("p", { class: "muted small" }, u.goal))),
     stepper, body);
 }

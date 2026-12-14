@@ -56,7 +56,7 @@ export function aiChat(app, { title, partner, setting, goal, opener, maxTurns = 
     if (!app.listener.available()) { toast("마이크를 쓸 수 없어 타이핑으로 해 주세요", "warn"); return; }
     listening = true; mic.classList.add("on");
     app.speaker.stop();
-    app.listener.start({ lang: "en-US", onPartial: t => { input.value = t; }, onEnd: ({ text }) => { listening = false; mic.classList.remove("on"); if (text) { input.value = text; } } });
+    app.listener.start({ lang: "en-US", onPartial: t => { input.value = t; }, onEnd: ({ text, error }) => { listening = false; mic.classList.remove("on"); if (text) { input.value = text; } else if (error && error !== "aborted") toast(error === "no-speech" ? "소리가 안 들렸어요. 다시 눌러 말해 보세요" : "음성 인식이 안 돼서 타이핑으로 해 주세요", "warn"); } });
   });
 
   const startBtn = h("button", { class: "btn primary wide" }, icon("chat", "ic sm"), "대화 시작");

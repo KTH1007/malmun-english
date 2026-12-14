@@ -1,5 +1,5 @@
 // 학습 탭: 오늘의 목표, 이어서 하기, 단계별 길 지도, 건너뛰기 시험
-import { h, icon, mascot, ring, bar, celebrate, toast, clear } from "../dom.js";
+import { h, icon, mascot, ring, bar, celebrate, toast, clear, confirmBox } from "../dom.js";
 import * as P from "../../core/progress.js";
 import * as G from "../../core/game.js";
 import { counts } from "../../core/srs.js";
@@ -60,7 +60,7 @@ export function homeView(app) {
         const open = P.isUnlocked(s, tr.order, id), done = P.isDone(s, id), cur = id === next;
         const i = n++;
         const cls = `node ${done ? "done" : open ? "open" : "locked"} ${cur ? "current" : ""} z${i % 4}`;
-        const inner = h("span", { class: "node-btn" }, done ? icon("check") : open ? h("b", null, i + 1) : icon("lock", "ic sm"));
+        const inner = h("span", { class: "node-btn" }, done ? icon("check") : h("b", null, i + 1));
         return h(open ? "a" : "div", { class: cls, href: open ? `#unit/${id}` : null, "aria-label": `${i + 1}과 ${u.title}${done ? " 완료" : open ? "" : " 잠김"}` },
           cur ? h("span", { class: "node-tip" }, "여기부터") : null,
           inner,
@@ -87,11 +87,13 @@ export function checkpointView(app, stageId) {
     h("p", { class: "muted" }, "12문제 중 10개 이상 맞히면 이 단계 6과를 모두 끝낸 것으로 처리해요. 떨어져도 잃는 건 없어요."),
     h("button", { class: "btn primary big", onclick: () => start() }, "시험 시작"),
     h("a", { class: "btn ghost", href: "#home" }, "그냥 차례대로 할래요"));
-  wrap.append(h("a", { class: "back", href: "#home" }, icon("back", "ic sm"), "학습"), intro);
+  wrap.append(intro);
   function start() {
     const qs = checkpointQuiz(units, tr.allWords, Date.now(), { canListen: app.speaker.available() });
-    clear(wrap).append(h("a", { class: "back", href: "#home" }, icon("back", "ic sm"), "그만하기"),
+    app.leaveGuard = () => confirmBox({ title: "건너뛰기 시험을 그만둘까요?", body: "그만둬도 잃는 건 없어요.", ok: "그만두기" });
+    clear(wrap).append(
       quizRunner(app, qs, { src: `checkpoint:${st.id}`, onFinish: ({ correct, total }) => {
+        app.leaveGuard = null;
         const pass = correct >= 10;
         app.award(correct * XP.checkpointPerQ, "건너뛰기 시험");
         if (pass) {

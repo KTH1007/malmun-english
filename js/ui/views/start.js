@@ -38,8 +38,7 @@ export function startView(app) {
           h("p", { class: "small" }, LEVEL_NOTE[t.target] || ""),
           h("p", { class: "small muted" }, t.desc)))));
     clear(root).append(
-      h("div", { class: "start-head" }, first ? null : h("a", { class: "icon-btn", href: "#me", "aria-label": "뒤로" }, icon("back")),
-        h("h1", null, first ? "목표 등급을 골라요" : "목표 바꾸기")),
+      h("h1", { class: "page-title" }, first ? "목표 등급을 골라요" : "목표 바꾸기"),
       h("p", { class: "muted" }, first ? "나중에 언제든 바꿀 수 있어요. 처음이라면 IM2나 IM3를 추천해요." : "목표를 바꿔도 끝낸 과는 그대로 남아요. 같은 과는 모든 코스가 함께 써요."),
       list,
       h("p", { class: "small muted note" }, "등급 설명은 ACTFL 말하기 기준과 오픽 공개 등급표를 쉽게 풀어 쓴 거예요."));
@@ -76,7 +75,7 @@ export function placementView(app, trackId) {
   const qs = placementQuiz(tr.stages, tr.unitsById, tr.allWords, Date.now());
   const results = [];
   root.append(
-    h("div", { class: "start-head" }, h("a", { class: "icon-btn", href: "#start", "aria-label": "뒤로" }, icon("back")), h("h1", null, "배치 시험")),
+    h("h1", { class: "page-title" }, "배치 시험"),
     h("p", { class: "muted small" }, "모르면 찍지 말고 아무거나 눌러도 괜찮아요. 틀린 단계부터 배우면 돼요."),
     quizRunner(app, qs, { noSrs: true, onEach: ok => results.push(ok), onFinish: () => {
       const n = placementResult(qs, results);

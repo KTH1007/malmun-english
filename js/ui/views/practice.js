@@ -10,7 +10,8 @@ import * as P from "../../core/progress.js";
 import { dailyExpression, searchPhrases } from "../../core/opic.js";
 import { ymd } from "../../core/dates.js";
 
-const back = (href = "#practice", label = "연습") => h("a", { class: "back", href }, icon("back", "ic sm"), label);
+// 뒤로 가기는 위쪽 막대에 있다
+const back = () => null;
 
 export function practiceView(app) {
   const s = app.store.state, t = app.today();
@@ -147,7 +148,7 @@ export function k2eView(app) {
   const mic = h("button", { class: "icon-btn mic-sm", type: "button", "aria-label": "한국어로 말하기", onclick: () => {
     if (!app.listener.available()) { toast("마이크를 쓸 수 없어 타이핑으로 해 주세요", "warn"); return; }
     mic.classList.add("on");
-    app.listener.start({ lang: "ko-KR", onPartial: t => { input.value = t; }, onEnd: ({ text }) => { mic.classList.remove("on"); if (text) input.value = text; } });
+    app.listener.start({ lang: "ko-KR", onPartial: t => { input.value = t; }, onEnd: ({ text, error }) => { mic.classList.remove("on"); if (text) input.value = text; else if (error && error !== "aborted") toast(error === "no-speech" ? "소리가 안 들렸어요. 다시 눌러 말해 보세요" : "음성 인식이 안 돼서 타이핑으로 해 주세요", "warn"); } });
   } }, icon("mic"));
   const pool = () => {
     const tr = app.track;

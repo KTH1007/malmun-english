@@ -4,7 +4,8 @@ import { speakButtons, speakCheck } from "../speak.js";
 import { PROFILE_FIELDS, profileAnswers } from "../../core/opic.js";
 import { XP } from "../../core/game.js";
 
-const back = (href, title) => h("div", { class: "start-head" }, h("a", { class: "icon-btn", href, "aria-label": "뒤로" }, icon("back")), h("h1", null, title));
+// 뒤로 가기는 위쪽 막대에 있다
+const back = (href, title) => h("h1", { class: "page-title" }, title);
 
 // 내 정보(이름, 사는 곳, 취미 등)로 자기소개, 집, 취미 답변을 만든다. 정보는 이 기기에만 저장한다.
 export function profileView(app) {

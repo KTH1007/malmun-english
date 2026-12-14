@@ -3,25 +3,62 @@
 import { capabilityNow } from "./env.js";
 
 export class BrowserListener {
-  constructor() { this.Rec = window.SpeechRecognition || window.webkitSpeechRecognition || null; this.rec = null; this.blocked = false; }
+  constructor() {
+    this.Rec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    this.rec = null; this.blocked = false; this.stalls = 0; this.finishNow = null;
+  }
   available() { return !!this.Rec && !this.blocked; }
   name() { return "브라우저 음성 인식"; }
-  start({ lang = "en-US", onPartial, onEnd, continuous = false }) {
-    const rec = new this.Rec();
+  // 아이폰 사파리는 시작해 놓고 아무 이벤트도 안 보내는 일이 있어서(듣는 중에서 멈춤)
+  // 시작 확인 시간, 최대 듣기 시간, 끝내기 요청 뒤 대기 시간을 따로 두고 스스로 끝낸다.
+  start({ lang = "en-US", onPartial, onEnd, continuous = false, startMs = 4000, maxMs = 10000 }) {
+    if (this.finishNow) this.finishNow("aborted");
+    let rec;
+    try { rec = new this.Rec(); } catch { onEnd({ text: "", error: "start-failed" }); return; }
     this.rec = rec;
     rec.lang = lang; rec.interimResults = true; rec.continuous = !!continuous; rec.maxAlternatives = 1;
-    let finalText = "", ended = false;
-    const finish = (err) => { if (ended) return; ended = true; this.rec = null; onEnd({ text: finalText.trim(), error: err || null }); };
-    rec.onresult = ev => {
-      let interim = ""; finalText = "";
-      for (const r of ev.results) { if (r.isFinal) finalText += r[0].transcript + " "; else interim += r[0].transcript; }
-      onPartial && onPartial((finalText + interim).trim());
+    let finalText = "", interim = "", ended = false, started = false;
+    const timers = [];
+    const finish = (err) => {
+      if (ended) return; ended = true;
+      timers.forEach(clearTimeout);
+      if (this.rec === rec) this.rec = null;
+      this.finishNow = null;
+      try { rec.onresult = rec.onerror = rec.onend = rec.onstart = rec.onaudiostart = null; } catch {}
+      const text = (finalText.trim() || interim.trim());
+      if (err === "no-start") { this.stalls++; if (this.stalls >= 2) this.blocked = true; }
+      else if (started) this.stalls = 0;
+      onEnd({ text, error: text ? null : (err || null) });
     };
-    rec.onerror = ev => { if (ev.error === "not-allowed" || ev.error === "service-not-allowed") this.blocked = true; finish(ev.error); };
+    this.finishNow = finish;
+    this.forceEnd = () => { try { rec.abort(); } catch {} finish(started ? undefined : "no-start"); };
+    const mark = () => { started = true; };
+    rec.onstart = mark; rec.onaudiostart = mark;
+    rec.onresult = ev => {
+      started = true;
+      let fin = "", mid = "";
+      for (const r of ev.results) { if (r.isFinal) fin += r[0].transcript + " "; else mid += r[0].transcript; }
+      finalText = fin; interim = mid;
+      onPartial && onPartial((fin + mid).trim());
+    };
+    rec.onerror = ev => {
+      if (ev.error === "not-allowed" || ev.error === "service-not-allowed") this.blocked = true;
+      finish(ev.error || "error");
+    };
     rec.onend = () => finish();
+    // 시작 신호가 안 오면 멈춘 것으로 보고 정리
+    timers.push(setTimeout(() => { if (!started) { try { rec.abort(); } catch {} finish("no-start"); } }, startMs));
+    // 너무 오래 듣고 있으면 끝내기
+    timers.push(setTimeout(() => this.stop(), maxMs));
     try { rec.start(); } catch (e) { finish("start-failed"); }
   }
-  stop() { try { this.rec && this.rec.stop(); } catch {} }
+  // 끝내기 요청. 1.5초 안에 브라우저가 끝을 알려 주지 않으면 지금까지 들은 걸로 끝낸다.
+  stop() {
+    const rec = this.rec, finish = this.finishNow, force = this.forceEnd;
+    if (!rec || !finish) return;
+    try { rec.stop(); } catch {}
+    setTimeout(() => { if (this.finishNow === finish) force(); }, 1500);
+  }
 }
 
 export class ClaudeListener {
