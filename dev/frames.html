@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- 개발용: 앱을 폰 너비 여러 개로 나란히(세로로) 띄워 간격과 줄바꿈을 한 번에 본다. 앱에는 포함되지 않는다. -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>말문 폰 너비 보기</title>
+<style>
+ body { margin: 0; font: 13px system-ui, sans-serif; background: #ddd; }
+ .f { margin: 0 0 14px; }
+ .f b { display: block; padding: 4px 6px; }
+ iframe { display: block; border: 0; background: #fff; }
+</style></head><body>
+<script>
+ const q = new URLSearchParams(location.search);
+ const widths = (q.get("w") || "375,390,430").split(",").map(Number).filter(Boolean);
+ const height = Number(q.get("h")) || 720;
+ const route = q.get("route") || "home";
+ for (const w of widths) {
+   const box = document.createElement("div"); box.className = "f";
+   const label = document.createElement("b"); label.textContent = w + "px  #" + route;
+   const fr = document.createElement("iframe");
+   fr.width = w; fr.height = height; fr.src = "../?frame=" + w + "#" + route;
+   box.append(label, fr); document.body.append(box);
+ }
+</script>
+</body></html>
