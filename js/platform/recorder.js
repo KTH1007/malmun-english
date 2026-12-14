@@ -1,16 +1,18 @@
 // 내 목소리 녹음과 보관. 문장마다 처음 녹음과 최근 녹음을 남겨 전후를 비교한다.
 // 녹음은 이 기기(IndexedDB)에만 저장되고 어디로도 보내지 않는다.
+import { captureStart, captureEnd } from "./audio-session.js";
 
 export class MicRecorder {
   constructor() { this.ok = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); this.blocked = false; }
   available() { return this.ok && !this.blocked; }
   async start() {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true }).catch(e => { this.blocked = true; throw e; });
+    captureStart();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true }).catch(e => { this.blocked = true; captureEnd(); throw e; });
     const type = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", ""].find(t => !t || (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)));
     const rec = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
     const chunks = [];
     rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
-    const done = new Promise(res => { rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); res(new Blob(chunks, { type: rec.mimeType || "audio/webm" })); }; });
+    const done = new Promise(res => { rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); captureEnd(); res(new Blob(chunks, { type: rec.mimeType || "audio/webm" })); }; });
     rec.start();
     this.cur = { rec, done };
     this.timer = setTimeout(() => this.stop(), 20000);

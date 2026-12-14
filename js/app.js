@@ -48,6 +48,14 @@ const ROUTES = [
   [/^placement\/([\w-]+)$/, placementView, "start", "start", "목표 고르기"]
 ];
 
+const LISTEN_WORDS = /듣기|천천히|원어민/;
+// 소리를 내는 버튼인지: 큰 재생 버튼, 대화 줄, 놓친 단어 칩, 이름에 듣기가 들어간 버튼
+export function isListenButton(el) {
+  if (!el || !el.matches) return false;
+  if (el.matches(".big-play, .line, .chip.miss")) return true;
+  return LISTEN_WORDS.test((el.getAttribute("aria-label") || "") + " " + (el.textContent || ""));
+}
+
 export class App {
   constructor(root) {
     this.root = root;
@@ -77,7 +85,29 @@ export class App {
   }
 
   today() { return ymd(); }
-  say(text, rate = 1) { return this.speaker.speak(text, { rate: rate * (this.store.state.settings.rate || 1) }); }
+  // 소리를 내는 동안 그 소리를 낸 듣기 버튼을 켜진 모양(.playing)으로 둔다.
+  // 방금 누른 버튼이 듣기 버튼이면 그 버튼을, 자동으로 읽는 경우에는 화면의 큰 재생 버튼이나 지금 줄을 표시한다.
+  say(text, rate = 1) {
+    const p = this.speaker.speak(text, { rate: rate * (this.store.state.settings.rate || 1) });
+    const el = this.playTarget();
+    this.markPlaying(el);
+    const mine = ++this.playSeq;
+    const done = () => { if (this.playSeq === mine) this.markPlaying(null); };
+    Promise.resolve(p).then(done, done);
+    clearTimeout(this.playTimer); this.playTimer = setTimeout(done, 20000);
+    return p;
+  }
+  playTarget() {
+    const t = this.lastTap;
+    if (t && Date.now() - t.at < 1000 && t.el.isConnected && isListenButton(t.el)) return t.el;
+    const v = this.view;
+    return v ? (v.querySelector(".line.cur") || v.querySelector(".big-play")) : null;
+  }
+  markPlaying(el) {
+    if (this.playingEl && this.playingEl !== el) this.playingEl.classList.remove("playing");
+    this.playingEl = el || null;
+    if (el) el.classList.add("playing");
+  }
   go(hash) { if (location.hash.slice(1) === hash) this.render(); else location.hash = hash; }
 
   async boot() {
@@ -124,6 +154,11 @@ export class App {
   }
 
   shell() {
+    if (!this.tapWatch) {
+      this.tapWatch = true; this.playSeq = 0;
+      // 어느 버튼을 눌러서 소리가 났는지 알려고 마지막으로 누른 버튼을 기억한다
+      document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest("button"); if (b) this.lastTap = { el: b, at: Date.now() }; }, true);
+    }
     clear(this.root);
     this.top = h("header", { class: "topbar" });
     this.view = h("main", { class: "view", id: "view", tabindex: "-1" });

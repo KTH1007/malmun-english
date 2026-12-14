@@ -1,8 +1,8 @@
 // 말문 서비스 워커 (scripts/build-sw.mjs가 만든 파일, 직접 고치지 말고 템플릿을 고치세요)
-const VERSION = "ce2e29120d88";
+const VERSION = "f469f645aa77";
 const SHELL = "malmun-" + VERSION;
-const FILES = ["./","index.html","manifest.webmanifest","css/app.css","js/app.js","js/core/content.js","js/core/dates.js","js/core/game.js","js/core/gloss.js","js/core/match.js","js/core/opic.js","js/core/progress.js","js/core/quiz.js","js/core/rubric.js","js/core/srs.js","js/main.js","js/platform/audio-key.js","js/platform/env.js","js/platform/listener.js","js/platform/notifier.js","js/platform/recorder.js","js/platform/remote.js","js/platform/sfx.js","js/platform/speaker.js","js/platform/store.js","js/platform/tutor.js","js/ui/chat.js","js/ui/dom.js","js/ui/quiz.js","js/ui/speak.js","js/ui/views/home.js","js/ui/views/me.js","js/ui/views/miccheck.js","js/ui/views/mock.js","js/ui/views/personal.js","js/ui/views/practice.js","js/ui/views/start.js","js/ui/views/unit.js","js/ui/wordpop.js","content/glossary.json","content/index.json","content/packs/al-s10.json","content/packs/al-s11.json","content/packs/al-s12.json","content/packs/daily-expressions.json","content/packs/ih-s7.json","content/packs/ih-s8.json","content/packs/ih-s9.json","content/packs/im3-s1.json","content/packs/im3-s2.json","content/packs/im3-s3.json","content/packs/im3-s4.json","content/packs/im3-s5.json","content/packs/im3-s6.json","content/packs/opic-mock.json","content/packs/roleplays.json","content/tracks/opic-al.json","content/tracks/opic-ih.json","content/tracks/opic-im1.json","content/tracks/opic-im2.json","content/tracks/opic-im3.json","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon.svg","sfx/combo.mp3","sfx/complete.mp3","sfx/right.mp3","sfx/tap.mp3","sfx/wrong.mp3","audio/index.json"];
-const AUDIO = "malmun-audio"; // 음성 파일은 버전이 바뀌어도 지우지 않는다 (같은 이름이면 같은 소리)
+const FILES = ["./","index.html","manifest.webmanifest","css/app.css","js/app.js","js/core/content.js","js/core/dates.js","js/core/game.js","js/core/gloss.js","js/core/match.js","js/core/opic.js","js/core/progress.js","js/core/quiz.js","js/core/rubric.js","js/core/srs.js","js/main.js","js/platform/audio-key.js","js/platform/audio-session.js","js/platform/env.js","js/platform/listener.js","js/platform/notifier.js","js/platform/recorder.js","js/platform/remote.js","js/platform/sfx.js","js/platform/speaker.js","js/platform/store.js","js/platform/tutor.js","js/ui/chat.js","js/ui/dom.js","js/ui/quiz.js","js/ui/speak.js","js/ui/views/home.js","js/ui/views/me.js","js/ui/views/miccheck.js","js/ui/views/mock.js","js/ui/views/personal.js","js/ui/views/practice.js","js/ui/views/start.js","js/ui/views/unit.js","js/ui/wordpop.js","content/glossary.json","content/index.json","content/packs/al-s10.json","content/packs/al-s11.json","content/packs/al-s12.json","content/packs/daily-expressions.json","content/packs/ih-s7.json","content/packs/ih-s8.json","content/packs/ih-s9.json","content/packs/im3-s1.json","content/packs/im3-s2.json","content/packs/im3-s3.json","content/packs/im3-s4.json","content/packs/im3-s5.json","content/packs/im3-s6.json","content/packs/opic-mock.json","content/packs/roleplays.json","content/tracks/opic-al.json","content/tracks/opic-ih.json","content/tracks/opic-im1.json","content/tracks/opic-im2.json","content/tracks/opic-im3.json","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon.svg","sfx/combo.mp3","sfx/complete.mp3","sfx/right.mp3","sfx/tap.mp3","sfx/wrong.mp3","audio/index.json"];
+const AUDIO = "malmun-audio-2"; // 음성 파일은 버전이 바뀌어도 지우지 않는다. 소리 크기를 맞춘 뒤로 이름을 바꿔 예전 파일(malmun-audio)은 지운다
 const KEEP = ["malmun-meta", "malmun-fonts", AUDIO];
 
 self.addEventListener("install", e => {
@@ -24,7 +24,7 @@ self.addEventListener("message", e => {
       for (let i = 0; i < list.length; i += 8) {
         await Promise.all(list.slice(i, i + 8).map(async f => {
           const url = new URL(f, self.registration.scope).href;
-          if (!(await c.match(url))) { try { const r = await fetch(url); if (r.ok) await c.put(url, r); } catch {} }
+          if (!(await c.match(url))) { try { const r = await fetch(url, { cache: "reload" }); if (r.ok) await c.put(url, r); } catch {} }
           done++;
         }));
         port.postMessage({ done, total: list.length });
@@ -40,7 +40,7 @@ async function audioResponse(req) {
   const url = req.url.split("?")[0];
   let res = await c.match(url);
   if (!res) {
-    try { const net = await fetch(url); if (!net.ok) return net; await c.put(url, net.clone()); res = net; }
+    try { const net = await fetch(url, { cache: "reload" }); if (!net.ok) return net; await c.put(url, net.clone()); res = net; }
     catch { return Response.error(); }
   }
   const range = req.headers.get("range");

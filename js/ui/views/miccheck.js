@@ -1,7 +1,9 @@
 // 마이크 점검: 폰에서 녹음과 음성 인식이 실제로 되는지 한 화면에서 확인한다.
 // 결과 화면을 캡처하거나 "결과 복사"로 붙여 넣으면 어디서 막히는지 알 수 있다.
 // 녹음한 소리는 이 화면에서만 쓰고 저장하지 않는다.
+// 음성 인식은 여러 번 연달아 해 볼 수 있고, 시도마다 번호를 붙여 기록을 쌓는다 (두 번째부터 안 되는 문제를 보려고).
 import { h, icon, clear, toast } from "../dom.js";
+import { captureStart, captureEnd, sessionType } from "../../platform/audio-session.js";
 
 const yesNo = v => (v ? "있음" : "없음");
 
@@ -61,8 +63,12 @@ export function micCheckView(app) {
     recBtn.disabled = true; clear(recOut).append(h("p", null, "3초 동안 아무 말이나 해 주세요"));
     let stream;
     const t0 = Date.now();
+    captureStart();
+    let released = false;
+    const release = () => { if (!released) { released = true; captureEnd(); } };
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
     catch (e) {
+      release();
       const name = (e && e.name) || "오류";
       clear(recOut).append(h("p", { class: "bad" }, `마이크를 열지 못했어요 (${name}). ${name === "NotAllowedError" ? "설정에서 마이크를 허용해 주세요." : ""}`));
       report["녹음 점검"] = "마이크 열기 실패 " + name; recBtn.disabled = false; return;
@@ -92,29 +98,39 @@ export function micCheckView(app) {
       stream && stream.getTracks().forEach(t => t.stop());
       clear(recOut).append(h("p", { class: "bad" }, "녹음 중 오류: " + ((e && e.name) || "알 수 없음")));
       report["녹음 점검"] = "녹음 오류 " + ((e && e.name) || "");
-    } finally { recBtn.disabled = false; }
+    } finally { release(); recBtn.disabled = false; }
   } }, icon("wave", "ic sm"), "녹음 3초 해 보기");
 
   // 2. 음성 인식: 브라우저가 보내는 신호를 시간 순서대로 그대로 보여 준다
   const events = h("ol", { class: "mic-log small" });
   const heard = h("p", { class: "mic-heard" });
   const verdict = h("p", { class: "mic-verdict" });
-  let cur = null;
+  let cur = null, tries = 0, live = null;
+  const attempts = [];
   const srBtn = h("button", { class: "btn primary wide sr-test", onclick: () => {
     if (cur) { cur.stopIt(); return; }
-    clear(events); heard.textContent = ""; verdict.textContent = ""; verdict.className = "mic-verdict";
+    heard.textContent = ""; verdict.textContent = ""; verdict.className = "mic-verdict";
+    const n = ++tries;
     if (!Rec) { verdict.textContent = "이 화면에는 음성 인식 기능이 없어요. 타이핑으로 연습할 수 있어요."; verdict.classList.add("bad"); report["음성 인식 점검"] = "기능 없음"; return; }
     if (app.listener && app.listener.stop) app.listener.stop();
     const t0 = Date.now();
     const seen = [];
     let finalText = "", interim = "", errCode = "", ended = false;
-    const log = (name, extra = "") => { seen.push(name); events.append(h("li", null, `${((Date.now() - t0) / 1000).toFixed(1)}초 ${name}${extra ? " " + extra : ""}`)); };
+    const log = (name, extra = "") => {
+      seen.push(name);
+      events.append(h("li", null, `${n}번째 ${((Date.now() - t0) / 1000).toFixed(1)}초 ${name}${extra ? " " + extra : ""}`));
+      while (events.children.length > 80) events.firstChild.remove();
+    };
+    if (live) { log("앞 시도가 아직 살아 있어 끊음"); try { live.abort(); } catch {} live = null; }
     let rec;
     try { rec = new Rec(); } catch (e) { verdict.textContent = "음성 인식을 만들지 못했어요: " + ((e && e.name) || ""); verdict.classList.add("bad"); report["음성 인식 점검"] = "만들기 실패"; return; }
     rec.lang = "en-US"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    live = rec;
     const timers = [];
+    captureStart();
     const finish = why => {
       if (ended) return; ended = true; timers.forEach(clearTimeout); cur = null;
+      captureEnd();
       srBtn.lastChild.textContent = "음성 인식 다시 해 보기"; srBtn.classList.remove("on");
       const text = (finalText || interim).trim();
       let msg, tone;
@@ -124,8 +140,10 @@ export function micCheckView(app) {
       else { msg = "시작은 됐는데 글자가 안 나왔어요. 1초 쉬고 또박또박 말해 보세요."; tone = "bad"; }
       if (why) log(why);
       verdict.textContent = msg; verdict.classList.add(tone);
-      report["음성 인식 점검"] = `${text ? "정상" : "실패"} | 신호: ${seen.join(", ") || "없음"}${errCode ? " | 오류 " + errCode : ""} | 들린 말: ${text || "없음"}`;
-      try { rec.onstart = rec.onaudiostart = rec.onsoundstart = rec.onspeechstart = rec.onresult = rec.onerror = rec.onend = null; } catch {}
+      log("오디오 세션", sessionType());
+      attempts.push(`${n}번째 ${text ? "정상" : "실패"} | 신호: ${seen.join(", ") || "없음"}${errCode ? " | 오류 " + errCode : ""} | 들린 말: ${text || "없음"}`);
+      report["음성 인식 점검"] = attempts.slice(-6).join("\n  ");
+      try { rec.onstart = rec.onaudiostart = rec.onsoundstart = rec.onspeechstart = rec.onresult = rec.onerror = null; rec.onend = () => { if (live === rec) live = null; }; } catch {}
     };
     rec.onstart = () => log("시작");
     rec.onaudiostart = () => log("마이크 열림");
@@ -139,12 +157,12 @@ export function micCheckView(app) {
       log(fin ? "확정 결과" : "중간 결과");
     };
     rec.onerror = ev => { errCode = ev.error || "error"; log("오류", errCode); };
-    rec.onend = () => { log("끝"); finish(); };
+    rec.onend = () => { if (live === rec) live = null; log("끝"); finish(); };
     cur = { stopIt: () => { log("끝내기 누름"); try { rec.stop(); } catch {} timers.push(setTimeout(() => { try { rec.abort(); } catch {} finish("2초 동안 끝 신호가 없어서 정리했어요"); }, 2000)); } };
     timers.push(setTimeout(() => { if (!seen.includes("시작") && !seen.includes("마이크 열림") && !ended) { try { rec.abort(); } catch {} finish("5초 동안 시작 신호가 없어서 정리했어요"); } }, 5000));
     timers.push(setTimeout(() => { if (!ended) cur && cur.stopIt(); }, 12000));
     srBtn.classList.add("on"); srBtn.lastChild.textContent = "듣는 중, 다 말했으면 탭";
-    log("시작 요청");
+    log("시작 요청", "오디오 세션 " + sessionType());
     try { rec.start(); } catch (e) { errCode = (e && e.name) || "start-failed"; finish("시작 실패"); }
   } }, icon("mic", "ic sm"), h("span", null, "음성 인식 해 보기"));
 
@@ -155,8 +173,22 @@ export function micCheckView(app) {
     toast("앱 안 음성 인식을 다시 켰어요", "ok");
   } }, "앱 안 음성 인식 다시 켜기") : null;
 
+  // 3. 앱에서 실제로 말하기를 할 때 남은 기록
+  const appLog = h("ol", { class: "mic-log small app-trace" });
+  const traceLines = () => (L && L.trace ? L.trace.slice(-40) : []).map(e => `${e.n}번째 ${new Date(e.t).toTimeString().slice(0, 8)} ${e.ev}`);
+  const showTrace = () => {
+    clear(appLog);
+    const lines = traceLines();
+    if (!lines.length) appLog.append(h("li", null, "아직 기록이 없어요. 수업에서 말하기를 두세 번 해 본 뒤 다시 와 주세요."));
+    else lines.forEach(t => appLog.append(h("li", null, t)));
+  };
+  showTrace();
+  const traceBtn = h("button", { class: "btn ghost sm", onclick: showTrace }, "새로 고침");
+
   const copy = h("button", { class: "btn ghost sm", onclick: async () => {
-    const text = "말문 마이크 점검\n" + Object.entries(report).map(([k, v]) => `${k}: ${v}`).join("\n");
+    report["오디오 세션"] = sessionType();
+    const lines = traceLines();
+    const text = "말문 마이크 점검\n" + Object.entries(report).map(([k, v]) => `${k}: ${v}`).join("\n") + (lines.length ? "\n앱 말하기 기록:\n  " + lines.join("\n  ") : "");
     try { await navigator.clipboard.writeText(text); toast("결과를 복사했어요", "ok"); }
     catch { toast("복사가 안 돼서 화면을 캡처해 주세요", "warn"); }
   } }, "결과 복사");
@@ -166,6 +198,7 @@ export function micCheckView(app) {
     h("p", { class: "muted" }, "말하기가 안 될 때 어디서 막히는지 확인해요. 녹음한 소리는 저장하지 않아요."),
     h("section", { class: "card" }, h("h2", null, "이 기기"), facts, reset),
     h("section", { class: "card stack" }, h("h2", null, "1. 녹음"), h("p", { class: "small muted" }, "마이크가 소리를 받는지 봐요. 3초 뒤 방금 녹음을 들어 볼 수 있어요."), recBtn, recOut),
-    h("section", { class: "card stack" }, h("h2", null, "2. 음성 인식"), h("p", { class: "small muted" }, "Hello, my name is 다음에 이름을 영어로 말하고 버튼을 다시 탭해요. 브라우저가 보낸 신호가 순서대로 적혀요."), srBtn, heard, verdict, events),
+    h("section", { class: "card stack" }, h("h2", null, "2. 음성 인식"), h("p", { class: "small muted" }, "Hello, my name is 다음에 이름을 영어로 말하고 버튼을 다시 탭해요. 두세 번 연달아 해 보면 몇 번째부터 막히는지 보여요."), srBtn, heard, verdict, events),
+    L && L.trace ? h("section", { class: "card stack" }, h("div", { class: "row between" }, h("h2", null, "3. 수업 중 말하기 기록"), traceBtn), h("p", { class: "small muted" }, "수업에서 말하기 버튼을 누를 때마다 남은 신호예요. 결과 복사에도 같이 들어가요."), appLog) : null,
     h("div", { class: "row center gap" }, copy));
 }

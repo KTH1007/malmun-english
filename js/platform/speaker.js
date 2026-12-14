@@ -1,4 +1,5 @@
 // 원어민 음성 재생. Claude 페이지에서는 Claude 음성, 설치한 앱에서는 폰의 음성 합성을 쓴다.
+import { forPlayback } from "./audio-session.js";
 //
 // 아이폰(사파리, 홈 화면 앱)에서 소리가 안 나는 원인과 대응:
 // 1) 첫 재생은 사용자가 화면을 누른 그 순간 안에서만 허용된다 -> 첫 터치 때 빈 음성과 무음 오디오로 미리 열어 둔다.
@@ -49,7 +50,7 @@ export class BrowserSpeaker {
   // 첫 터치 때 한 번: 오디오 세션을 재생용으로, 무음 오디오 재생, 소리 없는 음성 한 마디
   setupUnlock() {
     if (!this.synth || typeof document === "undefined") return;
-    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}
+    forPlayback();
     const unlock = () => {
       if (this.unlocked) return;
       this.unlocked = true;
@@ -143,6 +144,7 @@ export class FileSpeaker {
       el.onended = () => finish(true);
       el.onplaying = () => { this.fileFails = 0; };
       el.onerror = () => { this.fileFails++; viaVoice(); };
+      forPlayback(); el.volume = 1;
       el.src = this.base + audioFile(text) + ".mp3";
       const r = clamp(rate, 0.5, 2);
       el.defaultPlaybackRate = r; el.playbackRate = r;

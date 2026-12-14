@@ -2,7 +2,7 @@
 const VERSION = "__VERSION__";
 const SHELL = "malmun-" + VERSION;
 const FILES = __FILES__;
-const AUDIO = "malmun-audio"; // 음성 파일은 버전이 바뀌어도 지우지 않는다 (같은 이름이면 같은 소리)
+const AUDIO = "malmun-audio-2"; // 음성 파일은 버전이 바뀌어도 지우지 않는다. 소리 크기를 맞춘 뒤로 이름을 바꿔 예전 파일(malmun-audio)은 지운다
 const KEEP = ["malmun-meta", "malmun-fonts", AUDIO];
 
 self.addEventListener("install", e => {
@@ -24,7 +24,7 @@ self.addEventListener("message", e => {
       for (let i = 0; i < list.length; i += 8) {
         await Promise.all(list.slice(i, i + 8).map(async f => {
           const url = new URL(f, self.registration.scope).href;
-          if (!(await c.match(url))) { try { const r = await fetch(url); if (r.ok) await c.put(url, r); } catch {} }
+          if (!(await c.match(url))) { try { const r = await fetch(url, { cache: "reload" }); if (r.ok) await c.put(url, r); } catch {} }
           done++;
         }));
         port.postMessage({ done, total: list.length });
@@ -40,7 +40,7 @@ async function audioResponse(req) {
   const url = req.url.split("?")[0];
   let res = await c.match(url);
   if (!res) {
-    try { const net = await fetch(url); if (!net.ok) return net; await c.put(url, net.clone()); res = net; }
+    try { const net = await fetch(url, { cache: "reload" }); if (!net.ok) return net; await c.put(url, net.clone()); res = net; }
     catch { return Response.error(); }
   }
   const range = req.headers.get("range");

@@ -1,4 +1,5 @@
 // 효과음과 진동. 효과음은 <audio> 파일로 재생해서 아이폰 무음 모드에서도 들린다.
+import { forPlayback } from "./audio-session.js";
 // 소리는 scripts/gen_sfx.py로 직접 합성한 짧은 파일이다 (sfx/*.mp3).
 export const SFX_NAMES = ["right", "wrong", "combo", "complete", "tap"];
 const BUZZ = { right: 15, wrong: [30, 40, 30], combo: [15, 30, 15], complete: [20, 40, 20, 40, 60] };
@@ -21,9 +22,9 @@ export class Sfx {
     if (this.buzzOn() && BUZZ[name]) this.vibrate(BUZZ[name]);
     if (!this.on()) return;
     try {
-      try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}
+      forPlayback();
       const a = this.el(name); if (!a) return;
-      a.volume = name === "tap" ? 0.5 : 0.8;
+      a.volume = 1; // 크기는 파일에 맞춰 두었다 (아이폰은 volume 값을 무시해서 기기마다 달라지지 않게)
       try { a.currentTime = 0; } catch {}
       this.played.push(name);
       const r = a.play(); if (r && r.catch) r.catch(() => {});
