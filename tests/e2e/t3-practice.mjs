@@ -76,7 +76,8 @@ log(`듣기 훈련: 소리만 듣고 뜻 고르기 ${nq}문제 (열린 과 대�
 // 상황 롤플레이 (대본)
 await H.go("roleplay");
 const rps = H.$$(".list-item");
-assert.equal(rps.length, 8);
+assert.equal(rps.length, 18);
+assert.deepEqual(H.$$(".group-h").map(x => H.text(x)), ["여행", "일상과 일"], "롤플레이 묶음");
 const rpId = rps[0].getAttribute("href").split("/")[1];
 const rp = app.extras.roleplays.items.find(x => x.id === rpId);
 await H.go("roleplay/" + rpId);

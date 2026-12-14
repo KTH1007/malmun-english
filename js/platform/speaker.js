@@ -10,6 +10,9 @@ import { capability } from "./env.js";
 import { audioFile } from "./audio-key.js";
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+// 원어민 속도: 따로 빠르게 읽은 파일이 없으면 보통 소리를 이만큼 빠르게 튼다
+export const NATIVE_RATE = 1.2;
+const eff = (rate, native) => native ? rate * NATIVE_RATE : rate;
 
 export function isIOS() {
   const ua = navigator.userAgent || "";
@@ -60,8 +63,9 @@ export class BrowserSpeaker {
     };
     ["touchend", "pointerup", "click", "keydown"].forEach(t => document.addEventListener(t, unlock, true));
   }
-  speak(text, { rate = 1 } = {}) {
+  speak(text, { rate = 1, native = false } = {}) {
     if (!this.synth) return Promise.resolve(false);
+    rate = eff(rate, native);
     return new Promise(resolve => {
       let settled = false, started = false;
       const done = ok => { if (settled) return; settled = true; clearTimeout(watch); clearTimeout(cap); if (this.cur === u) this.cur = null; resolve(ok); };
@@ -89,7 +93,8 @@ export class ClaudeSpeaker {
   available() { return (!!this.tts && !this.off) || this.fallback.available(); }
   set onTrouble(f) { this.fallback.onTrouble = f; }
   get onTrouble() { return this.fallback.onTrouble; }
-  async speak(text, { rate = 1 } = {}) {
+  async speak(text, { rate = 1, native = false } = {}) {
+    rate = eff(rate, native);
     const t = this.tts || (await this.ready);
     if (!t || this.off) return this.fallback.speak(text, { rate });
     try {
@@ -109,11 +114,11 @@ export class ClaudeSpeaker {
 // 파일이 없는 문장(AI 답, 내가 만든 답변 등)만 폰 음성 합성으로 읽는다.
 export class FileSpeaker {
   constructor(fallback, { base = "audio/", fetchJson } = {}) {
-    this.fb = fallback; this.base = base; this.files = new Set(); this._trouble = null; this.fileFails = 0;
+    this.fb = fallback; this.base = base; this.files = new Set(); this.fast = new Set(); this._trouble = null; this.fileFails = 0;
     this.el = typeof Audio !== "undefined" ? new Audio() : null;
     if (this.el) { this.el.preload = "auto"; this.el.setAttribute("playsinline", ""); }
     this.ready = (fetchJson ? fetchJson(base + "index.json") : Promise.reject())
-      .then(j => { this.files = new Set(j.files || []); }).catch(() => {});
+      .then(j => { this.files = new Set(j.files || []); this.fast = new Set(j.fast || []); }).catch(() => {});
     this.endCur = null;
     this.setupUnlock();
   }
@@ -130,22 +135,25 @@ export class FileSpeaker {
     };
     ["touchend", "pointerup", "click", "keydown"].forEach(t => document.addEventListener(t, unlock, true));
   }
-  async speak(text, { rate = 1 } = {}) {
+  // native: 원어민 속도. audio/fast/에 빠르게 읽은 파일이 있으면 그걸 그대로, 없으면 보통 파일을 빠르게 튼다
+  async speak(text, { rate = 1, native = false } = {}) {
     if (!this.files.size) await Promise.race([this.ready, new Promise(r => setTimeout(r, 1500))]);
-    if (!this.has(text)) return this.fb.speak(text, { rate });
+    if (!this.has(text)) return this.fb.speak(text, { rate, native });
+    const name = audioFile(text), fastFile = native && this.fast.has(name);
+    if (native && !fastFile) rate = eff(rate, true);
     this.stop();
     const el = this.el;
     return new Promise(resolve => {
       let done = false;
       const finish = ok => { if (done) return; done = true; el.onended = el.onerror = el.onplaying = null; clearTimeout(cap); if (this.endCur === finish) this.endCur = null; resolve(ok); };
       // 파일을 못 읽거나 재생이 막히면 그 문장은 폰 음성으로 읽는다. 파일이 세 번 연달아 실패하면 이후엔 폰 음성만 쓴다
-      const viaVoice = () => { if (done) return; done = true; el.onended = el.onerror = el.onplaying = null; clearTimeout(cap); if (this.endCur === finish) this.endCur = null; this.fb.speak(text, { rate }).then(resolve, () => resolve(false)); };
+      const viaVoice = () => { if (done) return; done = true; el.onended = el.onerror = el.onplaying = null; clearTimeout(cap); if (this.endCur === finish) this.endCur = null; this.fb.speak(text, { rate: fastFile ? eff(rate, true) : rate }).then(resolve, () => resolve(false)); };
       this.endCur = finish;
       el.onended = () => finish(true);
       el.onplaying = () => { this.fileFails = 0; };
       el.onerror = () => { this.fileFails++; viaVoice(); };
       forPlayback(); el.volume = 1;
-      el.src = this.base + audioFile(text) + ".mp3";
+      el.src = this.base + (fastFile ? "fast/" : "") + name + ".mp3";
       const r = clamp(rate, 0.5, 2);
       el.defaultPlaybackRate = r; el.playbackRate = r;
       try { el.preservesPitch = true; el.webkitPreservesPitch = true; } catch {}

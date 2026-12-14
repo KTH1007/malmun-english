@@ -96,3 +96,32 @@ test("소리 테스트 문장은 음성 파일이 있는 문장", async () => {
   assert.ok(said.length >= 2);
   for (const t of said) assert.ok(idx.files.includes(audioFile(t)), "소리 테스트 문장: " + t);
 });
+
+test("과 대화, 롤플레이, 처음 듣는 문장은 원어민 속도 파일도 있다", () => {
+  const py = execFileSync("python3", ["-I", "-c", `import sys,json,os; os.chdir(${JSON.stringify(ROOT)}); sys.path.insert(0, "scripts"); import audio_texts as A; print(json.dumps(sorted(A.file_of(t) for t in A.collect_fast().values())))`]).toString();
+  assert.deepEqual(index.fast, JSON.parse(py), "audio/index.json의 fast 목록이 콘텐츠와 맞음");
+  for (const f of index.fast) { const p = ROOT + "audio/fast/" + f + ".mp3"; assert.ok(existsSync(p) && statSync(p).size > 800, "빠른 파일 " + f); }
+  assert.ok(index.fast.length > 600);
+});
+
+test("원어민 속도: 빠른 파일이 있으면 그 파일을, 없으면 보통 파일을 1.2배로", async () => {
+  const log = fakeAudio(); fakeAudio.block = fakeAudio.broken = false;
+  const fbArgs = [];
+  const fb = { available: () => true, speak: async (t, o) => { fbArgs.push(o); return true; }, stop() {} };
+  const sp = new FileSpeaker(fb, { fetchJson: async () => index });
+  await sp.ready;
+  const dialog = "Can I get an iced latte, please?";
+  assert.ok(sp.fast.has(audioFile(dialog)));
+  await sp.speak(dialog, { native: true });
+  assert.equal(log.at(-1).src, "audio/fast/" + audioFile(dialog) + ".mp3");
+  assert.equal(log.at(-1).rate, 1);
+  const word = "latte";
+  assert.ok(sp.has(word) && !sp.fast.has(audioFile(word)));
+  await sp.speak(word, { native: true });
+  assert.equal(log.at(-1).src, "audio/" + audioFile(word) + ".mp3");
+  assert.equal(log.at(-1).rate, 1.2);
+  await sp.speak(dialog);
+  assert.equal(log.at(-1).src, "audio/" + audioFile(dialog) + ".mp3", "보통 속도는 보통 파일");
+  await sp.speak("Not in any lesson at all, really.", { native: true });
+  assert.deepEqual(fbArgs.at(-1), { rate: 1, native: true }, "파일 없는 문장은 폰 음성에 원어민 속도로");
+});

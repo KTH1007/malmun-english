@@ -28,6 +28,21 @@ def collect(root="content"):
         for w in re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", t):
             add(w)
     return out
+def collect_fast(root="content"):
+    # 원어민 속도로 따로 만드는 문장: 과의 대화, 롤플레이 대본, 처음 듣는 문장
+    out = {}
+    def add(t):
+        if is_en(t): out.setdefault(key(t), norm(t))
+    for f in sorted(glob.glob(f"{root}/packs/*.json")):
+        d = json.load(open(f))
+        for u in d.get("units", []):
+            for l in u.get("dialog", []): add(l[1])
+        if d.get("id") == "roleplays":
+            for r in d["items"]:
+                for l in r["script"]: add(l[1])
+        if d.get("id") == "listening":
+            for it in d["items"]: add(it["en"])
+    return out
 if __name__ == "__main__":
     c = collect(); words = [v for v in c.values() if " " not in v]
     print(len(c), "total", len(words), "single words", sum(len(v) for v in c.values()), "chars")

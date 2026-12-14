@@ -811,3 +811,6 @@ details.tip-fold summary { color: var(--muted); font-size: .9rem; padding: 4px 0
 .talk .answer-box { width: 100%; }
 .talk-hints:empty { display: none; }
 .pill.on { background: var(--mint-soft); color: var(--mint); }
+/* 롤플레이 묶음 제목, 듣기 속도 */
+.group-h { font-size: 1rem; color: var(--muted); margin: 18px 0 8px; }
+.listen-src, .listen-speed, .rp-speed { margin-bottom: 12px; }

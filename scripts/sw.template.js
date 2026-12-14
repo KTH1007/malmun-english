@@ -59,7 +59,7 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin === location.origin && /\/audio\/[0-9a-f]{16}\.mp3$/.test(url.pathname)) {
+  if (url.origin === location.origin && /\/audio\/(fast\/)?[0-9a-f]{16}\.mp3$/.test(url.pathname)) {
     e.respondWith(audioResponse(req));
   } else if (url.origin === location.origin) {
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(res => {

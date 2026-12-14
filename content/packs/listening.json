@@ -1,0 +1,326 @@
+{
+ "id": "listening",
+ "note": "수업에 없는 원어민 말투 문장. 듣기 훈련의 처음 듣는 문장에서 쓴다.",
+ "items": [
+  {
+   "en": "Your flight's been delayed about an hour.",
+   "ko": "비행기가 한 시간쯤 늦어졌어요.",
+   "tag": "공항"
+  },
+  {
+   "en": "We're gonna start boarding in a few minutes.",
+   "ko": "몇 분 뒤에 탑승을 시작할게요.",
+   "tag": "공항"
+  },
+  {
+   "en": "Could you put your bag up there for me?",
+   "ko": "가방 저 위에 좀 올려 주시겠어요?",
+   "tag": "공항"
+  },
+  {
+   "en": "You can't bring that liquid through security.",
+   "ko": "그 액체는 보안 검색대를 못 지나가요.",
+   "tag": "공항"
+  },
+  {
+   "en": "Your gate's changed to twenty-two.",
+   "ko": "게이트가 22번으로 바뀌었어요.",
+   "tag": "공항"
+  },
+  {
+   "en": "Are you traveling alone today?",
+   "ko": "오늘 혼자 여행하세요?",
+   "tag": "공항"
+  },
+  {
+   "en": "Anything to declare?",
+   "ko": "신고할 물건 있으세요?",
+   "tag": "공항"
+  },
+  {
+   "en": "Baggage claim's down the stairs on your left.",
+   "ko": "짐 찾는 곳은 계단 내려가서 왼쪽이에요.",
+   "tag": "공항"
+  },
+  {
+   "en": "Can I see your boarding pass real quick?",
+   "ko": "탑승권 잠깐만 보여 주시겠어요?",
+   "tag": "공항"
+  },
+  {
+   "en": "We're running a little late, sorry about that.",
+   "ko": "조금 늦어지고 있어요, 죄송해요.",
+   "tag": "공항"
+  },
+  {
+   "en": "Hey, how's it going? Table for two?",
+   "ko": "안녕하세요, 잘 지내세요? 두 분이세요?",
+   "tag": "식당"
+  },
+  {
+   "en": "Can I get you guys something to drink?",
+   "ko": "마실 것 좀 드릴까요?",
+   "tag": "식당"
+  },
+  {
+   "en": "The special today is grilled salmon.",
+   "ko": "오늘의 메뉴는 연어 구이예요.",
+   "tag": "식당"
+  },
+  {
+   "en": "How would you like your steak?",
+   "ko": "스테이크는 어떻게 구워 드릴까요?",
+   "tag": "식당"
+  },
+  {
+   "en": "Is everything okay over here?",
+   "ko": "여기 다 괜찮으세요?",
+   "tag": "식당"
+  },
+  {
+   "en": "Do you want me to box that up for you?",
+   "ko": "남은 거 포장해 드릴까요?",
+   "tag": "식당"
+  },
+  {
+   "en": "Are you guys all set, or do you need a minute?",
+   "ko": "주문 다 정하셨어요, 아니면 잠깐 더 필요하세요?",
+   "tag": "식당"
+  },
+  {
+   "en": "Sorry, we're out of the chicken tonight.",
+   "ko": "죄송해요, 오늘 밤엔 치킨이 다 떨어졌어요.",
+   "tag": "식당"
+  },
+  {
+   "en": "Would you like to split the check?",
+   "ko": "계산 따로 하시겠어요?",
+   "tag": "식당"
+  },
+  {
+   "en": "It's gonna be about a twenty-minute wait.",
+   "ko": "20분 정도 기다리셔야 해요.",
+   "tag": "식당"
+  },
+  {
+   "en": "Let me know if you need any help.",
+   "ko": "도움 필요하시면 말씀하세요.",
+   "tag": "가게"
+  },
+  {
+   "en": "We've got that in a medium too.",
+   "ko": "그거 미디엄 사이즈도 있어요.",
+   "tag": "가게"
+  },
+  {
+   "en": "The fitting room's right over there.",
+   "ko": "탈의실은 바로 저쪽이에요.",
+   "tag": "가게"
+  },
+  {
+   "en": "Do you want a bag for that?",
+   "ko": "봉투 필요하세요?",
+   "tag": "가게"
+  },
+  {
+   "en": "That one's on sale, thirty percent off.",
+   "ko": "그건 30퍼센트 할인 중이에요.",
+   "tag": "가게"
+  },
+  {
+   "en": "Will that be cash or card?",
+   "ko": "현금이세요, 카드세요?",
+   "tag": "가게"
+  },
+  {
+   "en": "Do you have one of our membership cards?",
+   "ko": "저희 멤버십 카드 있으세요?",
+   "tag": "가게"
+  },
+  {
+   "en": "Sorry, we only take cards here.",
+   "ko": "죄송해요, 여기는 카드만 받아요.",
+   "tag": "가게"
+  },
+  {
+   "en": "You can return it within thirty days.",
+   "ko": "30일 안에 반품하실 수 있어요.",
+   "tag": "가게"
+  },
+  {
+   "en": "Would you like the receipt in the bag?",
+   "ko": "영수증 봉투에 넣어 드릴까요?",
+   "tag": "가게"
+  },
+  {
+   "en": "Check-out's at eleven in the morning.",
+   "ko": "체크아웃은 오전 11시예요.",
+   "tag": "호텔"
+  },
+  {
+   "en": "Breakfast is served from seven to ten.",
+   "ko": "아침은 7시부터 10시까지예요.",
+   "tag": "호텔"
+  },
+  {
+   "en": "The Wi-Fi password's on the back of your key card.",
+   "ko": "와이파이 비밀번호는 카드 키 뒷면에 있어요.",
+   "tag": "호텔"
+  },
+  {
+   "en": "Your room's on the fifth floor, elevators are to your right.",
+   "ko": "방은 5층이고 엘리베이터는 오른쪽에 있어요.",
+   "tag": "호텔"
+  },
+  {
+   "en": "Do you need help with your luggage?",
+   "ko": "짐 옮기는 거 도와드릴까요?",
+   "tag": "호텔"
+  },
+  {
+   "en": "We can hold your bags until you get back.",
+   "ko": "돌아오실 때까지 가방 맡아 드릴 수 있어요.",
+   "tag": "호텔"
+  },
+  {
+   "en": "I'm afraid your room isn't ready yet.",
+   "ko": "죄송하지만 방이 아직 준비가 안 됐어요.",
+   "tag": "호텔"
+  },
+  {
+   "en": "Just call the front desk if you need anything.",
+   "ko": "필요한 거 있으시면 프런트로 전화 주세요.",
+   "tag": "호텔"
+  },
+  {
+   "en": "It's just a couple of blocks that way.",
+   "ko": "저쪽으로 두어 블록만 가면 돼요.",
+   "tag": "길과 교통"
+  },
+  {
+   "en": "You're gonna wanna take the blue line.",
+   "ko": "파란색 노선을 타시는 게 좋아요.",
+   "tag": "길과 교통"
+  },
+  {
+   "en": "Get off at the third stop.",
+   "ko": "세 번째 정거장에서 내리세요.",
+   "tag": "길과 교통"
+  },
+  {
+   "en": "It's about a ten-minute walk from here.",
+   "ko": "여기서 걸어서 10분쯤이에요.",
+   "tag": "길과 교통"
+  },
+  {
+   "en": "This bus doesn't go downtown, sorry.",
+   "ko": "이 버스는 시내로 안 가요, 죄송해요.",
+   "tag": "길과 교통"
+  },
+  {
+   "en": "You can't miss it, it's right next to the bank.",
+   "ko": "바로 찾으실 거예요, 은행 바로 옆이에요.",
+   "tag": "길과 교통"
+  },
+  {
+   "en": "Traffic's pretty bad right now.",
+   "ko": "지금 길이 꽤 막혀요.",
+   "tag": "길과 교통"
+  },
+  {
+   "en": "Where would you like me to drop you off?",
+   "ko": "어디서 내려 드릴까요?",
+   "tag": "길과 교통"
+  },
+  {
+   "en": "So what brings you here?",
+   "ko": "여긴 어쩐 일로 오셨어요?",
+   "tag": "일상 대화"
+  },
+  {
+   "en": "Oh, you're from Korea? That's awesome.",
+   "ko": "아, 한국에서 오셨어요? 멋지네요.",
+   "tag": "일상 대화"
+  },
+  {
+   "en": "How long have you been here?",
+   "ko": "여기 온 지 얼마나 됐어요?",
+   "tag": "일상 대화"
+  },
+  {
+   "en": "Have you tried any of the local food yet?",
+   "ko": "여기 음식 좀 먹어 봤어요?",
+   "tag": "일상 대화"
+  },
+  {
+   "en": "What do you do for work?",
+   "ko": "무슨 일 하세요?",
+   "tag": "일상 대화"
+  },
+  {
+   "en": "I'm gonna grab a coffee, you want one?",
+   "ko": "커피 사러 갈 건데, 하나 드실래요?",
+   "tag": "일상 대화"
+  },
+  {
+   "en": "Sorry, I didn't catch your name.",
+   "ko": "죄송해요, 이름을 못 들었어요.",
+   "tag": "일상 대화"
+  },
+  {
+   "en": "It was really nice meeting you.",
+   "ko": "만나서 정말 반가웠어요.",
+   "tag": "일상 대화"
+  },
+  {
+   "en": "Let me know if you're ever in town again.",
+   "ko": "혹시 또 이 동네 오면 연락해요.",
+   "tag": "일상 대화"
+  },
+  {
+   "en": "No worries, take your time.",
+   "ko": "괜찮아요, 천천히 하세요.",
+   "tag": "일상 대화"
+  },
+  {
+   "en": "What are you up to this weekend?",
+   "ko": "이번 주말에 뭐 해요?",
+   "tag": "일상 대화"
+  },
+  {
+   "en": "I kinda wanna check out that new place downtown.",
+   "ko": "시내에 새로 생긴 데 한번 가 보고 싶어요.",
+   "tag": "일상 대화"
+  },
+  {
+   "en": "How long have you been feeling like this?",
+   "ko": "이런 지 얼마나 됐어요?",
+   "tag": "병원과 약국"
+  },
+  {
+   "en": "Take one of these after each meal.",
+   "ko": "식사 후에 하나씩 드세요.",
+   "tag": "병원과 약국"
+  },
+  {
+   "en": "Do you have any allergies to medicine?",
+   "ko": "약 알레르기 있으세요?",
+   "tag": "병원과 약국"
+  },
+  {
+   "en": "Have a seat, the doctor will be right with you.",
+   "ko": "앉아 계세요, 의사 선생님 곧 오실 거예요.",
+   "tag": "병원과 약국"
+  },
+  {
+   "en": "You might feel a little sleepy after taking this.",
+   "ko": "이거 드시고 나면 좀 졸릴 수 있어요.",
+   "tag": "병원과 약국"
+  },
+  {
+   "en": "Come back if it doesn't get better in a few days.",
+   "ko": "며칠 지나도 안 나아지면 다시 오세요.",
+   "tag": "병원과 약국"
+  }
+ ]
+}

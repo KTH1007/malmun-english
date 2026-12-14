@@ -1,21 +1,965 @@
 {
-  "id": "roleplays",
-  "items": [
-    {"id": "rp-cafe", "title": "카페에서 주문하기", "goal": "음료를 주문하고 사이즈와 포장 여부 답하기", "partner": "a friendly cafe staff member", "setting": "You are at a cafe counter. The learner wants to order a drink.",
-     "script": [["A","Hi! What can I get for you?","안녕하세요! 뭐 드릴까요?"],["B","Can I get an iced latte, please?","아이스 라테 하나 주세요."],["A","Sure. What size?","네. 사이즈는요?"],["B","A large one, please.","큰 걸로 주세요."],["A","For here or to go?","드시고 가세요, 가져가세요?"],["B","To go, please.","가져갈게요."],["A","That's 5 dollars.","5달러입니다."],["B","Here you are. Thank you.","여기요. 감사합니다."]]},
-    {"id": "rp-restaurant", "title": "식당에서", "goal": "자리 요청, 주문, 계산하기", "partner": "a restaurant server", "setting": "You are a server at a casual restaurant.",
-     "script": [["A","Hello! How many people?","안녕하세요! 몇 분이세요?"],["B","Two people, please.","두 명이요."],["A","Are you ready to order?","주문하시겠어요?"],["B","Yes. I'd like a burger, please.","네. 버거 하나 주세요."],["A","Anything to drink?","음료는요?"],["B","Just water, please.","물이면 돼요."],["A","Here is your bill.","계산서 여기 있습니다."],["B","Can I pay by card?","카드로 계산해도 돼요?"]]},
-    {"id": "rp-directions", "title": "길 묻기", "goal": "목적지 가는 길을 묻고 다시 확인하기", "partner": "a local person on the street", "setting": "You are a local on the street. The learner is lost and asks for directions to the subway station.",
-     "script": [["B","Excuse me. Where is the subway station?","실례합니다. 지하철역이 어디예요?"],["A","Go straight and turn left.","직진하다가 왼쪽으로 도세요."],["B","Sorry, can you say that again?","죄송한데 다시 말해 줄 수 있어요?"],["A","Go straight, then turn left.","직진하고 그다음 왼쪽이요."],["B","Is it far from here?","여기서 멀어요?"],["A","No, it's about five minutes.","아니요, 5분 정도예요."],["B","Thank you so much!","정말 고마워요!"]]},
-    {"id": "rp-hotel", "title": "호텔 체크인", "goal": "예약 확인과 간단한 요청하기", "partner": "a hotel front desk clerk", "setting": "You are a hotel front desk clerk. The learner is checking in.",
-     "script": [["A","Good evening. Do you have a reservation?","안녕하세요. 예약하셨어요?"],["B","Yes. My name is Minsu Kim.","네. 김민수입니다."],["A","Great. Here is your key. Room 705.","네. 열쇠 여기 있습니다. 705호예요."],["B","What time is breakfast?","아침은 몇 시예요?"],["A","From 7 to 10.","7시부터 10시까지예요."],["B","Can I get one more towel?","수건 하나 더 받을 수 있어요?"],["A","Of course.","물론이죠."]]},
-    {"id": "rp-shopping", "title": "옷 교환하기", "goal": "문제를 설명하고 교환이나 환불 요청하기", "partner": "a clothing store clerk", "setting": "You are a clerk at a clothing store. The learner wants to exchange a shirt.",
-     "script": [["A","Hi, how can I help you?","안녕하세요, 무엇을 도와드릴까요?"],["B","I bought this shirt yesterday, but it's too small.","어제 이 셔츠를 샀는데 너무 작아요."],["A","Oh, I see. Do you have the receipt?","아 그렇군요. 영수증 있으세요?"],["B","Yes, here it is.","네, 여기요."],["A","Do you want a bigger size?","더 큰 사이즈로 드릴까요?"],["B","Yes, can I exchange it for a large?","네, 라지로 바꿀 수 있어요?"],["A","Sure, no problem.","네, 물론이죠."]]},
-    {"id": "rp-smalltalk", "title": "동료와 스몰토크", "goal": "주말 이야기를 묻고 답하며 맞장구치기", "partner": "a coworker at the office on Monday morning", "setting": "You are a friendly coworker. It is Monday morning at the office.",
-     "script": [["A","Good morning! How was your weekend?","좋은 아침! 주말 어땠어요?"],["B","It was good. I went hiking.","좋았어요. 등산 갔어요."],["A","Oh, nice! Where did you go?","오, 좋네요! 어디 갔어요?"],["B","I went to Bukhansan. How about you?","북한산 갔어요. 당신은요?"],["A","I just stayed home and watched movies.","그냥 집에서 영화 봤어요."],["B","That sounds relaxing.","편하게 쉬었네요."]]},
-    {"id": "rp-interview", "title": "면접 기본 질문", "goal": "자기소개와 지원 이유를 짧게 말하기", "partner": "a job interviewer at an IT company", "setting": "You are an interviewer at an IT company interviewing a junior backend developer.",
-     "script": [["A","Nice to meet you. Please introduce yourself.","반갑습니다. 자기소개 해 주세요."],["B","Nice to meet you. I'm a backend developer.","반갑습니다. 저는 백엔드 개발자입니다."],["A","What did you do at your last job?","지난 직장에서 무슨 일을 했어요?"],["B","I made server programs with my team.","팀과 함께 서버 프로그램을 만들었어요."],["A","Why do you want to work here?","왜 여기서 일하고 싶어요?"],["B","Because I want to learn and grow with AI services.","AI 서비스와 함께 배우고 성장하고 싶어서요."]]},
-    {"id": "rp-doctor", "title": "약국에서", "goal": "증상을 말하고 약 먹는 법 묻기", "partner": "a pharmacist", "setting": "You are a pharmacist. The learner has a cold.",
-     "script": [["A","Hello. How can I help you?","안녕하세요. 어떻게 오셨어요?"],["B","I have a cold. I have a sore throat.","감기에 걸렸어요. 목이 아파요."],["A","Do you have a fever?","열 있어요?"],["B","A little.","조금요."],["A","Take this medicine three times a day.","이 약을 하루 세 번 드세요."],["B","Before or after meals?","식전이요, 식후요?"],["A","After meals.","식후에요."]]}
-  ]
+ "id": "roleplays",
+ "items": [
+  {
+   "id": "rp-cafe",
+   "title": "카페에서 주문하기",
+   "goal": "음료를 주문하고 사이즈와 포장 여부 답하기",
+   "partner": "a friendly cafe staff member",
+   "setting": "You are at a cafe counter. The learner wants to order a drink.",
+   "script": [
+    [
+     "A",
+     "Hi! What can I get for you?",
+     "안녕하세요! 뭐 드릴까요?"
+    ],
+    [
+     "B",
+     "Can I get an iced latte, please?",
+     "아이스 라테 하나 주세요."
+    ],
+    [
+     "A",
+     "Sure. What size?",
+     "네. 사이즈는요?"
+    ],
+    [
+     "B",
+     "A large one, please.",
+     "큰 걸로 주세요."
+    ],
+    [
+     "A",
+     "For here or to go?",
+     "드시고 가세요, 가져가세요?"
+    ],
+    [
+     "B",
+     "To go, please.",
+     "가져갈게요."
+    ],
+    [
+     "A",
+     "That's 5 dollars.",
+     "5달러입니다."
+    ],
+    [
+     "B",
+     "Here you are. Thank you.",
+     "여기요. 감사합니다."
+    ]
+   ],
+   "group": "여행"
+  },
+  {
+   "id": "rp-restaurant",
+   "title": "식당에서",
+   "goal": "자리 요청, 주문, 계산하기",
+   "partner": "a restaurant server",
+   "setting": "You are a server at a casual restaurant.",
+   "script": [
+    [
+     "A",
+     "Hello! How many people?",
+     "안녕하세요! 몇 분이세요?"
+    ],
+    [
+     "B",
+     "Two people, please.",
+     "두 명이요."
+    ],
+    [
+     "A",
+     "Are you ready to order?",
+     "주문하시겠어요?"
+    ],
+    [
+     "B",
+     "Yes. I'd like a burger, please.",
+     "네. 버거 하나 주세요."
+    ],
+    [
+     "A",
+     "Anything to drink?",
+     "음료는요?"
+    ],
+    [
+     "B",
+     "Just water, please.",
+     "물이면 돼요."
+    ],
+    [
+     "A",
+     "Here is your bill.",
+     "계산서 여기 있습니다."
+    ],
+    [
+     "B",
+     "Can I pay by card?",
+     "카드로 계산해도 돼요?"
+    ]
+   ],
+   "group": "여행"
+  },
+  {
+   "id": "rp-directions",
+   "title": "길 묻기",
+   "goal": "목적지 가는 길을 묻고 다시 확인하기",
+   "partner": "a local person on the street",
+   "setting": "You are a local on the street. The learner is lost and asks for directions to the subway station.",
+   "script": [
+    [
+     "B",
+     "Excuse me. Where is the subway station?",
+     "실례합니다. 지하철역이 어디예요?"
+    ],
+    [
+     "A",
+     "Go straight and turn left.",
+     "직진하다가 왼쪽으로 도세요."
+    ],
+    [
+     "B",
+     "Sorry, can you say that again?",
+     "죄송한데 다시 말해 줄 수 있어요?"
+    ],
+    [
+     "A",
+     "Go straight, then turn left.",
+     "직진하고 그다음 왼쪽이요."
+    ],
+    [
+     "B",
+     "Is it far from here?",
+     "여기서 멀어요?"
+    ],
+    [
+     "A",
+     "No, it's about five minutes.",
+     "아니요, 5분 정도예요."
+    ],
+    [
+     "B",
+     "Thank you so much!",
+     "정말 고마워요!"
+    ]
+   ],
+   "group": "여행"
+  },
+  {
+   "id": "rp-hotel",
+   "title": "호텔 체크인",
+   "goal": "예약 확인과 간단한 요청하기",
+   "partner": "a hotel front desk clerk",
+   "setting": "You are a hotel front desk clerk. The learner is checking in.",
+   "script": [
+    [
+     "A",
+     "Good evening. Do you have a reservation?",
+     "안녕하세요. 예약하셨어요?"
+    ],
+    [
+     "B",
+     "Yes. My name is Minsu Kim.",
+     "네. 김민수입니다."
+    ],
+    [
+     "A",
+     "Great. Here is your key. Room 705.",
+     "네. 열쇠 여기 있습니다. 705호예요."
+    ],
+    [
+     "B",
+     "What time is breakfast?",
+     "아침은 몇 시예요?"
+    ],
+    [
+     "A",
+     "From 7 to 10.",
+     "7시부터 10시까지예요."
+    ],
+    [
+     "B",
+     "Can I get one more towel?",
+     "수건 하나 더 받을 수 있어요?"
+    ],
+    [
+     "A",
+     "Of course.",
+     "물론이죠."
+    ]
+   ],
+   "group": "여행"
+  },
+  {
+   "id": "rp-shopping",
+   "title": "옷 교환하기",
+   "goal": "문제를 설명하고 교환이나 환불 요청하기",
+   "partner": "a clothing store clerk",
+   "setting": "You are a clerk at a clothing store. The learner wants to exchange a shirt.",
+   "script": [
+    [
+     "A",
+     "Hi, how can I help you?",
+     "안녕하세요, 무엇을 도와드릴까요?"
+    ],
+    [
+     "B",
+     "I bought this shirt yesterday, but it's too small.",
+     "어제 이 셔츠를 샀는데 너무 작아요."
+    ],
+    [
+     "A",
+     "Oh, I see. Do you have the receipt?",
+     "아 그렇군요. 영수증 있으세요?"
+    ],
+    [
+     "B",
+     "Yes, here it is.",
+     "네, 여기요."
+    ],
+    [
+     "A",
+     "Do you want a bigger size?",
+     "더 큰 사이즈로 드릴까요?"
+    ],
+    [
+     "B",
+     "Yes, can I exchange it for a large?",
+     "네, 라지로 바꿀 수 있어요?"
+    ],
+    [
+     "A",
+     "Sure, no problem.",
+     "네, 물론이죠."
+    ]
+   ],
+   "group": "여행"
+  },
+  {
+   "id": "rp-smalltalk",
+   "title": "동료와 스몰토크",
+   "goal": "주말 이야기를 묻고 답하며 맞장구치기",
+   "partner": "a coworker at the office on Monday morning",
+   "setting": "You are a friendly coworker. It is Monday morning at the office.",
+   "script": [
+    [
+     "A",
+     "Good morning! How was your weekend?",
+     "좋은 아침! 주말 어땠어요?"
+    ],
+    [
+     "B",
+     "It was good. I went hiking.",
+     "좋았어요. 등산 갔어요."
+    ],
+    [
+     "A",
+     "Oh, nice! Where did you go?",
+     "오, 좋네요! 어디 갔어요?"
+    ],
+    [
+     "B",
+     "I went to Bukhansan. How about you?",
+     "북한산 갔어요. 당신은요?"
+    ],
+    [
+     "A",
+     "I just stayed home and watched movies.",
+     "그냥 집에서 영화 봤어요."
+    ],
+    [
+     "B",
+     "That sounds relaxing.",
+     "편하게 쉬었네요."
+    ]
+   ],
+   "group": "일상과 일"
+  },
+  {
+   "id": "rp-interview",
+   "title": "면접 기본 질문",
+   "goal": "자기소개와 지원 이유를 짧게 말하기",
+   "partner": "a job interviewer at an IT company",
+   "setting": "You are an interviewer at an IT company interviewing a junior backend developer.",
+   "script": [
+    [
+     "A",
+     "Nice to meet you. Please introduce yourself.",
+     "반갑습니다. 자기소개 해 주세요."
+    ],
+    [
+     "B",
+     "Nice to meet you. I'm a backend developer.",
+     "반갑습니다. 저는 백엔드 개발자입니다."
+    ],
+    [
+     "A",
+     "What did you do at your last job?",
+     "지난 직장에서 무슨 일을 했어요?"
+    ],
+    [
+     "B",
+     "I made server programs with my team.",
+     "팀과 함께 서버 프로그램을 만들었어요."
+    ],
+    [
+     "A",
+     "Why do you want to work here?",
+     "왜 여기서 일하고 싶어요?"
+    ],
+    [
+     "B",
+     "Because I want to learn and grow with AI services.",
+     "AI 서비스와 함께 배우고 성장하고 싶어서요."
+    ]
+   ],
+   "group": "일상과 일"
+  },
+  {
+   "id": "rp-doctor",
+   "title": "약국에서",
+   "goal": "증상을 말하고 약 먹는 법 묻기",
+   "partner": "a pharmacist",
+   "setting": "You are a pharmacist. The learner has a cold.",
+   "script": [
+    [
+     "A",
+     "Hello. How can I help you?",
+     "안녕하세요. 어떻게 오셨어요?"
+    ],
+    [
+     "B",
+     "I have a cold. I have a sore throat.",
+     "감기에 걸렸어요. 목이 아파요."
+    ],
+    [
+     "A",
+     "Do you have a fever?",
+     "열 있어요?"
+    ],
+    [
+     "B",
+     "A little.",
+     "조금요."
+    ],
+    [
+     "A",
+     "Take this medicine three times a day.",
+     "이 약을 하루 세 번 드세요."
+    ],
+    [
+     "B",
+     "Before or after meals?",
+     "식전이요, 식후요?"
+    ],
+    [
+     "A",
+     "After meals.",
+     "식후에요."
+    ]
+   ],
+   "group": "여행"
+  },
+  {
+   "id": "rp-airport",
+   "title": "공항 체크인",
+   "goal": "짐 부치고 자리 고르기",
+   "partner": "an airline check-in agent",
+   "setting": "You are an airline check-in agent at an international airport.",
+   "group": "여행",
+   "script": [
+    [
+     "A",
+     "Hi. Can I see your passport, please?",
+     "안녕하세요. 여권 보여 주시겠어요?"
+    ],
+    [
+     "B",
+     "Sure. Here you go.",
+     "네. 여기요."
+    ],
+    [
+     "A",
+     "Are you checking any bags today?",
+     "오늘 부치실 짐 있으세요?"
+    ],
+    [
+     "B",
+     "Yes, just one bag.",
+     "네, 가방 하나요."
+    ],
+    [
+     "A",
+     "Would you like a window or an aisle seat?",
+     "창가 자리와 통로 자리 중 어디가 좋으세요?"
+    ],
+    [
+     "B",
+     "An aisle seat, please.",
+     "통로 자리로 주세요."
+    ],
+    [
+     "A",
+     "Here's your boarding pass. Boarding starts at gate twelve.",
+     "탑승권입니다. 탑승은 12번 게이트에서 시작해요."
+    ],
+    [
+     "B",
+     "What time does boarding start?",
+     "탑승은 몇 시에 시작해요?"
+    ],
+    [
+     "A",
+     "At ten thirty. Have a nice flight.",
+     "10시 반이에요. 좋은 비행 되세요."
+    ],
+    [
+     "B",
+     "Thank you so much.",
+     "정말 감사합니다."
+    ]
+   ]
+  },
+  {
+   "id": "rp-immigration",
+   "title": "입국 심사",
+   "goal": "방문 목적과 머무는 기간 답하기",
+   "partner": "an immigration officer",
+   "setting": "You are an immigration officer at the airport. Ask short, typical questions.",
+   "group": "여행",
+   "script": [
+    [
+     "A",
+     "What's the purpose of your visit?",
+     "방문 목적이 뭔가요?"
+    ],
+    [
+     "B",
+     "I'm here for vacation.",
+     "휴가로 왔어요."
+    ],
+    [
+     "A",
+     "How long are you staying?",
+     "얼마나 머무실 거예요?"
+    ],
+    [
+     "B",
+     "For one week.",
+     "일주일이요."
+    ],
+    [
+     "A",
+     "Where are you staying?",
+     "어디서 지내세요?"
+    ],
+    [
+     "B",
+     "At a hotel near downtown.",
+     "시내 근처 호텔에서요."
+    ],
+    [
+     "A",
+     "Is this your first time here?",
+     "여기 처음이세요?"
+    ],
+    [
+     "B",
+     "Yes, it's my first time.",
+     "네, 처음이에요."
+    ],
+    [
+     "A",
+     "Okay. Enjoy your trip.",
+     "네. 즐거운 여행 되세요."
+    ],
+    [
+     "B",
+     "Thank you.",
+     "감사합니다."
+    ]
+   ]
+  },
+  {
+   "id": "rp-taxi",
+   "title": "택시 타기",
+   "goal": "목적지 말하고 요금 내기",
+   "partner": "a taxi driver",
+   "setting": "You are a taxi driver in a big city.",
+   "group": "여행",
+   "script": [
+    [
+     "A",
+     "Hi. Where to?",
+     "안녕하세요. 어디로 가세요?"
+    ],
+    [
+     "B",
+     "To this hotel, please.",
+     "이 호텔로 가 주세요."
+    ],
+    [
+     "A",
+     "Sure. Is this your first time in town?",
+     "네. 이 도시는 처음이세요?"
+    ],
+    [
+     "B",
+     "Yes. How long does it take?",
+     "네. 얼마나 걸려요?"
+    ],
+    [
+     "A",
+     "About twenty minutes if the traffic's okay.",
+     "길이 괜찮으면 20분쯤이요."
+    ],
+    [
+     "B",
+     "Okay. Can you turn on the air conditioner?",
+     "네. 에어컨 좀 켜 주실 수 있어요?"
+    ],
+    [
+     "A",
+     "No problem. Here we are. That's eighteen dollars.",
+     "그럼요. 다 왔어요. 18달러예요."
+    ],
+    [
+     "B",
+     "Can I pay by card?",
+     "카드로 내도 돼요?"
+    ],
+    [
+     "A",
+     "Sure. Just tap it here.",
+     "그럼요. 여기에 대세요."
+    ],
+    [
+     "B",
+     "Thanks. Have a good day.",
+     "감사해요. 좋은 하루 보내세요."
+    ]
+   ]
+  },
+  {
+   "id": "rp-hotel-problem",
+   "title": "호텔 방 문제",
+   "goal": "방 문제를 말하고 바꿔 달라고 하기",
+   "partner": "a hotel front desk clerk",
+   "setting": "You are a hotel front desk clerk. The guest has a problem with the room.",
+   "group": "여행",
+   "script": [
+    [
+     "A",
+     "Front desk. How can I help you?",
+     "프런트입니다. 무엇을 도와드릴까요?"
+    ],
+    [
+     "B",
+     "Hi. The air conditioner in my room doesn't work.",
+     "안녕하세요. 제 방 에어컨이 안 돼요."
+    ],
+    [
+     "A",
+     "I'm sorry about that. What's your room number?",
+     "죄송합니다. 방 번호가 어떻게 되세요?"
+    ],
+    [
+     "B",
+     "It's room five oh two.",
+     "502호예요."
+    ],
+    [
+     "A",
+     "I'll send someone up right away.",
+     "바로 사람을 올려 보낼게요."
+    ],
+    [
+     "B",
+     "Can I change rooms instead?",
+     "대신 방을 바꿀 수 있을까요?"
+    ],
+    [
+     "A",
+     "Sure. We have a room on the seventh floor.",
+     "네. 7층에 방이 있어요."
+    ],
+    [
+     "B",
+     "That's great. Thank you.",
+     "좋아요. 감사합니다."
+    ],
+    [
+     "A",
+     "Please come down and get a new key.",
+     "내려오셔서 새 열쇠를 받아 가세요."
+    ],
+    [
+     "B",
+     "Okay. I'll be right there.",
+     "네. 바로 갈게요."
+    ]
+   ]
+  },
+  {
+   "id": "rp-allergy",
+   "title": "식당에서 알레르기 말하기",
+   "goal": "못 먹는 음식 말하고 메뉴 추천받기",
+   "partner": "a restaurant server",
+   "setting": "You are a server at a restaurant. The guest has a food allergy.",
+   "group": "여행",
+   "script": [
+    [
+     "A",
+     "Are you ready to order?",
+     "주문하시겠어요?"
+    ],
+    [
+     "B",
+     "Yes. But I'm allergic to peanuts.",
+     "네. 그런데 저 땅콩 알레르기가 있어요."
+    ],
+    [
+     "A",
+     "Thanks for telling me. The noodles have peanuts.",
+     "말씀해 주셔서 감사해요. 국수에 땅콩이 들어가요."
+    ],
+    [
+     "B",
+     "What do you recommend, then?",
+     "그럼 뭘 추천하세요?"
+    ],
+    [
+     "A",
+     "The chicken salad is really good, and it's safe.",
+     "치킨 샐러드가 정말 맛있고 괜찮아요."
+    ],
+    [
+     "B",
+     "Okay. I'll have the chicken salad.",
+     "좋아요. 치킨 샐러드로 할게요."
+    ],
+    [
+     "A",
+     "Anything to drink?",
+     "마실 건요?"
+    ],
+    [
+     "B",
+     "Just a Coke, please.",
+     "콜라 하나 주세요."
+    ],
+    [
+     "A",
+     "Sure. I'll be right back.",
+     "네. 금방 올게요."
+    ],
+    [
+     "B",
+     "Thank you.",
+     "감사합니다."
+    ]
+   ]
+  },
+  {
+   "id": "rp-hospital",
+   "title": "병원에서 증상 말하기",
+   "goal": "아픈 곳과 언제부터인지 말하기",
+   "partner": "a doctor at a clinic",
+   "setting": "You are a doctor at a walk-in clinic. Ask simple questions about symptoms.",
+   "group": "여행",
+   "script": [
+    [
+     "A",
+     "Hi. What seems to be the problem?",
+     "안녕하세요. 어디가 불편하세요?"
+    ],
+    [
+     "B",
+     "I have a bad headache and a fever.",
+     "머리가 많이 아프고 열이 나요."
+    ],
+    [
+     "A",
+     "When did it start?",
+     "언제부터 그랬어요?"
+    ],
+    [
+     "B",
+     "It started yesterday night.",
+     "어젯밤부터요."
+    ],
+    [
+     "A",
+     "Do you have a cough too?",
+     "기침도 하세요?"
+    ],
+    [
+     "B",
+     "Yes, a little.",
+     "네, 조금요."
+    ],
+    [
+     "A",
+     "Are you taking any medicine?",
+     "드시는 약 있어요?"
+    ],
+    [
+     "B",
+     "No, I'm not.",
+     "아니요, 없어요."
+    ],
+    [
+     "A",
+     "Okay. Take this twice a day and get some rest.",
+     "네. 이거 하루에 두 번 드시고 푹 쉬세요."
+    ],
+    [
+     "B",
+     "Thank you, doctor.",
+     "감사합니다, 선생님."
+    ]
+   ]
+  },
+  {
+   "id": "rp-lost",
+   "title": "물건 잃어버렸을 때",
+   "goal": "잃어버린 물건 설명하고 도움 받기",
+   "partner": "a staff member at a lost and found counter",
+   "setting": "You work at a lost and found counter in a train station.",
+   "group": "여행",
+   "script": [
+    [
+     "A",
+     "Hi. Can I help you?",
+     "안녕하세요. 도와드릴까요?"
+    ],
+    [
+     "B",
+     "Yes. I lost my bag on the train.",
+     "네. 기차에 가방을 두고 내렸어요."
+    ],
+    [
+     "A",
+     "What does it look like?",
+     "어떻게 생겼어요?"
+    ],
+    [
+     "B",
+     "It's a small black backpack.",
+     "작은 검은색 백팩이에요."
+    ],
+    [
+     "A",
+     "What was inside?",
+     "안에 뭐가 있었어요?"
+    ],
+    [
+     "B",
+     "My wallet and a laptop.",
+     "지갑이랑 노트북이요."
+    ],
+    [
+     "A",
+     "Let me check. Is this it?",
+     "확인해 볼게요. 이거예요?"
+    ],
+    [
+     "B",
+     "Yes! That's mine.",
+     "네! 제 거예요."
+    ],
+    [
+     "A",
+     "Can I see your ID, please?",
+     "신분증 보여 주시겠어요?"
+    ],
+    [
+     "B",
+     "Sure. Thank you so much.",
+     "네. 정말 감사해요."
+    ]
+   ]
+  },
+  {
+   "id": "rp-refund",
+   "title": "환불 요청하기",
+   "goal": "산 물건 환불받기",
+   "partner": "a store clerk",
+   "setting": "You are a store clerk at a clothing store.",
+   "group": "여행",
+   "script": [
+    [
+     "A",
+     "Hi. How can I help you?",
+     "안녕하세요. 무엇을 도와드릴까요?"
+    ],
+    [
+     "B",
+     "I'd like to return this shirt.",
+     "이 셔츠 반품하고 싶어요."
+    ],
+    [
+     "A",
+     "Okay. What's wrong with it?",
+     "네. 뭐가 문제인가요?"
+    ],
+    [
+     "B",
+     "It's too small for me.",
+     "저한테 너무 작아요."
+    ],
+    [
+     "A",
+     "Do you have the receipt?",
+     "영수증 있으세요?"
+    ],
+    [
+     "B",
+     "Yes, here it is.",
+     "네, 여기 있어요."
+    ],
+    [
+     "A",
+     "Would you like a refund or an exchange?",
+     "환불하실래요, 교환하실래요?"
+    ],
+    [
+     "B",
+     "A refund, please.",
+     "환불해 주세요."
+    ],
+    [
+     "A",
+     "Sure. It'll go back to your card.",
+     "네. 카드로 돌려드릴게요."
+    ],
+    [
+     "B",
+     "Great. Thanks.",
+     "좋아요. 감사합니다."
+    ]
+   ]
+  },
+  {
+   "id": "rp-ticket",
+   "title": "지하철 표 사기",
+   "goal": "표 사고 갈아타는 곳 묻기",
+   "partner": "a subway station staff member",
+   "setting": "You work at a subway station ticket counter.",
+   "group": "여행",
+   "script": [
+    [
+     "A",
+     "Hi. Where are you going?",
+     "안녕하세요. 어디 가세요?"
+    ],
+    [
+     "B",
+     "I want to go to Central Park.",
+     "센트럴 파크에 가고 싶어요."
+    ],
+    [
+     "A",
+     "Okay. A single ticket is three dollars.",
+     "네. 편도 표는 3달러예요."
+    ],
+    [
+     "B",
+     "Can I get two tickets, please?",
+     "표 두 장 주시겠어요?"
+    ],
+    [
+     "A",
+     "Sure. That's six dollars.",
+     "네. 6달러예요."
+    ],
+    [
+     "B",
+     "Do I need to transfer?",
+     "갈아타야 해요?"
+    ],
+    [
+     "A",
+     "Yes. Change to the green line at the next station.",
+     "네. 다음 역에서 초록색 노선으로 갈아타세요."
+    ],
+    [
+     "B",
+     "How many stops is it?",
+     "몇 정거장이에요?"
+    ],
+    [
+     "A",
+     "About five stops.",
+     "다섯 정거장쯤이요."
+    ],
+    [
+     "B",
+     "Got it. Thank you.",
+     "알겠어요. 감사합니다."
+    ]
+   ]
+  },
+  {
+   "id": "rp-photo",
+   "title": "사진 부탁하기",
+   "goal": "사진 찍어 달라고 부탁하고 고마움 말하기",
+   "partner": "a friendly tourist",
+   "setting": "You are a friendly tourist at a famous landmark.",
+   "group": "여행",
+   "script": [
+    [
+     "A",
+     "Hi. Do you need any help?",
+     "안녕하세요. 도움 필요하세요?"
+    ],
+    [
+     "B",
+     "Yes. Could you take a picture of us?",
+     "네. 저희 사진 좀 찍어 주실 수 있어요?"
+    ],
+    [
+     "A",
+     "Sure. Just press this button?",
+     "그럼요. 이 버튼 누르면 돼요?"
+    ],
+    [
+     "B",
+     "Yes. Can you get the tower in the background?",
+     "네. 뒤에 탑이 나오게 해 주실 수 있어요?"
+    ],
+    [
+     "A",
+     "Okay. Ready? One, two, three.",
+     "좋아요. 준비됐어요? 하나, 둘, 셋."
+    ],
+    [
+     "B",
+     "Can you take one more, please?",
+     "한 장만 더 찍어 주시겠어요?"
+    ],
+    [
+     "A",
+     "No problem. Here you go.",
+     "그럼요. 여기요."
+    ],
+    [
+     "B",
+     "Thank you so much. Do you want me to take one for you?",
+     "정말 감사해요. 제가 한 장 찍어 드릴까요?"
+    ],
+    [
+     "A",
+     "Oh, that would be great.",
+     "아, 그럼 좋죠."
+    ],
+    [
+     "B",
+     "Okay. Smile!",
+     "네. 웃으세요!"
+    ]
+   ]
+  }
+ ]
 }

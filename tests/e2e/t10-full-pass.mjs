@@ -290,8 +290,11 @@ const { audioFile } = await import(ROOT + "js/platform/audio-key.js");
 if (app.speaker.ready) await app.speaker.ready;
 await H.go("listen"); await sleep(20);
 const speed = ["보통", "원어민", "빠르게"][M % 3];
-await H.click(".seg button", speed);
-const heardLines = tr.order.filter(id => P.isUnlocked(st(), tr.order, id)).flatMap(id => tr.unitsById[id].dialog);
+const fresh = M % 2 === 0; // 짝수 회차는 수업에 없는 처음 듣는 문장
+if (fresh) { await H.click(".listen-src button", "처음 듣는 문장"); await sleep(10); }
+await H.click(".listen-speed button", speed);
+const heardLines = fresh ? app.extras.listening.items.map(x => ["A", x.en, x.ko])
+  : tr.order.filter(id => P.isUnlocked(st(), tr.order, id)).flatMap(id => tr.unitsById[id].dialog);
 let lr = 0, ln = 0, fileN = 0;
 while (H.$(".big-play") && ln < 12) {
   ln++;
@@ -300,8 +303,9 @@ while (H.$(".big-play") && ln < 12) {
   await H.waitFor(() => world.media.plays.length > m0 || world.spoken.length > s0, 3000, "듣기 소리 재생");
   const src = world.media.plays.length > m0 ? world.media.plays.at(-1) : null;
   if (src) fileN++;
+  if (src) assert.equal(src.includes("/fast/"), speed !== "보통", `원어민 속도는 빠르게 읽은 파일로: ${speed} ${src}`);
   const line = src ? heardLines.find(l => src.endsWith(audioFile(l[1]) + ".mp3")) : heardLines.find(l => l[1] === world.spoken.at(-1));
-  assert.ok(line, "들린 소리가 배운 대화 문장: " + src);
+  assert.ok(line, (fresh ? "들린 소리가 처음 듣는 문장: " : "들린 소리가 배운 대화 문장: ") + src);
   const cs = H.$$(".choice");
   const right = cs.find(c => c.textContent === line[2]);
   assert.ok(right, "보기 안에 정답");
@@ -316,14 +320,21 @@ while (H.$(".big-play") && ln < 12) {
 }
 assert.ok(ln >= 1 && fileN === ln, `모든 문제가 소리 파일로 재생: ${fileN}/${ln}`);
 assert.match(H.text(H.$("#view")), new RegExp(`${lr}/${ln}`), "듣기 점수");
-log(`[${tag}] 듣기 훈련(${speed}) ${ln}문제 모두 소리 파일로 재생, ${lr}/${ln} 맞힘`);
+log(`[${tag}] 듣기 훈련(${fresh ? "처음 듣는 문장" : "수업 대화"}, ${speed}) ${ln}문제 모두 소리 파일로 재생, ${lr}/${ln} 맞힘`);
 xpCheck("듣기 뒤");
 
 // 5. 상황 롤플레이
 await H.go("roleplay"); await sleep(10);
-const rps = H.$$(".list-item"); const rpId = rps[(M - 1) % rps.length].getAttribute("href").split("/")[1];
+const rps = H.$$(".list-item"); const rpId = rps[(M * 4 + 1) % rps.length].getAttribute("href").split("/")[1];
 const rp = app.extras.roleplays.items.find(x => x.id === rpId);
 await H.go("roleplay/" + rpId); await sleep(20);
+if (M % 2 === 1) await H.click(".rp-speed button", "상대 말 원어민");
+{ const m0 = world.media.plays.length;
+  await H.waitFor(() => H.$(".chat-log .bubble.ai"), 3000, "상대 첫 말");
+  const b = H.$(".chat-log .bubble.ai"); const t = b.querySelector(".rp-text");
+  assert.ok(t && t.hidden, "상대 말 글자는 처음에 숨김");
+  await H.click(b.querySelector(".ko-peek")); assert.ok(!t.hidden && H.text(t).includes(rp.script[0][1]), "글자 보기 누르면 영어와 뜻");
+  assert.ok(world.media.plays.length >= m0); }
 for (let k = 0; k < 30 && !H.byText(".card", "대본을 끝까지"); k++) {
   const turn = H.$(".role-turn");
   if (!turn) { await sleep(60); continue; }

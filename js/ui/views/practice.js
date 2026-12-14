@@ -9,6 +9,7 @@ import { XP } from "../../core/game.js";
 import * as P from "../../core/progress.js";
 import { dailyExpression, searchPhrases } from "../../core/opic.js";
 import { ymd } from "../../core/dates.js";
+import * as L from "../../core/listening.js";
 
 // 뒤로 가기는 위쪽 막대에 있다
 const back = () => null;
@@ -59,50 +60,64 @@ export function reviewView(app) {
 export function listenView(app) {
   const s = app.store.state, tr = app.track;
   const reach = tr.order.filter(id => P.isUnlocked(s, tr.order, id));
-  const lines = reach.flatMap(id => tr.unitsById[id].dialog.map(l => ({ en: l[1], ko: l[2] })));
-  const r = rng(Date.now());
-  const picks = shuffle(lines, r).slice(0, 10);
+  const pools = { lessons: L.lessonLines(tr, reach), fresh: L.freshLines(app.extras.listening) };
   const wrap = h("div", { class: "page" }, back(), h("h1", { class: "page-title" }, "듣기 훈련"));
-  let speed = 1.15;
-  const speedSel = h("div", { class: "seg" }, [[1, "보통"], [1.15, "원어민"], [1.3, "빠르게"]].map(([v, l]) => h("button", { class: v === speed ? "on" : "", onclick: e => { speed = v; e.currentTarget.parentNode.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === e.currentTarget)); } }, l)));
-  wrap.append(h("p", { class: "muted" }, "글자 없이 소리만 듣고 뜻을 골라요. 지금까지 연 과의 대화에서 나와요."), speedSel);
+  let src = "lessons", speed = L.speedOf("native");
+  const desc = h("p", { class: "muted" });
+  const segOf = (opts, isOn, pick) => h("div", { class: "seg" }, opts.map(o => h("button", { class: isOn(o) ? "on" : "", "data-id": o.id, onclick: e => {
+    e.currentTarget.parentNode.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === e.currentTarget)); pick(o);
+  } }, o.label)));
+  const srcSel = segOf(L.SOURCES, o => o.id === src, o => { src = o.id; start(); });
+  srcSel.classList.add("listen-src");
+  const speedSel = segOf(L.SPEEDS, o => o.id === speed.id, o => { speed = o; });
+  speedSel.classList.add("listen-speed");
+  wrap.append(srcSel, desc, h("p", { class: "small muted" }, "속도"), speedSel);
   const box = h("div"); wrap.append(box);
-  let i = 0, right = 0;
-  const step = () => {
+  const play = en => app.say(en, speed.rate, { native: speed.native });
+  let qs = [], i = 0, right = 0, run = 0;
+  function start() {
+    desc.textContent = L.SOURCES.find(x => x.id === src).desc + " 글자 없이 소리만 듣고 뜻을 골라요.";
+    qs = L.listenQuestions(pools[src], 10, rng(Date.now())); i = 0; right = 0; run++;
+    step();
+  }
+  function step() {
     clear(box);
-    if (i >= picks.length) {
+    if (!qs.length) { box.append(h("p", { class: "muted" }, "아직 들을 문장이 없어요. 첫 과를 열면 생겨요.")); return; }
+    if (i >= qs.length) {
       app.bump("listenRuns");
-      box.append(h("div", { class: "card center" }, mascot(right >= 8 ? "wow" : "happy", 84), h("h2", null, `${right}/${picks.length}`), h("p", { class: "muted" }, "안 들리던 문장은 거북이 버튼으로 천천히 듣고 따라 해 보세요."), h("a", { class: "btn primary", href: "#practice" }, "연습으로")));
+      box.append(h("div", { class: "card center" }, mascot(right >= 8 ? "wow" : "happy", 84), h("h2", null, `${right}/${qs.length}`), h("p", { class: "muted" }, "안 들리던 문장은 보통 속도로 다시 듣고 따라 해 보세요."), h("button", { class: "btn primary wide", onclick: start }, "한 번 더")));
       return;
     }
-    const q = picks[i];
-    const wrongs = [...new Set(shuffle(lines.filter(x => x.ko !== q.ko), r).map(x => x.ko))].slice(0, 3);
-    const choices = shuffle([q.ko, ...wrongs], r);
+    const q = qs[i];
     let done = false;
     const reveal = h("div");
-    box.append(bar(i, picks.length, "mini"),
+    box.append(bar(i, qs.length, "mini"),
       h("div", { class: "card center" },
-        h("button", { class: "big-play", "aria-label": "듣기", onclick: () => app.say(q.en, speed) }, icon("speaker", "ic xl")),
+        h("button", { class: "big-play", "aria-label": "듣기", onclick: () => play(q.en) }, icon("speaker", "ic xl")),
         h("p", { class: "small muted" }, "몇 번이든 다시 들어도 돼요")),
-      h("div", { class: "choices col" }, choices.map(c => h("button", { class: "choice", onclick: e => {
+      h("div", { class: "choices col" }, q.choices.map(c => h("button", { class: "choice", onclick: e => {
         if (done) return; done = true;
         const ok = c === q.ko; if (ok) { right++; app.award(XP.listen); app.bump("listens"); }
         e.currentTarget.classList.add(ok ? "right" : "wrong");
         box.querySelectorAll(".choice").forEach(b => { if (b.textContent === q.ko) b.classList.add("right"); b.disabled = true; });
-        reveal.append(speakCheck(app, { en: q.en, ko: q.ko, src: "listen", compact: true }), h("button", { class: "btn primary wide", onclick: () => { i++; step(); } }, "다음"));
+        reveal.append(q.tag ? h("p", { class: "small muted" }, `${q.tag}에서 들을 말`) : null,
+          speakCheck(app, { en: q.en, ko: q.ko, src: "listen", compact: true }), h("button", { class: "btn primary wide", onclick: () => { i++; step(); } }, "다음"));
       } }, c))), reveal);
-    const mine = i;
-    setTimeout(() => { if (i === mine && box.isConnected) app.say(q.en, speed); }, 300); // 이미 넘어갔으면 옛 문장을 읽지 않는다
-  };
-  step();
+    const mine = i, myRun = run;
+    setTimeout(() => { if (i === mine && run === myRun && box.isConnected) play(q.en); }, 300); // 이미 넘어갔으면 옛 문장을 읽지 않는다
+  }
+  start();
   return wrap;
 }
 
 export function roleplayListView(app) {
   const items = app.extras.roleplays.items;
+  const groups = [...new Set(items.map(rp => rp.group || "일상과 일"))];
+  let k = 0;
   return h("div", { class: "page" }, back(), h("h1", { class: "page-title" }, "상황 롤플레이"),
-    h("p", { class: "muted" }, app.tutor.available() || app.env.hasClaude ? "대본으로 익히고, AI와 실제처럼 주고받아요." : "대본으로 상대 말에 답하는 연습을 해요. AI 자유 대화는 Claude에서 열면 쓸 수 있어요."),
-    h("div", { class: "list" }, items.map((rp, k) => h("a", { class: "list-item", href: `#roleplay/${rp.id}` }, h("span", { class: `li-ic t${(k % 6) + 1}` }, icon("chat")), h("div", null, h("b", null, rp.title), h("span", { class: "small muted" }, rp.goal)), icon("next", "ic sm")))));
+    h("p", { class: "muted" }, app.tutor.available() || app.env.hasClaude ? "대본으로 익히고, AI와 실제처럼 주고받아요." : "상대 말을 듣고 내 차례에 직접 말해요. 상대 말은 원어민 속도로도 들을 수 있어요."),
+    groups.map(g => [h("h3", { class: "group-h" }, g),
+      h("div", { class: "list" }, items.filter(rp => (rp.group || "일상과 일") === g).map(rp => h("a", { class: "list-item", href: `#roleplay/${rp.id}` }, h("span", { class: `li-ic t${(k++ % 6) + 1}` }, icon("chat")), h("div", null, h("b", null, rp.title), h("span", { class: "small muted" }, rp.goal)), icon("next", "ic sm"))))]));
 }
 
 export function roleplayView(app, id) {
@@ -113,6 +128,11 @@ export function roleplayView(app, id) {
   let mode = "script";
   const seg = h("div", { class: "seg" }, h("button", { class: "on", onclick: e => set("script", e) }, "대본 연습"), hasAi ? h("button", { onclick: e => set("ai", e) }, "AI와 자유 대화") : null);
   const body = h("div");
+  let partnerSpeed = L.speedOf("normal");
+  const speedSel = h("div", { class: "seg rp-speed" }, ["normal", "native"].map(id => L.speedOf(id)).map(o => h("button", { class: o.id === partnerSpeed.id ? "on" : "", "data-id": o.id, onclick: e => {
+    partnerSpeed = o; speedSel.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === e.currentTarget));
+  } }, o.id === "normal" ? "상대 말 보통" : "상대 말 원어민")));
+  const sayA = en => app.say(en, partnerSpeed.rate, { native: partnerSpeed.native });
   function set(m, e) { mode = m; seg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === e.currentTarget)); paint(); }
   function paint() {
     clear(body);
@@ -123,8 +143,11 @@ export function roleplayView(app, id) {
       clear(act);
       while (i < rp.script.length && rp.script[i][0] === "A") {
         const l = rp.script[i++];
-        log.append(h("div", { class: "bubble ai" }, h("div", { class: "row gap-s top" }, h("div", { class: "grow" }, l[1]), h("button", { class: "icon-btn sm", "aria-label": "듣기", onclick: () => app.say(l[1]) }, icon("speaker", "ic sm"))), h("div", { class: "ko small" }, l[2])));
-        app.say(l[1]);
+        // 상대 말은 소리로 먼저 듣고, 글자와 뜻은 버튼을 눌러야 보인다
+        const text = h("div", { class: "rp-text", hidden: true }, h("div", null, l[1]), h("div", { class: "ko small" }, l[2]));
+        const peek = h("button", { class: "ko-peek small", onclick: () => { text.hidden = false; peek.remove(); } }, "글자 보기");
+        log.append(h("div", { class: "bubble ai" }, h("div", { class: "row gap-s top" }, h("div", { class: "grow" }, peek, text), h("button", { class: "icon-btn sm", "aria-label": "듣기", onclick: () => sayA(l[1]) }, icon("speaker", "ic sm")))));
+        sayA(l[1]);
       }
       if (i >= rp.script.length) { app.award(XP.roleplayTurn * 2, "롤플레이"); act.append(h("div", { class: "card center" }, mascot("wow", 72), h("p", null, "대본을 끝까지 해냈어요."), hasAi ? h("button", { class: "btn primary", onclick: () => seg.querySelectorAll("button")[1].click() }, "AI와 실전처럼 해 보기") : h("a", { class: "btn primary", href: "#roleplay" }, "다른 상황"))); return; }
       const l = rp.script[i];
@@ -135,7 +158,7 @@ export function roleplayView(app, id) {
     body.append(log, act); run();
   }
   paint();
-  wrap.append(seg, body);
+  wrap.append(seg, speedSel, body);
   return wrap;
 }
 

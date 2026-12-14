@@ -96,8 +96,9 @@ export class App {
   today() { return ymd(); }
   // 소리를 내는 동안 그 소리를 낸 듣기 버튼을 켜진 모양(.playing)으로 둔다.
   // 방금 누른 버튼이 듣기 버튼이면 그 버튼을, 자동으로 읽는 경우에는 화면의 큰 재생 버튼이나 지금 줄을 표시한다.
-  say(text, rate = 1) {
-    const p = this.speaker.speak(text, { rate: rate * (this.store.state.settings.rate || 1) });
+  // native: 원어민 속도로 (빠르게 읽은 파일)
+  say(text, rate = 1, { native = false } = {}) {
+    const p = this.speaker.speak(text, { rate: rate * (this.store.state.settings.rate || 1), native });
     const el = this.playTarget();
     this.markPlaying(el);
     const mine = ++this.playSeq;
@@ -127,8 +128,8 @@ export class App {
       this.index = idx;
       this.track = await this.content.track(currentTrack(this.store.state));
       this.store.update(s => { fillMeanings(s, this.track.allWords); });
-      const [roleplays, mock, daily, glossary, survival] = await Promise.all(["roleplays", "mock", "daily", "glossary", "survival"].map(n => this.content.extra(n)));
-      this.extras = { roleplays, mock, daily, survival };
+      const [roleplays, mock, daily, glossary, survival, listening] = await Promise.all(["roleplays", "mock", "daily", "glossary", "survival", "listening"].map(n => this.content.extra(n)));
+      this.extras = { roleplays, mock, daily, survival, listening };
       this.glossaryBase = glossary || {};
       await this.buildGlossary();
     } catch (e) {
@@ -279,7 +280,7 @@ export class App {
   // 음성 파일 전부 받아 두기 (오프라인에서도 소리)
   cacheAllAudio(onProgress) {
     const c = navigator.serviceWorker && navigator.serviceWorker.controller;
-    const files = this.speaker.files ? [...this.speaker.files].map(f => "audio/" + f + ".mp3") : [];
+    const files = this.speaker.files ? [...this.speaker.files].map(f => "audio/" + f + ".mp3").concat([...(this.speaker.fast || [])].map(f => "audio/fast/" + f + ".mp3")) : [];
     if (!c || !files.length) return Promise.resolve(false);
     return new Promise(res => {
       const ch = new MessageChannel();

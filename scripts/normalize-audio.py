@@ -22,14 +22,15 @@ def apply(path, gain, rate, br):
     os.replace(tmp, path)
 
 def voice(name):
-    p = os.path.join(ROOT, "audio", name + ".mp3")
+    p = os.path.join(ROOT, "audio", name + ".mp3")  # name은 "abc" 또는 "fast/abc"
     i, _ = measure(p)
     if abs(i - VOICE) <= 0.6: return name, i, i
     apply(p, VOICE - i, 22050, "40k")
     return name, i, measure(p)[0]
 
 if __name__ == "__main__":
-    names = json.load(open(os.path.join(ROOT, "audio", "index.json")))["files"]
+    idx = json.load(open(os.path.join(ROOT, "audio", "index.json")))
+    names = idx["files"] + ["fast/" + n for n in idx.get("fast", [])]
     with ThreadPoolExecutor(4) as ex: res = list(ex.map(voice, names))
     after = [a for _, _, a in res]
     print(f"음성 {len(res)}개: 맞춘 뒤 {min(after):.1f} ~ {max(after):.1f} LUFS")

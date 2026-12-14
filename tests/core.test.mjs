@@ -528,3 +528,42 @@ test("생존 표현: 6묶음 36개, 모두 영어와 뜻이 있음", () => {
   assert.ok(all.every(x => (x.en || x[0]) && (x.ko || x[1])));
   assert.equal(new Set(all.map(x => (x.en || x[0]).toLowerCase())).size, 36, "겹침 없음");
 });
+
+test("듣기 훈련: 10문제, 보기 4개에 정답 하나, 문장 안 겹침, 속도 셋", async () => {
+  const L = await import("../js/core/listening.js");
+  const pack = JSON.parse(readFileSync(new URL("content/packs/listening.json", root)));
+  const lines = L.freshLines(pack);
+  const qs = L.listenQuestions(lines, 10, Q.rng(7));
+  assert.equal(qs.length, 10);
+  assert.equal(new Set(qs.map(q => q.en)).size, 10);
+  for (const q of qs) { assert.equal(q.choices.length, 4); assert.equal(q.choices.filter(c => c === q.ko).length, 1); assert.equal(new Set(q.choices).size, 4); }
+  assert.deepEqual(L.listenQuestions(lines, 10, Q.rng(7)).map(q => q.en), qs.map(q => q.en), "같은 씨앗이면 같은 문제");
+  assert.deepEqual(L.SPEEDS.map(s => [s.id, s.native]), [["normal", false], ["native", true], ["fast", true]]);
+  assert.equal(L.speedOf("nope").id, "native");
+  assert.deepEqual(L.listenQuestions([], 10, Q.rng(1)), []);
+});
+
+test("처음 듣는 문장: 64개, 수업 문장과 겹치지 않고 뜻과 장소가 있음", async () => {
+  const pack = JSON.parse(readFileSync(new URL("content/packs/listening.json", root)));
+  assert.equal(pack.items.length, 64);
+  const lessonTexts = new Set();
+  for (const f of ["im3-s1", "im3-s2", "im3-s3", "im3-s4", "im3-s5", "im3-s6"]) {
+    const d = JSON.parse(readFileSync(new URL(`content/packs/${f}.json`, root)));
+    for (const u of d.units) for (const l of u.dialog) lessonTexts.add(l[1].toLowerCase());
+  }
+  const ens = pack.items.map(x => x.en.toLowerCase());
+  assert.equal(new Set(ens).size, ens.length, "중복 없음");
+  for (const it of pack.items) { assert.ok(it.ko && it.tag, it.en); assert.ok(!lessonTexts.has(it.en.toLowerCase()), "수업 문장과 겹침: " + it.en); }
+});
+
+test("롤플레이 18개: 여행 16개 묶음, 대본은 번갈아, 뜻이 다 있음", () => {
+  const d = JSON.parse(readFileSync(new URL("content/packs/roleplays.json", root)));
+  assert.equal(d.items.length, 18);
+  assert.equal(new Set(d.items.map(x => x.id)).size, 18);
+  assert.equal(d.items.filter(x => x.group === "여행").length, 16);
+  for (const rp of d.items) {
+    assert.ok(rp.title && rp.goal && rp.partner && rp.setting && rp.group, rp.id);
+    rp.script.forEach((l, i) => { assert.ok(["A", "B"].includes(l[0]) && (i === 0 || l[0] !== rp.script[i - 1][0]), rp.id + " " + i); assert.ok(l[1] && /[ㄱ-힣]/.test(l[2]), rp.id + " " + i); });
+    assert.ok(rp.script.filter(l => l[0] === "B").length >= 3, rp.id);
+  }
+});
