@@ -84,7 +84,7 @@ export function checkpointView(app, stageId) {
   const units = st.unitIds.map(id => tr.unitsById[id]);
   const intro = h("div", { class: "card center" },
     mascot("wow", 84), h("h2", null, `${st.title} 건너뛰기 시험`),
-    h("p", { class: "muted" }, "12문제 중 10개 이상 맞히면 이 단계 6과를 모두 끝낸 것으로 처리해요. 떨어져도 잃는 건 없어요."),
+    h("p", { class: "muted" }, `12문제 중 10개 이상 맞히면 이 단계 ${st.unitIds.length}과를 모두 끝낸 것으로 처리해요. 떨어져도 잃는 건 없어요.`),
     h("button", { class: "btn primary big", onclick: () => start() }, "시험 시작"),
     h("a", { class: "btn ghost", href: "#home" }, "그냥 차례대로 할래요"));
   wrap.append(intro);
@@ -97,9 +97,9 @@ export function checkpointView(app, stageId) {
         const pass = correct >= 10;
         app.award(correct * XP.checkpointPerQ, "건너뛰기 시험");
         if (pass) {
-          app.store.update(x => { P.skipStage(x, st.unitIds); G.earnStageFreeze(x, `${tr.id}:${st.id}`); });
+          app.store.update(x => { P.skipStage(x, st.unitIds); G.earnStageFreeze(x, st.id); });
           app.checkBadges();
-          celebrate({ title: `${st.title} 통과!`, sub: "이 단계를 건너뛰었어요. 다음 단계가 열렸어요.", mood: "wow" });
+          celebrate({ title: `${st.title} 통과!`, sub: si + 1 < tr.stages.length ? "이 단계를 건너뛰었어요. 다음 단계가 열렸어요." : "마지막 단계까지 건너뛰어 코스를 모두 끝냈어요.", mood: "wow" });
         }
         return h("div", { class: "card center" }, mascot(pass ? "wow" : "happy", 84),
           h("h2", null, pass ? "합격이에요" : `${correct}/12, 조금만 더`),

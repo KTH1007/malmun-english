@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "test:e2e": "node tests/e2e/t1-onboarding-unit.mjs && node tests/e2e/t2-levels.mjs && node tests/e2e/t3-practice.mjs && node tests/e2e/t4-mic-stall.mjs && node tests/e2e/t5-back.mjs",
+    "test:e2e": "node tests/e2e/t1-onboarding-unit.mjs && node tests/e2e/t2-levels.mjs && node tests/e2e/t3-practice.mjs && node tests/e2e/t4-mic-stall.mjs && node tests/e2e/t5-back.mjs && node tests/e2e/t6-checks.mjs",
     "build:sw": "node scripts/build-sw.mjs"
   },
   "devDependencies": {

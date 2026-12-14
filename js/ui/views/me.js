@@ -3,6 +3,7 @@ import { h, icon, clear, mascot, toast, confirmBox, ring, bar } from "../dom.js"
 import * as G from "../../core/game.js";
 import { counts } from "../../core/srs.js";
 import { isDone } from "../../core/progress.js";
+import { addDays, parseYmd } from "../../core/dates.js";
 import { gradeNote } from "./mock.js";
 
 export function meView(app) {
@@ -30,6 +31,24 @@ export function meView(app) {
     statBox("chat", `${s.stats.talk || 0}번`, "AI 대화"),
     statBox("trophy", `${s.mocks.length}회`, "모의고사"));
 
+  // 지난 7일: 날마다 얻은 경험치와 목표 달성 여부
+  const week = Array.from({ length: 7 }, (_, k) => addDays(t, k - 6));
+  const maxXp = Math.max(G.goalOf(s, t), ...week.map(d => s.days[d] || 0));
+  const weekXp = week.reduce((a, d) => a + (s.days[d] || 0), 0);
+  const metDays = week.filter(d => G.goalMet(s, d) || s.frozen[d]).length;
+  const DOW = ["일", "월", "화", "수", "목", "금", "토"];
+  const weekSec = h("section", { class: "card week" },
+    h("div", { class: "row between" }, h("h2", null, "이번 주"), h("span", { class: "small muted" }, `${weekXp} XP  |  목표 달성 ${metDays}/7일`)),
+    h("div", { class: "week-bars", role: "img", "aria-label": `지난 7일 경험치: ${week.map(d => `${DOW[parseYmd(d).getDay()]} ${s.days[d] || 0}`).join(", ")}` },
+      week.map(d => {
+        const v = s.days[d] || 0, met = G.goalMet(s, d), fz = !!s.frozen[d];
+        return h("div", { class: `wb ${met ? "met" : ""} ${fz ? "fz" : ""} ${d === t ? "today" : ""}` },
+          h("span", { class: "wb-v small" }, v || ""),
+          h("span", { class: "wb-bar", style: `height:${Math.max(4, Math.round((v / maxXp) * 72))}px` }),
+          h("span", { class: "wb-d small muted" }, d === t ? "오늘" : DOW[parseYmd(d).getDay()]));
+      })),
+    h("p", { class: "small muted" }, "진한 막대는 목표를 채운 날, 줄무늬는 보호권으로 지킨 날이에요."));
+
   const badgeSec = h("section", { class: "card" }, h("h2", null, "배지 ", h("span", { class: "small muted" }, `${badges.filter(b => s.badges[b.id]).length}/${badges.length}`)),
     h("div", { class: "badges" }, badges.map(b => h("div", { class: `badge ${s.badges[b.id] ? "got" : ""}`, title: b.desc },
       h("span", { class: "badge-ic" }, icon(s.badges[b.id] ? "trophy" : "lock")), h("b", null, b.title), h("span", { class: "small muted" }, b.desc)))));
@@ -42,7 +61,7 @@ export function meView(app) {
 
   // 설정
   const set = (patch) => app.store.update(x => { x.settings = { ...x.settings, ...patch, t: Date.now() }; });
-  const goalSel = h("div", { class: "seg" }, [20, 50, 80, 120].map(g => h("button", { class: (s.settings.goal || 50) === g ? "on" : "", onclick: () => set({ goal: g }) }, `${g} XP`)));
+  const goalSel = h("div", { class: "seg" }, [20, 50, 80, 120].map(g => h("button", { class: (s.settings.goal || 50) === g ? "on" : "", onclick: () => { app.store.update(x => G.setGoal(x, g, t)); toast(`하루 목표를 ${g} XP로 바꿨어요. 지난 기록은 그대로예요.`, "good"); } }, `${g} XP`)));
   const rateSel = h("div", { class: "seg" }, [[0.8, "천천히"], [1, "보통"], [1.15, "빠르게"]].map(([r, l]) => h("button", { class: (s.settings.rate || 1) === r ? "on" : "", onclick: () => { set({ rate: r }); app.say("Hello! Nice to meet you."); } }, l)));
   const settings = h("section", { class: "card settings" }, h("h2", null, "설정"),
     h("div", { class: "set-row" }, h("div", null, h("b", null, "목표 등급"), h("p", { class: "small muted" }, `지금 ${tr.title}. 바꿔도 진도는 그대로예요.`)), h("a", { class: "btn ghost sm", href: "#start" }, "바꾸기")),
@@ -64,7 +83,7 @@ export function meView(app) {
     gradeNote(),
     h("p", { class: "small muted" }, `콘텐츠 ${app.index.contentVersion}  |  ${app.env.artifact ? "Claude 페이지" : app.env.standalone ? "설치한 앱" : "브라우저"}`));
 
-  return h("div", { class: "me" }, head, stats, badgeSec, mockSec, settings, install, sync, honest);
+  return h("div", { class: "me" }, head, stats, weekSec, badgeSec, mockSec, settings, install, sync, honest);
 }
 
 function statBox(ic, v, l) { return h("div", { class: "stat-box" }, icon(ic), h("b", null, v), h("span", { class: "small muted" }, l)); }

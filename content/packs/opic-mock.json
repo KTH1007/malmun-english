@@ -114,6 +114,106 @@
        "type": "experience"
       }
      ]
+    },
+    {
+     "topic": "카페 가기",
+     "qs": [
+      {
+       "q": "Tell me about a cafe you often go to. What does it look like?",
+       "ko": "자주 가는 카페를 말해 주세요. 어떻게 생겼어요?",
+       "type": "describe"
+      },
+      {
+       "q": "What do you usually do when you go to a cafe? Who do you go with?",
+       "ko": "카페에 가면 보통 뭘 해요? 누구랑 가요?",
+       "type": "routine"
+      },
+      {
+       "q": "Tell me about a memorable experience you had at a cafe.",
+       "ko": "카페에서 있었던 기억에 남는 경험을 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    },
+    {
+     "topic": "조깅, 걷기",
+     "qs": [
+      {
+       "q": "Where do you usually walk or jog? Describe the place.",
+       "ko": "보통 어디서 걷거나 뛰어요? 그곳을 묘사해 주세요.",
+       "type": "describe"
+      },
+      {
+       "q": "How often do you walk or jog, and what do you do before and after?",
+       "ko": "얼마나 자주 걷거나 뛰고, 전후에 뭘 해요?",
+       "type": "routine"
+      },
+      {
+       "q": "Tell me about a time something unexpected happened while you were walking or jogging.",
+       "ko": "걷거나 뛰다가 예상 못 한 일이 생긴 적을 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    },
+    {
+     "topic": "요리하기",
+     "qs": [
+      {
+       "q": "What kind of food do you like to cook? Describe one dish.",
+       "ko": "어떤 음식을 요리하는 걸 좋아해요? 하나를 설명해 주세요.",
+       "type": "describe"
+      },
+      {
+       "q": "Tell me step by step how you usually cook that dish.",
+       "ko": "그 음식을 보통 어떻게 만드는지 순서대로 말해 주세요.",
+       "type": "routine"
+      },
+      {
+       "q": "Tell me about the first time you cooked something. How did it go?",
+       "ko": "처음 요리했던 때를 말해 주세요. 어땠어요?",
+       "type": "experience"
+      }
+     ]
+    },
+    {
+     "topic": "쇼핑하기",
+     "qs": [
+      {
+       "q": "Where do you usually go shopping? Describe the store or mall.",
+       "ko": "보통 어디서 쇼핑해요? 가게나 쇼핑몰을 묘사해 주세요.",
+       "type": "describe"
+      },
+      {
+       "q": "What do you usually buy, and how do you decide what to buy?",
+       "ko": "보통 뭘 사고, 살 걸 어떻게 정해요?",
+       "type": "routine"
+      },
+      {
+       "q": "Tell me about something you bought recently that you really liked or regretted.",
+       "ko": "최근에 사서 정말 좋았거나 후회한 물건을 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    },
+    {
+     "topic": "해외 여행",
+     "qs": [
+      {
+       "q": "Tell me about a country you have visited or want to visit. What is it like?",
+       "ko": "가 봤거나 가고 싶은 나라를 말해 주세요. 어떤 곳이에요?",
+       "type": "describe"
+      },
+      {
+       "q": "What do you usually do to prepare before you travel abroad?",
+       "ko": "해외여행 전에 보통 뭘 준비해요?",
+       "type": "routine"
+      },
+      {
+       "q": "Tell me about a problem you had during a trip and how you solved it.",
+       "ko": "여행 중 생긴 문제와 어떻게 해결했는지 말해 주세요.",
+       "type": "experience"
+      }
+     ]
     }
    ]
   },
@@ -179,6 +279,46 @@
        "type": "compare"
       }
      ]
+    },
+    {
+     "topic": "교통",
+     "qs": [
+      {
+       "q": "Describe the public transportation in your city.",
+       "ko": "사는 도시의 대중교통을 묘사해 주세요.",
+       "type": "describe"
+      },
+      {
+       "q": "How do you usually get to work or school? Tell me about your trip.",
+       "ko": "보통 회사나 학교에 어떻게 가요? 가는 길을 말해 주세요.",
+       "type": "routine"
+      },
+      {
+       "q": "Tell me about a time you had trouble with transportation.",
+       "ko": "교통 때문에 곤란했던 경험을 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    },
+    {
+     "topic": "휴대폰",
+     "qs": [
+      {
+       "q": "Describe the phone you use now. What do you like about it?",
+       "ko": "지금 쓰는 휴대폰을 묘사해 주세요. 뭐가 좋아요?",
+       "type": "describe"
+      },
+      {
+       "q": "What do you usually do with your phone during the day?",
+       "ko": "하루 동안 휴대폰으로 보통 뭘 해요?",
+       "type": "routine"
+      },
+      {
+       "q": "Tell me about a time your phone broke or you lost it.",
+       "ko": "휴대폰이 고장 나거나 잃어버린 경험을 말해 주세요.",
+       "type": "experience"
+      }
+     ]
     }
    ]
   },
@@ -221,6 +361,46 @@
       {
        "q": "Tell me about a time when you had to change plans with a friend.",
        "ko": "친구와 약속을 바꿔야 했던 경험을 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    },
+    {
+     "topic": "호텔",
+     "qs": [
+      {
+       "q": "I'd like to give you a situation. You are planning a trip and want to book a hotel. Call the hotel and ask three or four questions.",
+       "ko": "여행 중 묵을 호텔을 예약하려 해요. 호텔에 전화해 질문 서너 개를 하세요.",
+       "type": "roleplay-ask"
+      },
+      {
+       "q": "When you arrive at the hotel, they say your reservation is missing. Explain the situation and suggest two or three solutions.",
+       "ko": "호텔에 도착했는데 예약이 없다고 해요. 상황을 설명하고 대안 두세 개를 제시하세요.",
+       "type": "roleplay-solve"
+      },
+      {
+       "q": "Have you ever had a problem with a hotel or a place you stayed? Tell me what happened.",
+       "ko": "호텔이나 숙소에서 문제가 있었던 적 있어요? 무슨 일이었는지 말해 주세요.",
+       "type": "experience"
+      }
+     ]
+    },
+    {
+     "topic": "식당 예약",
+     "qs": [
+      {
+       "q": "You want to have dinner with your family at a new restaurant. Call the restaurant and ask three or four questions.",
+       "ko": "새 식당에서 가족과 저녁을 먹으려 해요. 식당에 전화해 질문 서너 개를 하세요.",
+       "type": "roleplay-ask"
+      },
+      {
+       "q": "You booked a table, but you cannot go on that day. Call the restaurant, explain the situation and give two or three options.",
+       "ko": "예약했는데 그날 못 가게 됐어요. 식당에 전화해 상황을 설명하고 대안 두세 개를 말하세요.",
+       "type": "roleplay-solve"
+      },
+      {
+       "q": "Tell me about a time a plan with someone did not go as you expected.",
+       "ko": "누군가와의 계획이 예상대로 되지 않았던 경험을 말해 주세요.",
        "type": "experience"
       }
      ]

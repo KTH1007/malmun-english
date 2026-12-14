@@ -21,7 +21,14 @@ export function levelOf(xp) {
 const TITLES = ["영어 새싹", "첫 문장", "단어 수집가", "문장 조립공", "일상 대화러", "이야기꾼", "경험 말하기", "롤플레이어", "IM 도전자", "IM3 실전러", "IH를 향해", "문단 화자", "비교의 달인", "토론가", "AL을 향해", "말문 마스터"];
 export function levelTitle(L) { return TITLES[Math.min(L - 1, TITLES.length - 1)]; }
 
-export function goalMet(s, day) { return (s.days[day] || 0) >= (s.settings.goal || 50); }
+// 그날의 목표: 그날 정해져 있던 목표로 본다. 나중에 목표를 올려도 지난날 기록이 깨지지 않는다.
+export function goalOf(s, day) { return (s.goals && s.goals[day]) || s.settings.goal || 50; }
+export function goalMet(s, day) { return (s.days[day] || 0) >= goalOf(s, day); }
+// 오늘 목표를 바꿀 때 부른다. 지난날 목표는 그대로 둔다.
+export function setGoal(s, goal, today) {
+  s.settings = { ...s.settings, goal, t: Date.now() };
+  s.goals = { ...(s.goals || {}), [today]: goal };
+}
 function kept(s, day) { return goalMet(s, day) || !!s.frozen[day]; }
 
 // 오늘 아직 목표를 못 채웠어도 어제까지 이어졌으면 스트릭은 살아 있다.
@@ -32,14 +39,16 @@ export function streak(s, today) {
   return n;
 }
 
-// 앱을 열 때 호출: 어제 하루를 놓쳤고 그 전날까지 이어졌다면 보호권으로 자동으로 지킨다.
+// 앱을 열 때 호출: 놓친 날이 이어져 있어도 가진 보호권 수만큼은 지킨다.
+// 놓친 날이 보호권보다 많으면 어차피 끊긴 것이므로 하나도 쓰지 않는다. 돌려주는 값은 쓴 개수.
 export function applyFreeze(s, today) {
-  const y = addDays(today, -1);
-  if (kept(s, y) || s.freezes <= 0) return false;
-  if (!kept(s, addDays(y, -1))) return false;
-  s.frozen[y] = 1;
-  s.freezes -= 1;
-  return true;
+  const missed = [];
+  let d = addDays(today, -1);
+  while (!kept(s, d) && missed.length <= s.freezes && missed.length < 30) { missed.push(d); d = addDays(d, -1); }
+  if (!missed.length || missed.length > s.freezes || !kept(s, d)) return 0;
+  missed.forEach(x => { s.frozen[x] = 1; });
+  s.freezes -= missed.length;
+  return missed.length;
 }
 
 function grantFreeze(s, reason) {
@@ -55,6 +64,8 @@ export function addXp(s, amount, today) {
   const before = totalXp(s);
   const metBefore = goalMet(s, today);
   s.days[today] = (s.days[today] || 0) + Math.max(0, Math.round(amount));
+  if (!s.goals) s.goals = {};
+  if (!s.goals[today]) s.goals[today] = s.settings.goal || 50;
   const after = totalXp(s);
   const ev = { amount, goalJustMet: !metBefore && goalMet(s, today), levelUp: null, freezeEarned: false };
   const L0 = levelOf(before).level, L1 = levelOf(after).level;

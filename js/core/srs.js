@@ -27,9 +27,10 @@ export function markResult(state, k, correct, today, now = Date.now()) {
     it.ok = (it.ok || 0) + 1;
     it.due = addDays(today, INTERVALS[it.box]);
   } else {
+    // 복습 시험에서 또 틀리면 내일 다시 낸다 (같은 날 바로 다시 내면 복습 수가 줄지 않는다)
     it.box = 1;
     it.miss = (it.miss || 0) + 1;
-    it.due = today;
+    it.due = addDays(today, 1);
   }
   it.t = now;
   return it;

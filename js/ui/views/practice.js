@@ -24,7 +24,7 @@ export function practiceView(app) {
     h("div", { class: "pgrid" },
       card("#review", "repeat", "복습 시험", c.due ? `오늘 ${c.due}개 기다려요` : `외운 것 ${c.mastered}개`, "t1", c.due ? h("span", { class: "dot-badge" }, c.due) : null),
       card("#listen", "headphones", "듣기 훈련", "원어민 속도로 듣고 뜻 맞히기", "t2"),
-      card("#roleplay", "chat", "상황 롤플레이", "카페, 식당, 길 묻기 등 8가지", "t3"),
+      card("#roleplay", "chat", "상황 롤플레이", `카페, 식당, 길 묻기 등 ${app.extras.roleplays.items.length}가지`, "t3"),
       card("#mock", "clock", "오픽 모의고사", lastMock ? `지난 예상 등급 ${lastMock.grade}` : "15문항 실전처럼", "t4"),
       card("#k2e", "translate", "한국어 -> 영어", "하고 싶은 말을 영어로 바꿔 말하기", "t5"),
       card("#profile", "user", "나만의 답변", "내 정보로 자기소개, 집, 취미 답변", "t6"),
@@ -76,7 +76,7 @@ export function listenView(app) {
       return;
     }
     const q = picks[i];
-    const wrongs = shuffle(lines.filter(x => x.ko !== q.ko), r).slice(0, 3).map(x => x.ko);
+    const wrongs = [...new Set(shuffle(lines.filter(x => x.ko !== q.ko), r).map(x => x.ko))].slice(0, 3);
     const choices = shuffle([q.ko, ...wrongs], r);
     let done = false;
     const reveal = h("div");
@@ -155,25 +155,27 @@ export function k2eView(app) {
     const fromUnits = tr.order.flatMap(id => { const u = tr.unitsById[id]; return [...u.patterns.map(p => ({ en: p.en, ko: p.ko })), ...u.dialog.map(l => ({ en: l[1], ko: l[2] }))]; });
     const rps = app.extras.roleplays.items.flatMap(r => r.script.map(l => ({ en: l[1], ko: l[2] })));
     const daily = app.extras.daily.items.map(d => ({ en: d.en, ko: d.ko }));
-    return [...fromUnits, ...rps, ...daily];
+    const seen = new Set(); // 같은 문장이 여러 과에 있으면 한 번만
+    return [...fromUnits, ...rps, ...daily].filter(p => { const k = p.en.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
   };
   const go = async () => {
     const ko = input.value.trim();
     if (!ko) { input.focus(); return; }
     clear(out).append(h("div", { class: "card center muted" }, "바꾸는 중..."));
-    let res = null;
+    let res = null, gotSome = false;
     if (hasAi) { try { res = await app.tutor.translate(ko); } catch (e) { if (e && e.code === "not_granted") toast("AI 사용이 허용되지 않아 비슷한 예문으로 찾아요", "warn"); } }
     clear(out);
     if (res && res.en) {
+      gotSome = true;
       out.append(h("div", { class: "card" }, h("span", { class: "eyebrow" }, "이렇게 말해요"), speakCheck(app, { en: res.en, ko, src: "k2e" }),
         res.alt ? h("p", { class: "small" }, "다르게: ", res.alt, " ", speakButtons(app, res.alt)) : null,
         res.tip ? h("div", { class: "tip" }, icon("sparkle", "ic xs"), res.tip) : null));
     } else {
       const found = searchPhrases(ko, pool(), 3);
       if (!found.length) out.append(h("div", { class: "card center" }, mascot("sad", 64), h("p", null, "비슷한 예문을 못 찾았어요."), h("p", { class: "small muted" }, hasAi ? "조금 짧게 바꿔서 다시 해 보세요." : "설치한 앱에서는 수업에 있는 문장 중에서 비슷한 걸 찾아 줘요. 자유 번역은 Claude에서 열면 돼요.")));
-      else out.append(h("p", { class: "small muted" }, "수업에 있는 비슷한 문장이에요"), ...found.map(f => h("div", { class: "card" }, speakCheck(app, { en: f.en, ko: f.ko, src: "k2e", compact: true }))));
+      else gotSome = true, out.append(h("p", { class: "small muted" }, "수업에 있는 비슷한 문장이에요"), ...found.map(f => h("div", { class: "card" }, speakCheck(app, { en: f.en, ko: f.ko, src: "k2e", compact: true }))));
     }
-    app.award(XP.k2e); app.bump("k2e");
+    if (gotSome) { app.award(XP.k2e); app.bump("k2e"); } // 못 찾았으면 경험치와 배지 횟수에 넣지 않는다
   };
   wrap.append(h("p", { class: "muted" }, "막히는 순간에 쓰세요. 한국어로 말하거나 쓰면 쉬운 영어로 바꿔 주고, 바로 따라 말해요."),
     h("div", { class: "card" }, h("div", { class: "row gap-s" }, mic, input), h("button", { class: "btn primary wide", onclick: go }, icon("translate", "ic sm"), "영어로 바꾸기")), out);

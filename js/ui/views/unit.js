@@ -47,13 +47,16 @@ export function unitView(app, unitId, stepArg) {
 
   const finishUnitIfReady = () => {
     const s = app.store.state, r = s.units[unitId];
-    if (!r || r.done || !P.STEPS.every(st => r.steps[st.key])) return;
+    if (!r || !P.STEPS.every(st => r.steps[st.key])) return;
+    // 건너뛰기로 끝난 과를 직접 다 풀면 건너뜀 표시만 지운다 (축하와 보상은 처음 끝낼 때 한 번)
+    if (r.done) { if (r.skipped) app.store.update(x => { P.unitRec(x, unitId).skipped = false; }); return; }
     app.store.update(x => { const rr = P.unitRec(x, unitId); rr.done = true; rr.skipped = false; });
     const st = tr.stages.find(x => x.id === u.stageId);
     const cleared = P.stageProgress(app.store.state, st.unitIds).cleared;
-    celebrate({ title: `${no}과 완료!`, sub: `${u.title}를 마쳤어요. 다음 과가 열렸어요.`, mood: "wow" });
+    const last = tr.order[tr.order.length - 1] === unitId;
+    celebrate({ title: `${no}과 완료!`, sub: last ? `${u.title}까지 마쳐서 ${tr.target} 코스를 모두 끝냈어요.` : `${u.title}를 마쳤어요. 다음 과가 열렸어요.`, mood: "wow" });
     if (cleared) {
-      const got = app.store.update(x => G.earnStageFreeze(x, `${tr.id}:${st.id}`));
+      const got = app.store.update(x => G.earnStageFreeze(x, st.id));
       celebrate({ title: `${st.title} 단계 클리어`, sub: `배지 ${st.badge}${got ? " 그리고 보호권 1개" : ""}를 받았어요.`, ic: "trophy" });
     }
     app.checkBadges();
@@ -105,7 +108,7 @@ function wordsStep(app, u, done, unitId) {
       h("div", { class: "row gap two" },
         h("button", { class: "btn ghost", onclick: () => next(false) }, "헷갈려요"),
         h("button", { class: "btn primary", onclick: () => next(true) }, "알아요")));
-    setTimeout(() => app.say(en), 200);
+    const mine = i; setTimeout(() => { if (i === mine && wrap.isConnected) app.say(en); }, 200);
   };
   show();
   return h("div", { class: "step" }, h("p", { class: "step-hint" }, "듣고 따라 말해 보세요. 헷갈리는 단어는 복습에 들어가요."), wrap);
@@ -126,7 +129,7 @@ function patternsStep(app, u, done, unitId) {
         speakCheck(app, { en: p.en, ko: p.ko, src: unitId, onResult: () => { tried = true; } }),
         p.tip ? h("div", { class: "tip" }, icon("sparkle", "ic xs"), p.tip) : null),
       nextBtn);
-    setTimeout(() => app.say(p.en), 250);
+    const mine = i; setTimeout(() => { if (i === mine && wrap.isConnected) app.say(p.en); }, 250);
   };
   show();
   return h("div", { class: "step" }, h("p", { class: "step-hint" }, "70점 이상이면 통과예요. 놓친 단어는 눌러서 다시 들어 보세요."), wrap);
@@ -207,7 +210,9 @@ function quizStep(app, u, done, unitId) {
     clear(wrap).append(quizRunner(app, unitQuiz(u, app.track.allWords, Date.now(), { canListen: app.speaker.available() }), { src: unitId, onFinish: ({ correct, total }) => {
       const pass = correct >= 6;
       const stars = starsFor(correct, total);
-      app.award(correct * XP.quizPerQ, "퀴즈");
+      // 이미 통과한 퀴즈를 다시 풀면 맞힌 개수만큼만 (같은 퀴즈 반복으로 경험치를 쌓지 않게)
+      const again = !!(app.store.state.units[unitId] && app.store.state.units[unitId].steps.quiz);
+      app.award(correct * (again ? 1 : XP.quizPerQ), again ? "퀴즈 다시 풀기" : "퀴즈");
       if (correct === total) app.bump("perfect");
       if (pass) app.store.update(s => { const r = P.unitRec(s, unitId); r.best = Math.max(r.best || 0, correct); r.stars = Math.max(r.stars || 0, stars); });
       return h("div", { class: "card center result" },

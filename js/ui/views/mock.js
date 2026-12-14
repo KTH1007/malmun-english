@@ -1,6 +1,6 @@
 // 오픽 실전 모의고사: 15문항을 듣고 시간 안에 말한다. 끝나면 예상 등급(연습용 추정치)과 고칠 점.
 import { h, icon, clear, mascot, toast, bar, confirmBox } from "../dom.js";
-import { buildMock, estimateGrade, gradeRank } from "../../core/opic.js";
+import { buildMock, estimateGrade, gradeRank, surveyTopics, defaultHard } from "../../core/opic.js";
 import { XP } from "../../core/game.js";
 import { tokens } from "../../core/match.js";
 
@@ -28,19 +28,44 @@ export function mockView(app) {
 
   const stopAll = () => { clearInterval(timer); timer = null; if (listening) { listening = false; app.listener.stop(); } app.speaker.stop(); };
 
+  // 사전 설문과 난이도: 실제 오픽처럼 고른 주제에서 질문이 나오고, 자기 평가가 높으면 고난도 문항이 나온다
+  const saved = (app.store.state.settings.mockSurvey) || {};
+  let topics = (saved.topics || []).filter(t => surveyTopics(app.extras.mock).includes(t));
+  // 난이도는 같은 목표일 때만 지난 선택을 따른다 (목표를 바꾸면 그 목표의 기본값부터)
+  let hard = saved.hard === undefined || saved.target !== target ? defaultHard(target) : !!saved.hard;
+
   const intro = () => {
     app.leaveGuard = null;
     const last = app.store.state.mocks.slice(-1)[0];
+    const all = surveyTopics(app.extras.mock);
+    const count = h("span", { class: "small muted" });
+    const paintCount = () => { count.textContent = topics.length >= 2 ? `${topics.length}개 골랐어요. 이 중 2개가 나와요.` : "2개 이상 고르면 그중에서 나와요. 안 고르면 아무 주제나 나와요."; };
+    const chips = h("div", { class: "chips wrap" }, all.map(t => h("button", { class: `chip ${topics.includes(t) ? "on" : ""}`, "aria-pressed": String(topics.includes(t)), onclick: e => {
+      topics = topics.includes(t) ? topics.filter(x => x !== t) : [...topics, t];
+      e.currentTarget.classList.toggle("on", topics.includes(t)); e.currentTarget.setAttribute("aria-pressed", String(topics.includes(t))); paintCount();
+    } }, t)));
+    paintCount();
+    const level = h("div", { class: "seg" }, [[false, "보통 (IM 목표)"], [true, "어렵게 (IH 이상)"]].map(([v, l]) => h("button", { class: hard === v ? "on" : "", onclick: e => { hard = v; level.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === e.currentTarget)); } }, l)));
+    const begin = () => {
+      app.store.update(s => { s.settings = { ...s.settings, mockSurvey: { topics, hard, target }, t: Date.now() }; });
+      qs = buildMock(app.extras.mock, Date.now(), { target, topics, hard }); answers = qs.map(() => ""); i = 0; question();
+    };
     clear(root).append(
       h("h1", { class: "page-title" }, "오픽 모의고사"),
       h("div", { class: "card mock-intro" }, mascot("happy", 72),
-        h("p", null, `실제 시험처럼 질문 15개를 듣고 바로 영어로 말해요. 목표 ${target}에 맞춰 ${gradeRank(target) >= gradeRank("IH") ? "고난도 비교, 사회 이슈 질문이" : "비교 질문이"} 끝에 나와요.`),
+        h("p", null, `실제 시험처럼 질문 15개를 듣고 바로 영어로 말해요. 목표는 ${target}이에요.`),
         h("ul", { class: "start-list small" },
-          h("li", null, icon("speaker", "ic sm"), "질문은 소리로 나와요. 다시 듣기는 한 번만 돼요."),
+          h("li", null, icon("speaker", "ic sm"), "질문은 소리로 나와요. 처음 한 번 듣고, 다시 듣기는 한 번 더 돼요."),
           h("li", null, icon("clock", "ic sm"), `한 문항에 ${secs}초 안팎으로 말해요.`),
           h("li", null, icon("mic", "ic sm"), app.listener.available() ? "말한 내용이 글자로 적혀요. 마이크가 안 되면 타이핑으로 해도 돼요." : "이 기기에선 음성 인식이 안 돼서 타이핑으로 답해요.")),
-        last ? h("p", { class: "small muted" }, `지난번 예상 등급 ${last.grade} (${new Date(last.t).toLocaleDateString("ko-KR")})`) : null,
-        h("button", { class: "btn primary big wide", onclick: () => { qs = buildMock(app.extras.mock, Date.now(), target); answers = qs.map(() => ""); i = 0; question(); } }, "시험 시작")),
+        last ? h("p", { class: "small muted" }, `지난번 예상 등급 ${last.grade} (${new Date(last.t).toLocaleDateString("ko-KR")})`) : null),
+      h("div", { class: "card" }, h("h3", null, "1. 사전 설문: 말하고 싶은 주제"),
+        h("p", { class: "small muted" }, "실제 시험도 처음에 고른 취미와 활동에서 질문이 나와요. 돌발 질문은 고르지 않은 주제에서 나와요."),
+        chips, count),
+      h("div", { class: "card" }, h("h3", null, "2. 자기 평가: 질문 난이도"),
+        h("p", { class: "small muted" }, "실제 시험의 자기 평가 단계처럼, 어렵게를 고르면 마지막에 고난도 비교와 사회 이슈 질문이 나와요."),
+        level),
+      h("button", { class: "btn primary big wide", onclick: begin }, "시험 시작"),
       gradeNote());
   };
 
@@ -50,7 +75,7 @@ export function mockView(app) {
     app.leaveGuard = () => confirmBox({ title: "모의고사를 그만둘까요?", body: "지금까지 답은 저장되지 않아요.", ok: "그만두기", danger: true }).then(ok => { if (ok) stopAll(); return ok; });
     if (i >= qs.length) { finish(); return; }
     const q = qs[i];
-    let replays = 1, showText = false;
+    let replays = 1, showText = false; // 처음 자동 재생 뒤 다시 듣기는 한 번 (실제 시험과 같게)
     const text = h("p", { class: "mock-q", hidden: true }, q.q);
     const ko = h("p", { class: "small muted", hidden: true }, q.ko);
     const box = h("textarea", { class: "answer-box", rows: 6, placeholder: "여기에 영어로 적어도 돼요", "aria-label": "내 답" });
@@ -78,13 +103,19 @@ export function mockView(app) {
       if (!app.listener.available()) { toast("이 기기에선 음성 인식이 안 돼요. 타이핑으로 답해 주세요.", "warn"); box.focus(); return; }
       app.speaker.stop(); listening = true; setMic(true); listen();
     };
-    const replay = h("button", { class: "btn ghost", onclick: e => { if (replays-- > 0) { app.say(q.q, 0.95); } if (replays <= 0) e.currentTarget.disabled = true; } }, icon("repeat", "ic sm"), "다시 듣기");
+    const playAgain = () => {
+      if (replays <= 0) { toast("다시 듣기는 한 번만 돼요. 질문 글자를 봐도 괜찮아요.", "warn"); return; }
+      replays--; app.say(q.q, 0.95);
+      if (replays <= 0) { replay.disabled = true; bigPlay.classList.add("used"); }
+    };
+    const replay = h("button", { class: "btn ghost", onclick: playAgain }, icon("repeat", "ic sm"), "다시 듣기");
+    const bigPlay = h("button", { class: "big-play", "aria-label": "질문 다시 듣기", onclick: playAgain }, icon("speaker", "ic xl"));
     clear(root).append(
       h("div", { class: "quiz-top" }, bar(i, qs.length, "quiz-bar"), h("span", { class: "small muted" }, `${i + 1}/15`)),
       h("div", { class: "card mock-card" },
         h("div", { class: "row between" }, h("span", { class: "pill" }, TYPE_KO[q.type] || q.type), clock),
         h("div", { class: "row center gap" },
-          h("button", { class: "big-play", "aria-label": "질문 듣기", onclick: () => app.say(q.q, 0.95) }, icon("speaker", "ic xl"))),
+          bigPlay),
         h("div", { class: "row center gap wrap" }, replay,
           h("button", { class: "btn ghost", onclick: e => { showText = !showText; text.hidden = !showText; ko.hidden = !showText; e.currentTarget.lastChild.textContent = showText ? "글자 숨기기" : "질문 글자 보기"; } }, icon("eye", "ic sm"), h("span", null, "질문 글자 보기"))),
         text, ko),
@@ -100,7 +131,8 @@ export function mockView(app) {
       clock.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
       clock.classList.toggle("over", sec > secs);
     }, 500);
-    setTimeout(() => app.say(q.q, 0.95), 300);
+    const mine = i, card = root.querySelector(".mock-card");
+    setTimeout(() => { if (i === mine && card && card.isConnected) app.say(q.q, 0.95); }, 300); // 이미 넘어갔으면 옛 질문을 읽지 않는다
   };
 
   const finish = () => {

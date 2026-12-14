@@ -17,6 +17,7 @@ export function emptyState() {
   return {
     v: SCHEMA,
     days: {},          // 날짜 -> 그날 얻은 경험치
+    goals: {},         // 날짜 -> 그날의 목표 경험치 (목표를 바꿔도 지난 기록이 그대로 남게)
     frozen: {},        // 보호권으로 지킨 날짜
     freezes: 0,
     freezeLog: {},     // 보호권을 받은 근거 (중복 지급 방지)
@@ -37,7 +38,7 @@ export function normalize(s) {
   const out = { ...base, ...s };
   out.stats = { ...base.stats, ...(s.stats || {}) };
   out.settings = { ...base.settings, ...(s.settings || {}) };
-  for (const k of ["days", "frozen", "freezeLog", "units", "srs", "badges", "scripts"]) out[k] = { ...(s[k] || {}) };
+  for (const k of ["days", "goals", "frozen", "freezeLog", "units", "srs", "badges", "scripts"]) out[k] = { ...(s[k] || {}) };
   out.mocks = Array.isArray(s.mocks) ? s.mocks.slice(-20) : [];
   out.v = SCHEMA;
   return out;
@@ -52,7 +53,11 @@ export function merge(aIn, bIn) {
   for (const [d, x] of Object.entries(b.days)) out.days[d] = Math.max(out.days[d] || 0, x);
   for (const d of Object.keys(b.frozen)) out.frozen[d] = 1;
   for (const [k, x] of Object.entries(b.freezeLog)) out.freezeLog[k] = x;
-  out.freezes = Math.max(a.freezes, b.freezes);
+  for (const [d, g] of Object.entries(b.goals)) out.goals[d] = out.goals[d] ? Math.min(out.goals[d], g) : g;
+  // 보호권: 많이 가진 쪽을 기준으로, 그쪽이 모르는 날에 다른 기기에서 쓴 만큼은 뺀다 (두 번 쓰는 것 방지)
+  const rich = a.freezes >= b.freezes ? a : b;
+  const usedElsewhere = Object.keys(out.frozen).filter(d => !rich.frozen[d]).length;
+  out.freezes = Math.max(0, rich.freezes - usedElsewhere);
   for (const [id, u] of Object.entries(b.units)) {
     const o = out.units[id];
     if (!o) { out.units[id] = { ...u, steps: { ...(u.steps || {}) } }; continue; }

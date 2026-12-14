@@ -98,7 +98,7 @@ test("스트릭: 오늘 아직 안 했어도 어제까지 이어지면 유지, �
   assert.equal(G.streak(s, t), 2);
 });
 
-test("보호권: 하루 빠진 날을 자동으로 메우고, 이틀 빠지면 못 메운다", () => {
+test("보호권: 빠진 날을 가진 개수만큼 메우고, 모자라면 하나도 안 쓴다", () => {
   const s = P.emptyState();
   const t = "2026-12-13";
   s.days[addDays(t, -3)] = 60; s.days[addDays(t, -2)] = 60;
@@ -108,9 +108,47 @@ test("보호권: 하루 빠진 날을 자동으로 메우고, 이틀 빠지면 �
   assert.equal(G.streak(s, t), 3);
   assert.ok(!G.applyFreeze(s, t));
   const s2 = P.emptyState();
-  s2.days[addDays(t, -3)] = 60; s2.freezes = 2;
+  s2.days[addDays(t, -3)] = 60; s2.freezes = 1;
   assert.ok(!G.applyFreeze(s2, t));
-  assert.equal(s2.freezes, 2);
+  assert.equal(s2.freezes, 1);
+  s2.freezes = 2;
+  assert.equal(G.applyFreeze(s2, t), 2);
+  assert.equal(s2.freezes, 0);
+  assert.equal(G.streak(s2, t), 3);
+  const s3 = P.emptyState(); s3.freezes = 2; // 기록이 없으면 지킬 연속도 없다
+  assert.equal(G.applyFreeze(s3, t), 0);
+});
+
+test("하루 목표를 올려도 지난날 연속 기록은 그대로", () => {
+  const s = P.emptyState();
+  const t = "2026-12-13";
+  for (let i = 0; i < 3; i++) G.addXp(s, 50, addDays(t, -i));
+  assert.equal(G.streak(s, t), 3);
+  G.setGoal(s, 120, t);
+  assert.equal(G.streak(s, t), 2, "오늘만 새 목표(120)로 보고 어제까지는 50 그대로");
+  G.addXp(s, 70, t);
+  assert.equal(G.streak(s, t), 3);
+});
+
+test("복습에서 또 틀린 항목은 내일 다시 나온다", () => {
+  const s = P.emptyState(); const t = "2026-12-13";
+  const k = S.addMiss(s, { type: "word", en: "apple", ko: "사과" }, t);
+  assert.equal(S.dueItems(s, t).length, 1);
+  S.markResult(s, k, false, t);
+  assert.equal(S.dueItems(s, t).length, 0);
+  assert.equal(S.dueItems(s, addDays(t, 1)).length, 1);
+});
+
+test("기기 두 대를 합쳐도 보호권을 두 번 쓰지 않는다", () => {
+  const t = "2026-12-13";
+  const a = P.emptyState(), b = P.emptyState();
+  a.freezes = 1; b.freezes = 1;
+  a.days[addDays(t, -3)] = b.days[addDays(t, -3)] = 60;
+  a.days[addDays(t, -2)] = b.days[addDays(t, -2)] = 60;
+  G.applyFreeze(a, t); // a에서 어제를 보호권으로 메움
+  const m = P.merge(a, b);
+  assert.equal(m.freezes, 0);
+  assert.ok(m.frozen[addDays(t, -1)]);
 });
 
 test("보호권: 7일 연속 달성 때 한 번만 받고 최대 2개", () => {
@@ -369,4 +407,24 @@ test("단어 팝업: 수업, 대화, 오늘의 표현, 롤플레이에 나오는
   assert.deepEqual([...missing], []);
   assert.ok(g.lookup("I'm", "I'm Minsu.").ko);
   assert.equal(g.lookup("decided", "I decided to go.").base, "decide");
+});
+
+test("모의고사 사전 설문: 고른 주제에서만 나오고, 난이도를 직접 고를 수 있다", async () => {
+  const mock = JSON.parse(readFileSync(new URL("../content/packs/opic-mock.json", import.meta.url)));
+  const topics = O.surveyTopics(mock).slice(3, 6);
+  for (let seed = 1; seed < 30; seed++) {
+    const qs = O.buildMock(mock, seed, { target: "IM2", topics });
+    assert.equal(qs.length, 15);
+    const surveyQs = qs.slice(1, 7);
+    assert.ok(surveyQs.every(q => topics.includes(q.topic)), `seed ${seed}: 고르지 않은 주제가 나옴`);
+    assert.equal(new Set(surveyQs.map(q => q.topic)).size, 2);
+  }
+  const easy = O.buildMock(mock, 5, { target: "AL", hard: false });
+  const hardQ = O.buildMock(mock, 5, { target: "IM1", hard: true });
+  const advEasy = mock.sets.find(s => s.slot === "advanced").items.map(x => x.q);
+  assert.ok(easy.slice(-2).every(q => advEasy.includes(q.q)));
+  assert.ok(hardQ.slice(-2).every(q => !advEasy.includes(q.q)));
+  // 주제를 하나만 고르면 전체에서 고른다
+  const one = O.buildMock(mock, 9, { topics: [topics[0]] });
+  assert.equal(one.length, 15);
 });

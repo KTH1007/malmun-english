@@ -76,7 +76,7 @@ export function placementView(app, trackId) {
   const results = [];
   root.append(
     h("h1", { class: "page-title" }, "배치 시험"),
-    h("p", { class: "muted small" }, "모르면 찍지 말고 아무거나 눌러도 괜찮아요. 틀린 단계부터 배우면 돼요."),
+    h("p", { class: "muted small" }, "모르는 문제는 찍지 말고 모르겠어요를 눌러요. 그래야 내게 맞는 단계부터 시작해요."),
     quizRunner(app, qs, { noSrs: true, onEach: ok => results.push(ok), onFinish: () => {
       const n = placementResult(qs, results);
       const right = results.filter(Boolean).length;

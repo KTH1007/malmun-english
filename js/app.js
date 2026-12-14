@@ -82,7 +82,7 @@ export class App {
     }
     // 보호권: 어제를 놓쳤으면 자동으로 지킨다
     const used = this.store.update(s => G.applyFreeze(s, this.today()));
-    if (used) setTimeout(() => celebrate({ title: "보호권이 연속 기록을 지켰어요", sub: "어제 하루 빠졌지만 기록은 그대로예요. 오늘 이어 가요.", ic: "shield", confetti: false }), 600);
+    if (used) setTimeout(() => celebrate({ title: "보호권이 연속 기록을 지켰어요", sub: `${used === 1 ? "어제 하루" : `${used}일`} 빠졌지만 보호권 ${used}개로 기록을 지켰어요. 오늘 이어 가요.`, ic: "shield", confetti: false }), 600);
     this.store.on(() => { this.paintTop(); if (this.routeName === "learn-home" || this.routeName === "me") this.render(); });
     if (env.hasClaude) { this.store.connect(); ["dictation", "tts", "sample"].forEach(n => capability(n)); }
     window.addEventListener("hashchange", () => this.render());

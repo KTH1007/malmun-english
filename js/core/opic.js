@@ -4,16 +4,24 @@ import { tokens } from "./match.js";
 import { overallLevel, rank } from "./rubric.js";
 
 // 실제 시험 흐름: 자기소개 1 + 선택 주제 2개 x 3 + 돌발 1개 x 3 + 롤플레이 1세트 x 3 + 고난도 2 = 15문항
+// opts: target(목표 등급), topics(사전 설문에서 고른 주제, 2개 이상이면 그중에서), hard(자기 평가가 높으면 고난도 문항)
 export const TARGETS = ["IM1", "IM2", "IM3", "IH", "AL"];
-export function buildMock(mock, seed, target = "IM3") {
+export function surveyTopics(mock) { return mock.sets.find(s => s.slot === "survey").items.map(t => t.topic); }
+export function defaultHard(target) { return target === "IH" || target === "AL"; }
+export function buildMock(mock, seed, opts = {}) {
+  if (typeof opts === "string") opts = { target: opts };
+  const target = opts.target || "IM3";
+  const hard = opts.hard === undefined ? defaultHard(target) : !!opts.hard;
   const r = rng(seed);
   const slot = name => mock.sets.find(s => s.slot === name).items;
   const qs = [];
   qs.push(slot("intro")[0]);
-  for (const t of shuffle(slot("survey"), r).slice(0, 2)) qs.push(...t.qs.map(q => ({ ...q, topic: t.topic })));
+  const chosen = (opts.topics || []).filter(t => slot("survey").some(x => x.topic === t));
+  const pool = chosen.length >= 2 ? slot("survey").filter(x => chosen.includes(x.topic)) : slot("survey");
+  for (const t of shuffle(pool, r).slice(0, 2)) qs.push(...t.qs.map(q => ({ ...q, topic: t.topic })));
+  // 돌발은 고르지 않은 주제에서 나온다 (실제 시험처럼)
   const un = shuffle(slot("unexpected"), r)[0]; qs.push(...un.qs.map(q => ({ ...q, topic: un.topic })));
   const rp = shuffle(slot("roleplay"), r)[0]; qs.push(...rp.qs.map(q => ({ ...q, topic: rp.topic })));
-  const hard = target === "IH" || target === "AL";
   const adv = hard ? shuffle(slot("advanced-hard"), r).slice(0, 2) : slot("advanced").slice(0, 2);
   qs.push(...adv);
   return qs.slice(0, 15);

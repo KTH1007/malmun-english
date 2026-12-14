@@ -1,5 +1,5 @@
 // 문제 풀이 화면: 뜻 고르기, 듣고 고르기, 빈칸, 단어 조각으로 문장 만들기
-import { h, icon, clear, bar } from "./dom.js";
+import { h, icon, clear, bar, toast } from "./dom.js";
 import { isCorrect } from "../core/quiz.js";
 import { addMiss, markResult } from "../core/srs.js";
 
@@ -18,8 +18,10 @@ export function quizRunner(app, qs, { src = "", onFinish, review = false, onEach
     let answered = false;
     const check = (given, btn) => {
       if (answered) return;
+      if (q.kind === "build" && given !== null && !String(given).trim()) { toast("단어 조각을 눌러 문장을 먼저 만들어 주세요", "warn"); return; }
       answered = true;
-      const ok = isCorrect(q, given);
+      root.querySelector(".idk")?.remove();
+      const ok = given !== null && isCorrect(q, given); // null은 모르겠어요
       if (ok) correct++; else wrong.push(q);
       if (btn) btn.classList.add(ok ? "right" : "wrong");
       root.querySelectorAll(".choice").forEach(b => { if (isCorrect(q, b.dataset.v)) b.classList.add("right"); b.disabled = true; });
@@ -46,7 +48,7 @@ export function quizRunner(app, qs, { src = "", onFinish, review = false, onEach
       else body.append(h("div", { class: "q-prompt" }, q.prompt, q.kind === "mc-en-ko" ? h("button", { class: "icon-btn", "aria-label": "듣기", onclick: () => app.say(q.prompt) }, icon("speaker")) : null));
       if (q.kind === "blank") body.append(h("p", { class: "muted" }, q.ko));
       body.append(h("div", { class: "choices" }, q.choices.map(c => h("button", { class: "choice", "data-v": c, onclick: e => check(c, e.currentTarget) }, c))));
-      if (q.kind === "listen") setTimeout(() => app.say(q.audio), 300);
+      if (q.kind === "listen") { const mine = i; setTimeout(() => { if (i === mine && root.isConnected) app.say(q.audio); }, 300); }
     } else if (q.kind === "build") {
       body.append(h("p", { class: "q-type" }, "단어를 눌러 문장을 만들어요"), h("div", { class: "q-prompt ko" }, q.prompt));
       const picked = [];
@@ -59,6 +61,8 @@ export function quizRunner(app, qs, { src = "", onFinish, review = false, onEach
       paint();
       body.append(slot, bank, h("button", { class: "btn primary wide", onclick: e => check(picked.map(p => p.w).join(" "), null) }, "확인"));
     }
+    // 찍지 않고 모른다고 말할 수 있게 (배치 시험이 운으로 올라가지 않도록, 틀린 것으로 센다)
+    body.append(h("button", { class: "btn ghost sm idk", onclick: () => check(null, null) }, "모르겠어요"));
     root.append(top, body, fb);
   };
   step();

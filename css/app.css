@@ -687,3 +687,17 @@ h1 { font-size: 1.5rem; } h2 { font-size: 1.25rem; } h3 { font-size: 1.08rem; }
 .pill.link { border-width: 1px; }
 .pill { font-weight: 600; }
 .dot-badge { font-size: .78rem; line-height: 1; }
+
+/* 모르겠어요 */
+.quiz .idk{display:block;margin:12px auto 0;color:var(--muted)}
+.big-play.used{opacity:.45}
+.chips.wrap{flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+
+/* 이번 주 막대 */
+.week-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:118px;margin:12px 0 6px}
+.wb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.wb-bar{width:70%;max-width:28px;border-radius:6px 6px 2px 2px;background:var(--line)}
+.wb.met .wb-bar{background:var(--brand)}
+.wb.fz .wb-bar{background:repeating-linear-gradient(135deg,var(--brand-soft) 0 4px,var(--line) 4px 8px)}
+.wb-v{color:var(--muted);min-height:1em;font-variant-numeric:tabular-nums}
+.wb.today .wb-d{color:var(--ink);font-weight:600}
