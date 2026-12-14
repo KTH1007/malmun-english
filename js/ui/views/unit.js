@@ -131,7 +131,7 @@ function wordsStep(app, u, done, unitId) {
         h("span", { class: "small muted" }, `단어 ${i + 1}/${u.words.length}`),
         h("div", { class: "flash-en" }, en), koBox,
         h("div", { class: "row center gap" }, speakButtons(app, en), koBtn)),
-      speakCheck(app, { en, ko, src: unitId, compact: true, record: false, hideLine: true }),
+      speakCheck(app, { en, ko: "", src: unitId, compact: true, record: false, hideLine: true }),
       h("div", { class: "row gap two" },
         h("button", { class: "btn ghost", onclick: () => next(false) }, "헷갈려요"),
         h("button", { class: "btn primary", onclick: () => next(true) }, "알아요")));
@@ -290,7 +290,7 @@ function answerStep(app, u, done, unitId) {
     scBox.scrollIntoView({ block: "start", behavior: "smooth" });
   };
   return h("div", { class: "step" },
-    h("div", { class: "card q-card" }, h("span", { class: "eyebrow" }, "오픽 스타일 질문"), h("div", { class: "q-en" }, h("p", { class: "q-text" }, u.task.q), speakButtons(app, u.task.q)), h("p", { class: "muted" }, u.task.qko)),
+    h("div", { class: "card q-card" }, h("span", { class: "eyebrow" }, "오픽 스타일 질문"), h("div", { class: "q-en" }, h("p", { class: "q-text" }, u.task.q), speakButtons(app, u.task.q)), koPeek(u.task.qko)),
     h("div", { class: "card" }, h("p", { class: "small muted" }, "빈칸에 내 이야기를 영어로 넣어요. 나만의 답변에 적어 둔 정보는 자동으로 들어가요."),
       h("div", { class: "fields" }, fields.map((f, k) => h("label", { class: "field" }, h("span", null, f.label), inputs[k]))),
       h("div", { class: "preview-box" }, h("span", { class: "small muted" }, "완성된 답변"), preview),
@@ -321,4 +321,13 @@ function autoReviewCard(app, items, { title, sub, skip = false, onDone }) {
       h("div", { class: "card center" }, mascot(correct === total ? "wow" : "happy", 72), h("h2", null, `복습 ${correct}/${total}`),
         h("p", { class: "muted" }, correct === total ? "다 말했어요." : "못 한 건 내일 다시 나와요."),
         h("button", { class: "btn primary", onclick: () => onDone() }, "계속하기")) }));
+}
+
+// 한국어 뜻은 눌러야 보인다
+function koPeek(ko) {
+  if (!ko) return null;
+  return h("button", { class: "ko-peek small", "aria-expanded": "false", onclick: e => {
+    const b = e.currentTarget; const open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(open)); b.textContent = open ? ko : "뜻 보기";
+  } }, "뜻 보기");
 }
