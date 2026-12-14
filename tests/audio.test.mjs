@@ -72,3 +72,13 @@ test("음성 파일 목록을 못 받으면 폰 음성 합성만 쓴다", async 
   assert.deepEqual(said, ["hello"]);
   delete globalThis.Audio;
 });
+
+test("소리 테스트 문장은 음성 파일이 있는 문장", async () => {
+  const fs = await import("node:fs");
+  const src = fs.readFileSync(new URL("../js/ui/views/me.js", import.meta.url), "utf8");
+  const said = [...src.matchAll(/app\.say\("([^"]+)"\)/g)].map(m => m[1]);
+  const { audioFile } = await import("../js/platform/audio-key.js");
+  const idx = JSON.parse(fs.readFileSync(new URL("../audio/index.json", import.meta.url), "utf8"));
+  assert.ok(said.length >= 2);
+  for (const t of said) assert.ok(idx.files.includes(audioFile(t)), "소리 테스트 문장: " + t);
+});

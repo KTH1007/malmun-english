@@ -62,7 +62,7 @@ export function meView(app) {
   // 설정
   const set = (patch) => app.store.update(x => { x.settings = { ...x.settings, ...patch, t: Date.now() }; });
   const goalSel = h("div", { class: "seg" }, [20, 50, 80, 120].map(g => h("button", { class: (s.settings.goal || 50) === g ? "on" : "", onclick: () => { app.store.update(x => G.setGoal(x, g, t)); toast(`하루 목표를 ${g} XP로 바꿨어요. 지난 기록은 그대로예요.`, "good"); } }, `${g} XP`)));
-  const rateSel = h("div", { class: "seg" }, [[0.8, "천천히"], [1, "보통"], [1.15, "빠르게"]].map(([r, l]) => h("button", { class: (s.settings.rate || 1) === r ? "on" : "", onclick: () => { set({ rate: r }); app.say("Hello! Nice to meet you."); } }, l)));
+  const rateSel = h("div", { class: "seg" }, [[0.8, "천천히"], [1, "보통"], [1.15, "빠르게"]].map(([r, l]) => h("button", { class: (s.settings.rate || 1) === r ? "on" : "", onclick: () => { set({ rate: r }); app.say("Nice to meet you."); } }, l)));
   const settings = h("section", { class: "card settings" }, h("h2", null, "설정"),
     h("div", { class: "set-row" }, h("div", null, h("b", null, "목표 등급"), h("p", { class: "small muted" }, `지금 ${tr.title}. 바꿔도 진도는 그대로예요.`)), h("a", { class: "btn ghost sm", href: "#start" }, "바꾸기")),
     h("div", { class: "set-row col" }, h("b", null, "하루 목표"), goalSel),
@@ -160,8 +160,8 @@ function soundBlock(app) {
   } }, "업데이트 확인");
   return h("section", { class: "card settings" }, h("h2", null, "소리와 버전"),
     h("div", { class: "set-row" }, h("div", null, h("b", null, "소리 테스트"),
-      h("p", { class: "small muted" }, fileVoice ? "수업 문장은 미리 녹음한 원어민 음성이라 무음 모드에서도 들려요. 안 들리면 볼륨을 올려 주세요." : "폰 음성으로 읽어요. 아이폰 무음 모드에서는 작게 들리거나 안 들릴 수 있어요.")),
-      h("button", { class: "btn ghost sm", onclick: () => app.say("Hello! Can you hear me?") }, icon("speaker", "ic sm"), "듣기")),
+      h("p", { class: "small muted" }, fileVoice ? "수업 문장은 미리 만들어 둔 음성 파일이라 무음 모드에서도 들려요. 안 들리면 볼륨을 올려 주세요." : "폰 음성으로 읽어요. 아이폰 무음 모드에서는 작게 들리거나 안 들릴 수 있어요.")),
+      h("button", { class: "btn ghost sm", onclick: () => app.say("Nice to meet you.") }, icon("speaker", "ic sm"), "듣기")),
     fileVoice && !app.env.hasClaude ? h("div", { class: "set-row col" }, h("b", null, "인터넷 없이 듣기"), dl, status) : null,
     h("div", { class: "set-row" }, h("div", null, h("b", null, "업데이트"), ver), upd));
 }
