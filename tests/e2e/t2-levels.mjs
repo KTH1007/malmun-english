@@ -1,6 +1,6 @@
 // 시나리오 2: 배치 시험, 목표 중간 변경(올리기, 내리기), 건너뛰기 시험, 복습 시험, 연속 기록과 보호권
 import { makeWorld, helpers, sleep, ROOT } from "./harness.mjs";
-import { solveQuiz } from "./quizbot.mjs";
+import { solveQuiz, solveDrill } from "./quizbot.mjs";
 import assert from "node:assert/strict";
 const world = await makeWorld({ say: () => "" });
 const { w, errors } = world;
@@ -94,14 +94,15 @@ assert.ok(srsBefore >= 3, "복습 큐 " + srsBefore);
 await H.go("practice");
 assert.ok(H.$(".pcard .dot-badge"), "연습 탭 복습 배지");
 await H.go("review");
-assert.match(H.text(H.$("#view")), /복습 시험/);
-const r = await solveQuiz(H, {});
+assert.match(H.text(H.$("#view")), /다시 듣고 말해요/);
+assert.ok(H.$(".drill .sc-line.hidden-text"), "복습도 글자 없이 소리 먼저");
+const r = await solveDrill(H, {});
 await sleep(20);
-assert.match(H.text(H.$("#view")), /맞혔어요/);
+assert.match(H.text(H.$("#view")), /통과/);
 assert.equal(S.counts(app.store.state, app.today()).due, 0, "다 맞히면 오늘 복습 0");
 await H.go("practice"); await H.go("review");
 assert.match(H.text(H.$("#view")), /오늘 복습할 게 없어요/);
-log(`복습 시험: 틀린 ${r.n}개만 출제, 다 맞히면 오늘 복습 끝`);
+log(`복습: 틀린 ${r.n}개만 듣고 말하기로 출제, 다 말하면 오늘 복습 끝`);
 
 // 보상: 연속 기록과 보호권
 const today = app.today();

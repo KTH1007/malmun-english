@@ -471,3 +471,60 @@ test("시험 되풀이로 경험치를 쌓을 수 없음 (퀴즈, 건너뛰기 �
   const m = P.merge({ xpBest: { "quiz:u1": 5 } }, { xpBest: { "quiz:u1": 8, "quiz:u3": 2 } });
   assert.deepEqual(m.xpBest, { "quiz:u1": 8, "quiz:u3": 2 });
 });
+
+test("말하기 시험: 단어 3개와 문장 5개, 겹치는 문장 없이 8문제", async () => {
+  const tr = await repo().track("opic-im3");
+  for (const id of tr.order) {
+    const u = tr.unitsById[id];
+    const qs = Q.speakQuiz(u, 42);
+    assert.equal(qs.length, Math.min(8, 3 + new Set([...u.patterns.map(p => p.en), ...u.dialog.filter(l => l[0] === "B" && l[1].split(" ").length <= 12).map(l => l[1])].map(x => x.toLowerCase())).size), id);
+    assert.equal(qs.filter(q => q.type === "word").length, 3, id);
+    assert.equal(new Set(qs.map(q => q.en.toLowerCase())).size, qs.length, "겹침 없음 " + id);
+    assert.ok(qs.every(q => q.en && q.ko), "영어와 뜻이 모두 있음 " + id);
+    assert.deepEqual(Q.speakQuiz(u, 42), qs, "같은 씨앗이면 같은 문제");
+  }
+});
+
+test("복습 문제: 복습 열쇠를 그대로 넘기고 영어가 없는 항목은 뺀다", () => {
+  const out = Q.reviewDrill([{ key: "word:apple", type: "word", en: "apple", ko: "사과" }, { key: "x", type: "word", en: "" }]);
+  assert.deepEqual(out, [{ en: "apple", ko: "사과", type: "word", srsKey: "word:apple" }]);
+});
+
+test("혼자 말하기: 단계가 오를수록 목표 시간과 문장 수가 늘어난다", async () => {
+  const T = await import("../js/core/talk.js");
+  for (let i = 1; i < T.TALK_GOALS.length; i++) {
+    assert.ok(T.TALK_GOALS[i][0] > T.TALK_GOALS[i - 1][0] && T.TALK_GOALS[i][1] > T.TALK_GOALS[i - 1][1]);
+  }
+  assert.deepEqual(T.TALK_GOALS[0], [30, 2]); assert.deepEqual(T.TALK_GOALS.at(-1), [120, 8]);
+  const tr = await repo().track("opic-im3");
+  const fresh = P.emptyState ? P.emptyState() : { units: {}, stats: {}, srs: {} };
+  const g0 = T.talkGoal(tr, fresh);
+  assert.deepEqual([g0.secs, g0.sentences, g0.stage], [30, 2, 0]);
+  const done = JSON.parse(JSON.stringify(fresh));
+  for (const id of tr.stages[0].unitIds.concat(tr.stages[1].unitIds)) done.units[id] = { done: true, steps: {} };
+  const g2 = T.talkGoal(tr, done);
+  assert.equal(g2.stage, 2); assert.deepEqual([g2.secs, g2.sentences], [60, 4]);
+});
+
+test("혼자 말하기: 질문은 연 과에서만, 같은 날엔 같은 순서, 유형 구분", async () => {
+  const T = await import("../js/core/talk.js");
+  const tr = await repo().track("opic-im3");
+  const fresh = P.emptyState ? P.emptyState() : { units: {}, stats: {}, srs: {} };
+  const pool = T.talkPool(tr, fresh, "2026-12-14");
+  assert.ok(pool.length >= 1 && pool.every(q => P.isUnlocked(fresh, tr.order, q.unitId)));
+  assert.deepEqual(T.talkPool(tr, fresh, "2026-12-14"), pool);
+  assert.equal(T.questionType("Tell me about the last time you went to a cafe."), "experience");
+  assert.equal(T.questionType("How has your neighborhood changed?"), "compare");
+  assert.equal(T.questionType("Describe your house."), "describe");
+  assert.equal(T.talkedToday({ stats: {} }, "2026-12-14"), false);
+});
+
+test("생존 표현: 6묶음 36개, 모두 영어와 뜻이 있음", () => {
+  const sv = readJson("content/packs/survival.json");
+  const groups = sv.groups || sv;
+  assert.equal(groups.length, 6);
+  const all = groups.flatMap(g => g.items);
+  assert.equal(all.length, 36);
+  assert.ok(all.every(x => (x.en || x[0]) && (x.ko || x[1])));
+  assert.equal(new Set(all.map(x => (x.en || x[0]).toLowerCase())).size, 36, "겹침 없음");
+});

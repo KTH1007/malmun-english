@@ -2,6 +2,7 @@
 // 모르겠어요 버튼, 배치 시험 운 막기, 모의고사 사전 설문과 난이도, 이번 주 기록, 목표 바꿔도 지난 연속 유지,
 // 다시 푼 퀴즈 경험치, 같은 단계 보호권 한 번만
 import { makeWorld, helpers, sleep, ROOT } from "./harness.mjs";
+import { solveDrill } from "./quizbot.mjs";
 import assert from "node:assert/strict";
 const world = await makeWorld({ say: () => "hello" });
 const { w } = world;
@@ -98,33 +99,19 @@ const xp0 = G.todayXp(app.store.state, t);
 await H.go("unit/" + u0); await sleep(30);
 // 과를 열 때 나오는 복습은 이 확인과 따로라 미룬다
 if (H.$(".auto-review")) { await H.click(".auto-review .btn.ghost", "나중에"); await sleep(20); }
-if (!H.$(".quiz")) { const st = H.$$(".stepper .st").find(b => /퀴즈/.test(b.textContent)); await H.click(st); await sleep(20); }
-const answerAll = async () => {
-  for (let k = 0; k < 8; k++) {
-    const q = app.view.querySelector(".quiz").__q;
-    if (q.kind === "build") {
-      const words = q.answer.split(" ");
-      const used = new Set();
-      for (const wd of words) { const btn = [...app.view.querySelectorAll(".chips.bank .chip")].find((b, i) => !used.has(i) && !b.disabled && b.textContent === wd); used.add([...app.view.querySelectorAll(".chips.bank .chip")].indexOf(btn)); await H.click(btn); }
-      await H.click(".quiz-body .btn.primary");
-    } else {
-      const btn = [...app.view.querySelectorAll(".choice")].find(b => b.dataset.v === q.answer);
-      await H.click(btn);
-    }
-    await sleep(3); await H.click(".feedback .btn"); await sleep(3);
-  }
-};
+if (!H.$(".drill")) { const st = H.$$(".stepper .st").find(b => /말하기 시험/.test(b.textContent)); await H.click(st); await sleep(20); }
+const answerAll = async () => { await solveDrill(H, {}); };
 await answerAll(); await sleep(10); await H.closeCelebrations();
 const xp1 = G.todayXp(app.store.state, t);
 assert.equal(xp1 - xp0, 8 * G.XP.quizPerQ, "처음 통과는 문제당 5");
 await H.click(".result .btn.primary"); await sleep(20); await H.closeCelebrations();
 await H.go("home"); await H.go("unit/" + u0); await sleep(20);
 if (H.$(".auto-review")) { await H.click(".auto-review .btn.ghost", "나중에"); await sleep(20); }
-const qBtn = H.$$(".stepper .st").find(b => /퀴즈/.test(b.textContent)); await H.click(qBtn); await sleep(20);
+const qBtn = H.$$(".stepper .st").find(b => /말하기 시험/.test(b.textContent)); await H.click(qBtn); await sleep(20);
 const xp2 = G.todayXp(app.store.state, t);
 await answerAll(); await sleep(10); await H.closeCelebrations();
 assert.equal(G.todayXp(app.store.state, t) - xp2, 8, "다시 풀면 문제당 1");
-log(`퀴즈 처음 통과 +${xp1 - xp0} XP, 다시 풀기 +8 XP`);
+log(`말하기 시험 처음 통과 +${xp1 - xp0} XP, 다시 풀기 +8 XP`);
 
 // 6. 같은 단계를 다른 코스에서 끝내도 보호권은 한 번
 app.store.update(s => { s.freezes = 0; s.freezeLog = {}; });

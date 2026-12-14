@@ -32,7 +32,7 @@ await H.click(".bigchoice", "처음부터"); await sleep(60);
 
 // 3. 아무것도 안 배운 사람에게 복습 끝이라고 하지 않는다
 await H.go("home"); await sleep(30);
-assert.match(H.text(H.$(".qcard")), /아직 복습할 게 없어요/);
+assert.match(H.text(H.$(".qcard[href=\"#review\"]")), /아직 복습할 게 없어요/);
 ok("새 사용자 홈 복습 칸: 아직 복습할 게 없어요");
 
 // 4. 상단 아이콘을 누르면 뜻을 알려 준다

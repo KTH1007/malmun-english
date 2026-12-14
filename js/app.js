@@ -18,6 +18,8 @@ import { homeView, checkpointView } from "./ui/views/home.js";
 import { unitView } from "./ui/views/unit.js";
 import { practiceView, reviewView, listenView, roleplayListView, roleplayView, k2eView, dailyView } from "./ui/views/practice.js";
 import { mockView } from "./ui/views/mock.js";
+import { talkView } from "./ui/views/talk.js";
+import { survivalView } from "./ui/views/survival.js";
 import { profileView, recordingsView } from "./ui/views/personal.js";
 import { meView } from "./ui/views/me.js";
 import { micCheckView } from "./ui/views/miccheck.js";
@@ -39,6 +41,9 @@ const ROUTES = [
   [/^roleplay\/([\w-]+)$/, roleplayView, "practice", "roleplay", "롤플레이 목록"],
   [/^mock$/, mockView, "practice", "practice", "연습"],
   [/^k2e$/, k2eView, "practice", "practice", "연습"],
+  [/^talk$/, talkView, "learn", "home", "학습 지도"],
+  [/^survival$/, survivalView, "practice", "practice", "연습"],
+  [/^survival\/([\w-]+)$/, survivalView, "practice", "survival", "생존 표현"],
   [/^daily$/, dailyView, "practice", "practice", "연습"],
   [/^profile$/, profileView, "practice", "practice", "연습"],
   [/^recordings$/, recordingsView, "practice", "practice", "연습"],
@@ -122,8 +127,8 @@ export class App {
       this.index = idx;
       this.track = await this.content.track(currentTrack(this.store.state));
       this.store.update(s => { fillMeanings(s, this.track.allWords); });
-      const [roleplays, mock, daily, glossary] = await Promise.all(["roleplays", "mock", "daily", "glossary"].map(n => this.content.extra(n)));
-      this.extras = { roleplays, mock, daily };
+      const [roleplays, mock, daily, glossary, survival] = await Promise.all(["roleplays", "mock", "daily", "glossary", "survival"].map(n => this.content.extra(n)));
+      this.extras = { roleplays, mock, daily, survival };
       this.glossaryBase = glossary || {};
       await this.buildGlossary();
     } catch (e) {

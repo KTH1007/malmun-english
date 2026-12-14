@@ -63,8 +63,10 @@ await sleep(30); await H.closeCelebrations();
 assert.ok(app.store.state.units[uid].steps.patterns);
 log("핵심 문장 4개: 틀리면 놓친 단어 표시, 맞으면 통과 점수");
 // 3. 쉐도잉: 자막 끄기 토글, 한 줄씩
+assert.ok(H.$(".dialog .en.blur"), "처음엔 영어 자막을 가린다 (소리 먼저)");
+assert.ok(!H.$(".dialog .ko"), "처음엔 한국어 뜻도 가린다");
 await H.click(".toggle", "영어 자막");
-assert.ok(H.$(".dialog .en.blur"), "영어 자막 가리기");
+assert.ok(!H.$(".dialog .en.blur"), "자막 켜기");
 await H.click(".toggle", "영어 자막");
 for (let i = 0; i < u.dialog.length; i++) {
   target = u.dialog[i][1]; await H.click(".shadow-focus .mic"); await sleep(30);
@@ -86,13 +88,15 @@ assert.ok(H.$$(".chat-log .bubble").length === 0 || true);
 assert.ok(app.store.state.units[uid].steps.role);
 log("역할극: 상대 대사 듣고 내 차례마다 말하기 통과");
 // 5. 퀴즈
-import { solveQuiz } from "./quizbot.mjs";
-const qres = await solveQuiz(H, { wrongFirst: 1 });
+import { solveDrill } from "./quizbot.mjs";
+assert.ok(H.$(".drill .sc-line.hidden-text"), "말하기 시험: 글자 없이 시작");
+assert.ok(H.$(".drill .sc-ko[hidden]") && H.byText(".drill .btn", "뜻 보기"), "말하기 시험: 뜻은 버튼으로");
+const qres = await solveDrill(H, { say: t => { target = t; }, wrongFirst: 1 });
 assert.match(H.text(H.$(".result")), /7\/8|통과/);
 assert.ok(H.$(".result .stars"), "별 표시");
 await H.click(".btn", "다음 단계"); await sleep(30); await H.closeCelebrations();
 assert.ok(app.store.state.units[uid].steps.quiz);
-log("퀴즈 8문제(뜻 고르기, 듣고 고르기, 빈칸, 문장 만들기): 1개 틀리고 통과, 별");
+log("말하기 시험 8문제(듣고 그대로 말하기): 1개 틀리고 통과, 별");
 // 6. 내 답변
 const inputs = H.$$(".fields input");
 assert.ok(inputs.length >= 1, "빈칸 입력");

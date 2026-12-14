@@ -1,0 +1,192 @@
+{
+ "id": "survival",
+ "title": "해외에서 바로 쓰는 생존 표현",
+ "groups": [
+  {
+   "id": "ask",
+   "title": "못 알아들었을 때",
+   "icon": "help",
+   "items": [
+    {
+     "en": "Sorry?",
+     "ko": "네? 뭐라고요?"
+    },
+    {
+     "en": "Could you say that again?",
+     "ko": "다시 말해 줄 수 있어요?"
+    },
+    {
+     "en": "Could you speak more slowly, please?",
+     "ko": "조금 천천히 말해 줄래요?"
+    },
+    {
+     "en": "What does that mean?",
+     "ko": "그게 무슨 뜻이에요?"
+    },
+    {
+     "en": "How do you spell that?",
+     "ko": "철자가 어떻게 돼요?"
+    },
+    {
+     "en": "I didn't catch that.",
+     "ko": "잘 못 들었어요."
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "title": "내가 이해한 게 맞는지 확인",
+   "icon": "check",
+   "items": [
+    {
+     "en": "Do you mean this one?",
+     "ko": "이거 말하는 거예요?"
+    },
+    {
+     "en": "So, you mean tomorrow?",
+     "ko": "그러니까 내일이라는 거죠?"
+    },
+    {
+     "en": "Is that right?",
+     "ko": "맞아요?"
+    },
+    {
+     "en": "Let me check.",
+     "ko": "확인해 볼게요."
+    },
+    {
+     "en": "Can you write it down?",
+     "ko": "적어 줄 수 있어요?"
+    },
+    {
+     "en": "Can you show me on the map?",
+     "ko": "지도에서 보여 줄 수 있어요?"
+    }
+   ]
+  },
+  {
+   "id": "think",
+   "title": "생각할 시간 벌기",
+   "icon": "clock",
+   "items": [
+    {
+     "en": "Let me think.",
+     "ko": "생각 좀 해 볼게요."
+    },
+    {
+     "en": "Well, let me see.",
+     "ko": "음, 그러니까요."
+    },
+    {
+     "en": "That's a good question.",
+     "ko": "좋은 질문이에요."
+    },
+    {
+     "en": "How can I say this?",
+     "ko": "이걸 어떻게 말하지?"
+    },
+    {
+     "en": "I'm not sure, but I think so.",
+     "ko": "잘은 모르겠지만 그런 것 같아요."
+    },
+    {
+     "en": "It's hard to explain.",
+     "ko": "설명하기 어렵네요."
+    }
+   ]
+  },
+  {
+   "id": "react",
+   "title": "맞장구 치기",
+   "icon": "chat",
+   "items": [
+    {
+     "en": "Really?",
+     "ko": "정말요?"
+    },
+    {
+     "en": "I see.",
+     "ko": "그렇군요."
+    },
+    {
+     "en": "That's great.",
+     "ko": "잘됐네요."
+    },
+    {
+     "en": "Oh, that's too bad.",
+     "ko": "아, 안됐네요."
+    },
+    {
+     "en": "Me too.",
+     "ko": "저도요."
+    },
+    {
+     "en": "That makes sense.",
+     "ko": "그럴 만하네요."
+    }
+   ]
+  },
+  {
+   "id": "limit",
+   "title": "영어가 서툴다고 말하기",
+   "icon": "translate",
+   "items": [
+    {
+     "en": "My English is not very good.",
+     "ko": "제가 영어를 잘 못해요."
+    },
+    {
+     "en": "I'm still learning English.",
+     "ko": "아직 영어를 배우는 중이에요."
+    },
+    {
+     "en": "Can you use easy words?",
+     "ko": "쉬운 말로 해 줄래요?"
+    },
+    {
+     "en": "I know the word in Korean, but not in English.",
+     "ko": "한국어로는 아는데 영어로는 모르겠어요."
+    },
+    {
+     "en": "Is there someone who speaks Korean?",
+     "ko": "한국어 하는 분 있어요?"
+    },
+    {
+     "en": "Thank you for your patience.",
+     "ko": "기다려 줘서 고마워요."
+    }
+   ]
+  },
+  {
+   "id": "help",
+   "title": "도움 요청하기",
+   "icon": "user",
+   "items": [
+    {
+     "en": "Excuse me, can you help me?",
+     "ko": "실례지만 좀 도와줄 수 있어요?"
+    },
+    {
+     "en": "I'm lost.",
+     "ko": "길을 잃었어요."
+    },
+    {
+     "en": "Where is the restroom?",
+     "ko": "화장실이 어디예요?"
+    },
+    {
+     "en": "I need a doctor.",
+     "ko": "의사가 필요해요."
+    },
+    {
+     "en": "I lost my phone.",
+     "ko": "휴대폰을 잃어버렸어요."
+    },
+    {
+     "en": "Please call the police.",
+     "ko": "경찰을 불러 주세요."
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 // 시나리오 3: 연습 탭 전체 (듣기, 롤플레이, 한국어 -> 영어, 오늘의 표현, 나만의 답변, 내 녹음, 모의고사 + 채점),
 // 단어 팝업, 나 탭 (설정, 알림, 설치 안내, 백업 코드, 초기화)
 import { makeWorld, helpers, sleep, ROOT } from "./harness.mjs";
+import { solveDrill } from "./quizbot.mjs";
 import assert from "node:assert/strict";
 import * as fs from "node:fs"; globalThis.__fs = fs;
 let target = "";
@@ -17,9 +18,41 @@ await H.click(".btn", "시작하기"); await H.click(H.$$(".target")[2]); await 
 // 연습 탭
 await H.go("practice");
 const cards = H.$$(".pcard").map(c => H.text(c.querySelector("b")));
-assert.deepEqual(cards.slice(0, 7), ["복습 시험", "듣기 훈련", "상황 롤플레이", "오픽 모의고사", "한국어 -> 영어", "나만의 답변", "내 녹음 비교"]);
-assert.equal(cards.length, 8);
-log("연습 탭 카드 8개");
+assert.deepEqual(cards.slice(0, 9), ["복습", "생존 표현", "혼자 말하기", "듣기 훈련", "상황 롤플레이", "오픽 모의고사", "한국어 -> 영어", "나만의 답변", "내 녹음 비교"]);
+assert.equal(cards.length, 10);
+log("연습 탭 카드 10개");
+
+// 생존 표현: 묶음 6개, 듣고 말하기, 뜻은 버튼으로
+await H.go("survival");
+assert.equal(H.$$(".survival .list-item").length, 6, "묶음 6개");
+await H.click(H.$$(".survival .list-item")[0]); await sleep(20);
+assert.ok(H.$(".drill .sc-line.hidden-text"), "생존 표현: 글자 없이 소리 먼저");
+const koBox = H.$(".drill .sc-ko");
+assert.ok(koBox.hidden, "뜻은 숨김");
+await H.click(".drill .sc-show-ko"); assert.ok(!koBox.hidden, "뜻 보기 누르면 보임");
+await H.click(".drill .sc-show-en"); assert.ok(!H.$(".drill .sc-line.hidden-text"), "영어 보기 누르면 보임");
+const sv = await solveDrill(H, { wrongFirst: 1 });
+assert.match(H.text(H.$("#view")), /5\/6 통과/);
+assert.ok(Object.values(app.store.state.srs).some(x => x.src === "survival"), "못 한 생존 표현은 복습으로");
+await H.go("survival/mix");
+assert.equal(H.text(H.$(".drill .quiz-top")).includes("/10"), true, "섞어서 10개");
+log(`생존 표현: 묶음 6개, 소리 먼저, 영어 보기와 뜻 보기 버튼, ${sv.n}개 풀고 1개 복습행, 섞어서 10개`);
+
+// 혼자 말하기: 질문 소리, 목표 시간과 문장 수, 힌트 3단계, 결과
+await H.go("talk"); await sleep(20);
+assert.match(H.text(H.$(".talk")), /30초, 2문장/);
+assert.ok(H.$(".talk .q-text[hidden]"), "질문 글자는 숨김");
+await H.click(".talk-show-q"); assert.ok(!H.$(".talk .q-text[hidden]"), "질문 글자 보기");
+for (let k = 1; k <= 3; k++) await H.click(".talk .btn", k === 1 ? "막히면 힌트" : "힌트 더 보기");
+assert.equal(H.$$(".talk-hints .tip-card").length, 3, "힌트 3단계");
+await H.click(".talk-done"); assert.ok(H.$(".talk-done"), "빈 답이면 끝내지 않음");
+H.type(H.$(".talk .answer-box"), "My name is Jisu. I live in Seoul with my family. I like coffee because it makes me happy.");
+await H.click(".talk-done"); await sleep(20);
+assert.match(H.text(H.$("#view")), /3문장/);
+assert.ok(app.store.state.stats.talks === 1 && app.store.state.stats.talkLast, "혼자 말하기 기록");
+await H.go("home");
+assert.match(H.text(H.$(".talk-card")), /완료/);
+log("혼자 말하기: 질문 글자 숨김, 목표 30초 2문장, 힌트 3단계, 결과와 홈 완료 표시");
 
 // 듣기 훈련
 await H.go("listen");

@@ -85,7 +85,7 @@ const BASE_BADGES = [
   { id: "streak-3", title: "3일 연속", desc: "3일 연속 목표 달성", test: (s, c) => streak(s, c.today) >= 3 },
   { id: "streak-7", title: "일주일 연속", desc: "7일 연속 목표 달성", test: (s, c) => streak(s, c.today) >= 7 },
   { id: "streak-30", title: "한 달 연속", desc: "30일 연속 목표 달성", test: (s, c) => streak(s, c.today) >= 30 },
-  { id: "perfect", title: "만점", desc: "퀴즈 만점", test: (s) => s.stats.perfect >= 1 },
+  { id: "perfect", title: "만점", desc: "말하기 시험 만점", test: (s) => s.stats.perfect >= 1 },
   { id: "scripts-5", title: "내 답변 5개", desc: "내 답변을 5개 만들었어요", test: (s) => Object.keys(s.scripts).length >= 5 },
   { id: "xp-1000", title: "1000 경험치", desc: "누적 1000 경험치", test: (s) => totalXp(s) >= 1000 },
   { id: "talk-10", title: "수다쟁이", desc: "AI와 10번 주고받기", test: (s) => s.stats.talk >= 10 },

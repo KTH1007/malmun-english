@@ -1,5 +1,5 @@
 {
- "contentVersion": "2026.12.14-1",
+ "contentVersion": "2026.12.15-1",
  "tracks": [
   {
    "id": "opic-im1",
@@ -46,7 +46,8 @@
   "roleplays": "packs/roleplays.json",
   "mock": "packs/opic-mock.json",
   "daily": "packs/daily-expressions.json",
-  "glossary": "glossary.json"
+  "glossary": "glossary.json",
+  "survival": "packs/survival.json"
  },
  "defaultTrack": "opic-im3"
 }

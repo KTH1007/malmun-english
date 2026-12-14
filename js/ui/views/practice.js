@@ -1,9 +1,9 @@
 // 연습 탭: 복습 시험, 듣기 훈련, 상황 롤플레이, 한국어 -> 영어, 오늘의 표현
 import { h, icon, clear, toast, mascot, bar, celebrate } from "../dom.js";
 import { speakCheck, speakButtons } from "../speak.js";
-import { quizRunner } from "../quiz.js";
+import { speakDrill } from "../drill.js";
 import { aiChat } from "../chat.js";
-import { reviewQuiz, shuffle, rng } from "../../core/quiz.js";
+import { reviewDrill, reviewQuiz, shuffle, rng } from "../../core/quiz.js";
 import { dueItems, counts } from "../../core/srs.js";
 import { XP } from "../../core/game.js";
 import * as P from "../../core/progress.js";
@@ -22,7 +22,9 @@ export function practiceView(app) {
     h("h1", { class: "page-title" }, "연습"),
     h("p", { class: "muted" }, "코스와 별개로 언제든 할 수 있어요."),
     h("div", { class: "pgrid" },
-      card("#review", "repeat", "복습 시험", c.due ? `오늘 ${c.due}개 기다려요` : `외운 것 ${c.mastered}개`, "t1", c.due ? h("span", { class: "dot-badge" }, c.due) : null),
+      card("#review", "repeat", "복습", c.due ? `오늘 ${c.due}개 기다려요` : `외운 것 ${c.mastered}개`, "t1", c.due ? h("span", { class: "dot-badge" }, c.due) : null),
+      card("#survival", "help", "생존 표현", "되묻기, 천천히 말해 달라기 등 36개", "t3"),
+      card("#talk", "mic", "혼자 말하기", "질문 듣고 1~2분 이어 말하기", "t4"),
       card("#listen", "headphones", "듣기 훈련", "원어민 속도로 듣고 뜻 맞히기", "t2"),
       card("#roleplay", "chat", "상황 롤플레이", `카페, 식당, 길 묻기 등 ${app.extras.roleplays.items.length}가지`, "t3"),
       card("#mock", "clock", "오픽 모의고사", lastMock ? `지난 예상 등급 ${lastMock.grade}` : "15문항 실전처럼", "t4"),
@@ -43,13 +45,11 @@ export function reviewView(app) {
       h("a", { class: "btn primary", href: "#home" }, "수업하러 가기")));
     return wrap;
   }
-  wrap.append(h("h1", { class: "page-title" }, "복습 시험"), h("p", { class: "muted" }, `틀린 것 ${items.length}개만 다시 풀어요. 맞히면 다음 복습 날이 점점 멀어져요.`),
-    quizRunner(app, reviewQuiz(items, app.track.allWords, Date.now()), { review: true, src: "review", onEach: ok => { if (ok) app.award(XP.review); }, onFinish: ({ correct, total, wrong }) => {
+  wrap.append(h("h1", { class: "page-title" }, "복습"), h("p", { class: "muted" }, `전에 못 한 ${items.length}개를 다시 듣고 말해요. 통과하면 다음 복습 날이 점점 멀어져요.`),
+    speakDrill(app, reviewDrill(items), { review: true, src: "review", onEach: ok => { if (ok) app.award(XP.review); }, onFinish: ({ correct, total, wrong }) => {
       app.bump("reviews");
-      const sentences = wrong.filter(q => q.speak);
-      return h("div", { class: "card center" }, mascot(correct === total ? "wow" : "happy", 84), h("h2", null, `${correct}/${total} 맞혔어요`),
-        h("p", { class: "muted" }, wrong.length ? "틀린 건 내일 다시 나와요." : "다 맞혔어요. 다음 복습은 며칠 뒤예요."),
-        sentences.length ? h("div", { class: "stack" }, h("p", { class: "small muted" }, "틀린 문장은 소리 내어 한 번 더"), sentences.map(q => speakCheck(app, { en: q.item.en, ko: q.item.ko, src: "review", compact: true }))) : null,
+      return h("div", { class: "card center" }, mascot(correct === total ? "wow" : "happy", 84), h("h2", null, `${correct}/${total} 통과`),
+        h("p", { class: "muted" }, wrong.length ? "못 한 건 내일 다시 나와요." : "다 말했어요. 다음 복습은 며칠 뒤예요."),
         h("a", { class: "btn primary", href: "#practice" }, "연습으로"));
     } }));
   return wrap;

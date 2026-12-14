@@ -132,3 +132,19 @@ export function placementResult(qs, results) {
   while (per[n] === 2) n++;
   return n;
 }
+
+// 말하기 시험 8문제: 이 과 단어 3개 + 핵심 문장과 내 대사 5개. 모두 듣고 그대로 말하기.
+export function speakQuiz(unit, seed) {
+  const r = rng(seed);
+  const ws = shuffle(unit.words, r).slice(0, 3).map(([en, ko]) => ({ en, ko, type: "word" }));
+  const ps = unit.patterns.map(p => ({ en: p.en, ko: p.ko, type: "sentence" }));
+  const bs = unit.dialog.filter(l => l[0] === "B" && l[1].split(" ").length <= 12).map(l => ({ en: l[1], ko: l[2], type: "sentence" }));
+  const seen = new Set();
+  const sents = shuffle([...ps, ...bs], r).filter(x => { const k = x.en.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+  return [...ws, ...sents.slice(0, 8 - ws.length)];
+}
+
+// 복습 큐 항목을 듣고 말하기 문제로
+export function reviewDrill(items) {
+  return items.filter(it => it.en).map(it => ({ en: it.en, ko: it.ko || "", type: it.type, srsKey: it.key }));
+}

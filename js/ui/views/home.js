@@ -7,6 +7,7 @@ import { dailyExpression } from "../../core/opic.js";
 import { checkpointQuiz } from "../../core/quiz.js";
 import { quizRunner } from "../quiz.js";
 import { XP } from "../../core/game.js";
+import { talkGoal, talkedToday } from "../../core/talk.js";
 
 const STAGE_TONES = ["t1", "t2", "t3", "t4", "t5", "t6"];
 
@@ -32,7 +33,9 @@ export function homeView(app) {
       h("div", { class: "goal" }, ring(xp, goal, 64, 8, "goal-ring"), h("div", { class: "goal-num" }, h("b", null, xp), h("span", null, `/${goal}`))),
       h("span", { class: "small muted" }, G.goalMet(s, t) ? "오늘 목표 완료" : "오늘 목표 XP")));
 
+  const g = talkGoal(tr, s), talked = talkedToday(s, t);
   const quick = h("div", { class: "quick" },
+    h("a", { class: `qcard wide talk-card ${talked ? "" : "hot"}`, href: "#talk" }, icon("mic"), h("b", null, talked ? "오늘 혼자 말하기 완료" : "오늘의 혼자 말하기"), h("span", null, `질문 듣고 ${g.secs}초, ${g.sentences}문장 이어 말하기`)),
     h("a", { class: `qcard ${due ? "hot" : ""}`, href: "#review" }, icon("repeat"), h("b", null, due ? `복습 ${due}개` : "복습"), h("span", null, due ? "틀린 것만 다시" : (Object.keys(s.srs).length ? "오늘 복습 끝" : "아직 복습할 게 없어요"))),
     h("a", { class: "qcard daily", href: "#daily" }, icon("sparkle"), h("b", null, d.en), h("span", null, "오늘의 표현")));
 

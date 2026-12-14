@@ -753,3 +753,61 @@ button.stat:active { opacity: .6; }
 details.fold { margin: 12px 0 4px; }
 details.fold summary { padding: 10px 2px; font-size: .95rem; }
 details.fold .note-box { margin-top: 6px; }
+
+/* =====================================================================
+   간격 규칙 하나로 (375, 390, 430 너비에서 확인)
+   - 나란한 버튼 사이: 8px, 줄이 바뀌어도 위아래 8px
+   - 위아래로 쌓인 버튼 사이: 10px, 카드 가운데 버튼은 모두 같은 너비
+   - 카드 안 내용 다음에 오는 버튼: 14px
+   - 한국어는 낱말 중간에서 줄을 바꾸지 않는다
+   ===================================================================== */
+body { word-break: keep-all; overflow-wrap: break-word; }
+.gap, .row.gap { gap: 8px; }
+.row.wrap { row-gap: 8px; }
+.row.two { gap: 8px; }
+.row.two > .btn { min-width: 0; padding: 0 12px; }
+.sc-actions, .sc-reveals, .sc-type { gap: 8px; }
+.card.center { gap: 10px; }
+.card.center > .btn { width: 100%; max-width: 340px; min-width: 0; }
+.card.center > .btn + .btn { margin-top: 0; }
+.stack > .btn + .btn { margin-top: 10px; }
+.card > .btn.wide { margin-top: 14px; }
+.card > .btn.wide:first-child { margin-top: 0; }
+.quick { gap: 10px; }
+.qcard.wide { grid-column: span 2; }
+.qcard.talk-card.hot { border-color: var(--brand); }
+
+/* 단계 표시: 6칸이 한 줄에 다 보이게 */
+.stepper { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 2px; overflow: visible; }
+.stepper .st { min-width: 0; }
+.stepper .st-label { white-space: normal; text-align: center; line-height: 1.25; font-size: .72rem; }
+
+/* 질문 문장과 듣기 버튼: 너비와 상관없이 버튼은 항상 문장 아래 */
+.q-en { flex-direction: column; align-items: flex-start; gap: 8px; }
+.q-en .q-text { flex: none; }
+
+/* 말하기 체크 머리: 문장(숨김 가능)과 듣기 버튼 */
+.sc-head { display: flex; align-items: flex-start; gap: 8px; }
+.speak-check.no-line .sc-head { display: none; }
+.sc-reveals:empty { display: none; }
+
+/* 듣고 말하기 문제 */
+.drill > * + * { margin-top: 12px; }
+.drill-card .q-type { margin: 0 0 6px; }
+.drill-actions { display: grid; gap: 10px; }
+.drill-status:empty { display: none; }
+.drill-status.good { color: var(--mint); font-weight: 700; }
+.drill-status.bad { color: var(--coral); }
+.flash-show-ko { margin-left: 0; }
+.ko-peek { display: block; margin-top: 4px; padding: 2px 0; border: 0; background: none; color: var(--muted); font: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.ko-peek[aria-expanded="true"] { text-decoration: none; }
+details.tip-fold { margin-top: 10px; }
+details.tip-fold summary { color: var(--muted); font-size: .9rem; padding: 4px 0; }
+
+/* 혼자 말하기 */
+.talk-meter { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.talk .card .talk-meter { justify-content: flex-start; margin-bottom: 8px; }
+.talk .card > .btn.mic { margin: 12px 0; }
+.talk .answer-box { width: 100%; }
+.talk-hints:empty { display: none; }
+.pill.on { background: var(--mint-soft); color: var(--mint); }

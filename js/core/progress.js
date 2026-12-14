@@ -6,7 +6,7 @@ export const STEPS = [
   { key: "patterns", label: "핵심 문장" },
   { key: "shadow", label: "따라 말하기" },
   { key: "role", label: "역할극" },
-  { key: "quiz", label: "퀴즈" },
+  { key: "quiz", label: "말하기 시험" },
   { key: "answer", label: "내 답변" }
 ];
 export const OPTIONAL_STEPS = [{ key: "ai", label: "AI 대화" }];

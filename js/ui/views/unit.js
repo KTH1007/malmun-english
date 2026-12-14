@@ -1,12 +1,13 @@
-// 한 과 화면: 단어 -> 핵심 문장 -> 따라 말하기 -> 역할극 -> 퀴즈 -> 내 답변 (+ AI 대화)
+// 한 과 화면: 단어 -> 핵심 문장 -> 따라 말하기 -> 역할극 -> 말하기 시험 -> 내 답변 (+ AI 대화)
+// 모든 단계가 영어 소리를 먼저 들려주고, 한국어 뜻은 버튼을 눌러야 보인다. 학습자는 듣고 직접 말한다.
 import { h, icon, clear, toast, celebrate, mascot, bar } from "../dom.js";
 import { speakCheck, speakButtons } from "../speak.js";
-import { quizRunner } from "../quiz.js";
+import { speakDrill } from "../drill.js";
 import { aiChat } from "../chat.js";
 import * as P from "../../core/progress.js";
 import * as G from "../../core/game.js";
 import { XP, starsFor } from "../../core/game.js";
-import { unitQuiz, reviewQuiz } from "../../core/quiz.js";
+import { speakQuiz, reviewDrill } from "../../core/quiz.js";
 import { addMiss, autoReview } from "../../core/srs.js";
 import { parseTemplate, fillTemplate } from "../../core/opic.js";
 import { compare, PASS } from "../../core/match.js";
@@ -23,7 +24,7 @@ export function unitView(app, unitId, stepArg) {
   const firstOpen = () => { const s = app.store.state; return (steps.find(st => st.key !== "ai" && !(s.units[unitId] && s.units[unitId].steps[st.key])) || steps[0]).key; };
   let cur = firstOpen();
   const body = h("div", { class: "step-body" });
-  const stepper = h("nav", { class: "stepper", "aria-label": "단계" });
+  const stepper = h("nav", { class: "stepper", "aria-label": "단계", style: `--n:${steps.length}` });
 
   const paintStepper = () => {
     const s = app.store.state, rec = s.units[unitId] || { steps: {} };
@@ -119,6 +120,8 @@ function wordsStep(app, u, done, unitId) {
     clear(wrap);
     if (i >= u.words.length) { done(); return; }
     const [en, ko] = u.words[i];
+    const koBox = h("div", { class: "flash-ko", hidden: true }, ko);
+    const koBtn = h("button", { class: "btn ghost sm flash-show-ko", onclick: e => { koBox.hidden = !koBox.hidden; e.currentTarget.lastChild.textContent = koBox.hidden ? "뜻 보기" : "뜻 숨기기"; } }, icon("eye", "ic sm"), h("span", null, "뜻 보기"));
     const next = known => {
       if (!known) app.store.update(s => addMiss(s, { type: "word", en, ko, src: unitId }, app.today()));
       i++; show();
@@ -126,8 +129,8 @@ function wordsStep(app, u, done, unitId) {
     wrap.append(bar(i, u.words.length, "mini"),
       h("div", { class: "flash card pop" },
         h("span", { class: "small muted" }, `단어 ${i + 1}/${u.words.length}`),
-        h("div", { class: "flash-en" }, en), h("div", { class: "flash-ko" }, ko),
-        h("div", { class: "row center gap" }, speakButtons(app, en))),
+        h("div", { class: "flash-en" }, en), koBox,
+        h("div", { class: "row center gap" }, speakButtons(app, en), koBtn)),
       speakCheck(app, { en, ko, src: unitId, compact: true, record: false, hideLine: true }),
       h("div", { class: "row gap two" },
         h("button", { class: "btn ghost", onclick: () => next(false) }, "헷갈려요"),
@@ -135,7 +138,7 @@ function wordsStep(app, u, done, unitId) {
     const mine = i; setTimeout(() => { if (i === mine && wrap.isConnected) app.say(en); }, 200);
   };
   show();
-  return h("div", { class: "step" }, h("p", { class: "step-hint" }, "듣고 따라 말해 보세요. 헷갈리는 단어는 복습에 들어가요."), wrap);
+  return h("div", { class: "step" }, h("p", { class: "step-hint" }, "소리를 듣고 따라 말해요. 뜻이 궁금하면 뜻 보기를 누르세요."), wrap);
 }
 
 // 2. 핵심 문장: 듣고 따라 말하고 점수 확인
@@ -150,18 +153,18 @@ function patternsStep(app, u, done, unitId) {
     wrap.append(bar(i, u.patterns.length, "mini"),
       h("div", { class: "card" },
         h("span", { class: "small muted" }, `문장 ${i + 1}/${u.patterns.length}`),
-        speakCheck(app, { en: p.en, ko: p.ko, src: unitId, onResult: () => { tried = true; } }),
-        p.tip ? h("div", { class: "tip" }, icon("sparkle", "ic xs"), p.tip) : null),
+        speakCheck(app, { en: p.en, ko: p.ko, src: unitId, showText: false, onResult: () => { tried = true; } }),
+        p.tip ? h("details", { class: "tip-fold" }, h("summary", null, "말하기 팁"), h("div", { class: "tip" }, icon("sparkle", "ic xs"), p.tip)) : null),
       nextBtn);
     const mine = i; setTimeout(() => { if (i === mine && wrap.isConnected) app.say(p.en); }, 250);
   };
   show();
-  return h("div", { class: "step" }, h("p", { class: "step-hint" }, "70점 이상이면 통과예요. 놓친 단어는 눌러서 다시 들어 보세요."), wrap);
+  return h("div", { class: "step" }, h("p", { class: "step-hint" }, "글자 없이 듣고 그대로 말해요. 막히면 영어 보기를 눌러도 돼요. 70점 이상이면 통과예요."), wrap);
 }
 
 // 3. 따라 말하기(쉐도잉): 대화를 한 줄씩 듣고 바로 따라 한다
 function shadowStep(app, u, done, unitId) {
-  let showEn = true, showKo = true, i = 0, playing = false;
+  let showEn = false, showKo = false, i = 0, playing = false;
   const list = h("div", { class: "dialog" });
   const focus = h("div", { class: "shadow-focus" });
   const toggles = h("div", { class: "row gap-s wrap" },
@@ -183,14 +186,14 @@ function shadowStep(app, u, done, unitId) {
     const l = u.dialog[i];
     clear(focus).append(
       h("div", { class: "small muted" }, `${i + 1}/${u.dialog.length}줄  듣고 바로 따라 말해요`),
-      speakCheck(app, { en: l[1], ko: showKo ? l[2] : "", src: unitId, showText: showEn }),
+      speakCheck(app, { en: l[1], ko: l[2], showKo, src: unitId, showText: showEn }),
       h("div", { class: "row gap two" },
         h("button", { class: "btn ghost", disabled: i === 0, onclick: () => { i--; paint(); app.say(u.dialog[i][1]); } }, "이전 줄"),
         i + 1 < u.dialog.length ? h("button", { class: "btn primary", onclick: () => { i++; paint(); app.say(u.dialog[i][1]); } }, "다음 줄") : h("button", { class: "btn primary", onclick: () => done() }, "쉐도잉 끝")));
     list.querySelector(".cur")?.scrollIntoView({ block: "nearest" });
   }
   paint();
-  return h("div", { class: "step" }, h("p", { class: "step-hint" }, "자막을 끄고 소리만 듣고 따라 하면 듣기 실력이 확 늘어요."), toggles, list, focus);
+  return h("div", { class: "step" }, h("p", { class: "step-hint" }, "소리만 듣고 바로 따라 말해요. 안 들리면 위에서 영어 자막이나 한국어 뜻을 켜세요."), toggles, list, focus);
 }
 
 // 4. 역할극: 나는 B. 상대 말을 듣고 한국어 뜻을 보며 영어로 말한다
@@ -202,7 +205,7 @@ function roleStep(app, u, done, unitId) {
     clear(act);
     while (i < u.dialog.length && u.dialog[i][0] === "A") {
       const l = u.dialog[i];
-      log.append(h("div", { class: "bubble ai" }, h("div", { class: "row gap-s top" }, h("div", { class: "grow" }, l[1]), h("button", { class: "icon-btn sm", "aria-label": "다시 듣기", onclick: () => app.say(l[1]) }, icon("speaker", "ic sm"))), h("div", { class: "ko small" }, l[2])));
+      log.append(h("div", { class: "bubble ai" }, h("div", { class: "row gap-s top" }, h("div", { class: "grow" }, l[1]), h("button", { class: "icon-btn sm", "aria-label": "다시 듣기", onclick: () => app.say(l[1]) }, icon("speaker", "ic sm"))), h("button", { class: "ko-peek small", "aria-expanded": "false", onclick: e => { const b = e.currentTarget; const open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(open)); b.textContent = open ? l[2] : "뜻 보기"; } }, "뜻 보기")));
       i++;
       app.say(l[1]);
     }
@@ -227,25 +230,26 @@ function roleStep(app, u, done, unitId) {
   return h("div", { class: "step" }, h("p", { class: "step-hint" }, "상대 말을 듣고, 한국어 뜻을 보며 영어로 대답해요. 막히면 힌트를 보세요."), log, act);
 }
 
-// 5. 퀴즈: 8문제, 6개 이상이면 통과
+// 5. 말하기 시험: 8문제를 듣고 그대로 말한다. 첫 시도로 6개 이상 통과하면 이 단계 통과
 function quizStep(app, u, done, unitId) {
   const wrap = h("div", { class: "step" });
   const start = () => {
-    clear(wrap).append(quizRunner(app, unitQuiz(u, app.track.allWords, Date.now(), { canListen: app.speaker.available() }), { src: unitId, onFinish: ({ correct, total }) => {
+    clear(wrap).append(h("p", { class: "step-hint" }, "소리만 듣고 그대로 말해요. 글자와 뜻은 버튼을 눌러야 보여요. 첫 시도로 6개 이상이면 통과예요."),
+      speakDrill(app, speakQuiz(u, Date.now()), { src: unitId, onFinish: ({ correct, total }) => {
       const pass = correct >= 6;
       const stars = starsFor(correct, total);
-      // 같은 퀴즈를 되풀이해서 경험치를 쌓지 않게: 최고 기록을 넘은 만큼만 정가, 나머지는 문제당 1
+      // 같은 시험을 되풀이해서 경험치를 쌓지 않게: 최고 기록을 넘은 만큼만 정가
       const again = !!(app.store.state.units[unitId] && app.store.state.units[unitId].steps.quiz);
       let gain = 0; app.store.update(s => { gain = G.bestScoreXp(s, "quiz:" + unitId, correct, XP.quizPerQ); });
-      app.award(gain, again ? "퀴즈 다시 풀기" : "퀴즈");
+      app.award(gain, again ? "말하기 시험 다시" : "말하기 시험");
       if (correct === total) app.bump("perfect");
       if (pass) app.store.update(s => { const r = P.unitRec(s, unitId); r.best = Math.max(r.best || 0, correct); r.stars = Math.max(r.stars || 0, stars); });
       return h("div", { class: "card center result" },
         mascot(pass ? "wow" : "sad", 90),
         h("h2", null, `${correct}/${total}`),
         pass ? h("div", { class: "stars big" }, [1, 2, 3].map(k => icon("star", `ic lg ${k <= stars ? "on" : ""}`))) : null,
-        h("p", { class: "muted" }, pass ? "통과! 틀린 건 복습에 넣어 뒀어요." : "6개 이상 맞히면 통과예요. 한 번 더 해 볼까요?"),
-        pass ? h("button", { class: "btn primary wide", onclick: () => done() }, "다음 단계") : h("button", { class: "btn primary wide", onclick: start }, "다시 풀기"));
+        h("p", { class: "muted" }, pass ? "통과! 못 한 문장은 복습에 넣어 뒀어요." : "6개 이상 말하면 통과예요. 한 번 더 해 볼까요?"),
+        pass ? h("button", { class: "btn primary wide", onclick: () => done() }, "다음 단계") : h("button", { class: "btn primary wide", onclick: start }, "다시 하기"));
     } }));
   };
   start();
@@ -307,14 +311,14 @@ function aiStep(app, u, done, unitId) {
 
 // 수업 안 자동 복습 카드: 복습 큐 문제를 그대로 풀고, 결과는 복습 시험과 같은 간격 규칙을 따른다.
 function autoReviewCard(app, items, { title, sub, skip = false, onDone }) {
-  const qs = reviewQuiz(items, app.track.allWords, Date.now());
+  const qs = reviewDrill(items);
   if (!qs.length) { setTimeout(onDone, 0); return h("div"); }
   return h("div", { class: "stack auto-review" },
     h("div", { class: "card" },
       h("div", { class: "row between" }, h("h2", null, title), skip ? h("button", { class: "btn ghost sm", onclick: () => onDone() }, "나중에") : null),
       h("p", { class: "muted small" }, sub)),
-    quizRunner(app, qs, { review: true, src: "auto-review", onEach: ok => { if (ok) app.award(XP.review); }, onFinish: ({ correct, total }) =>
+    speakDrill(app, qs, { review: true, src: "auto-review", onEach: ok => { if (ok) app.award(XP.review); }, onFinish: ({ correct, total }) =>
       h("div", { class: "card center" }, mascot(correct === total ? "wow" : "happy", 72), h("h2", null, `복습 ${correct}/${total}`),
-        h("p", { class: "muted" }, correct === total ? "다 맞혔어요." : "틀린 건 내일 다시 나와요."),
+        h("p", { class: "muted" }, correct === total ? "다 말했어요." : "못 한 건 내일 다시 나와요."),
         h("button", { class: "btn primary", onclick: () => onDone() }, "계속하기")) }));
 }

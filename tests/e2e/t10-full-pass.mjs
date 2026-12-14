@@ -104,6 +104,29 @@ async function answerQuiz(scope, how) {
   return good;
 }
 
+// 말하기 시험과 복습: 영어를 듣고 직접 말한다. 첫 시도가 점수.
+async function answerDrill(scope, how) {
+  const d = scope.querySelector(".drill"); const it = d.__d;
+  assert.ok(it && it.en, "말할 문장이 있음");
+  assert.ok(d.querySelector(".sc-line.hidden-text"), "정답 문장은 처음에 가려짐: " + it.en);
+  if (how === "idk") await H.click(d.querySelector(".drill-skip"));
+  else {
+    const box = d.querySelector(".sc-type");
+    if (box.hidden) await H.click([...d.querySelectorAll(".sc-actions .btn")].find(b => /타이핑/.test(b.textContent)));
+    H.type(d.querySelector(".sc-type input"), how === "right" ? it.en : "zzz banana");
+    box.dispatchEvent(new w.Event("submit", { cancelable: true, bubbles: true }));
+    await sleep(10);
+  }
+  const next = d.querySelector(".drill-next");
+  assert.ok(!next.disabled, "답하면 다음 버튼이 열림");
+  assert.ok(!d.querySelector(".sc-line.hidden-text"), "답한 뒤에는 정답 문장이 보임");
+  const good = how === "right";
+  if (!good) missed.push({ type: it.type, en: it.en, srsKey: it.srsKey });
+  await H.click(next); await sleep(5);
+  return good;
+}
+const inDrill = scope => scope.querySelector(".drill") && scope.querySelector(".drill .drill-next");
+
 // 1. 시작: 목표 고르기와 시작 방법
 const targetIdx = (M - 1) % 5;
 await H.click(".btn", "시작하기");
@@ -186,37 +209,37 @@ assert.ok(st().units[uid].steps.role, "역할극 완료");
 xpCheck("역할극 뒤");
 // 퀴즈: 실패하면 다시
 let attempt = 0, quizFull = 0;
-const quizAwards = () => awards.filter(([, why]) => /^퀴즈/.test(why)).map(([n]) => n);
+const quizAwards = () => awards.filter(([, why]) => /^말하기 시험/.test(why)).map(([n]) => n);
 while (attempt < 3) {
   attempt++;
   let idx = 0;
-  while (H.$(".quiz") && H.$(".quiz-body")) { await answerQuiz(H.$("#view"), quizChoice(attempt, idx++)); }
+  while (inDrill(H.$("#view"))) { await answerDrill(H.$("#view"), quizChoice(attempt, idx++)); }
   await sleep(10);
   const res = H.text(H.$(".result"));
   const correct = Number(res.match(/(\d+)\/8/)[1]);
   assert.equal(correct >= 6, !!H.byText(".result .btn", "다음 단계"), "6개 이상이면 통과 버튼");
   if (correct >= 6) break;
-  await H.click(".btn", "다시 풀기"); await sleep(10);
+  await H.click(".btn", "다시 하기"); await sleep(10);
 }
 const qa = quizAwards();
 assert.equal(qa.length, attempt, "시도마다 한 번 경험치");
 assert.ok(qa.reduce((a, b) => a + b, 0) <= 8 * G.XP.quizPerQ + 8 * (attempt - 1), "퀴즈를 되풀이해도 정가는 8문제분까지: " + qa.join("+"));
 for (const it of missed) {
-  const rec = st().srs[S.keyOf(it)];
+  const rec = st().srs[it.srsKey || S.keyOf(it)];
   assert.ok(rec, "틀린 문제는 복습에: " + it.en);
   assert.ok(rec.due <= today(), "틀린 문제는 오늘 바로 복습");
 }
 await H.click(".btn", "다음 단계"); await sleep(30); await H.closeCelebrations();
 assert.ok(st().units[uid].steps.quiz, "퀴즈 통과 기록");
-log(`[${tag}] 과 ${uid}: 단어(헷갈림 ${confused.length}), 문장, 쉐도잉, 역할극, 퀴즈 ${attempt}번 만에 통과 (${qa.join("+")} XP), 틀린 ${missed.length}개 복습행`);
+log(`[${tag}] 과 ${uid}: 단어(헷갈림 ${confused.length}), 문장, 쉐도잉, 역할극, 말하기 시험 ${attempt}번 만에 통과 (${qa.join("+")} XP), 틀린 ${missed.length}개 복습행`);
 // 과 끝 복습: 이 과에서 틀린 것을 한 번 더
 if (H.$(".auto-review")) {
   const card = H.$(".auto-review");
   let n = 0;
-  while (card.querySelector(".quiz") && card.querySelector(".quiz-body") && n < 20) {
+  while (inDrill(card) && n < 20) {
     const how = M === 3 && n === 0 ? "wrong" : "right";
-    const k0 = card.querySelector(".quiz").__q.srsKey;
-    await answerQuiz(card, how); n++;
+    const k0 = card.querySelector(".drill").__d.srsKey;
+    await answerDrill(card, how); missed.pop(); n++;
     if (k0 && st().srs[k0]) {
       const rec = st().srs[k0];
       assert.equal(rec.due, addDays(today(), 1), "복습에서 맞히든 틀리든 다음 복습은 내일");
@@ -246,19 +269,19 @@ log(`[${tag}] 과 완료, 다음 과 열림, 경험치 ${G.totalXp(st())}, 연�
 // 3. 복습 시험
 await H.go("practice"); await H.go("review"); await sleep(20);
 const due0 = S.counts(st(), today()).due;
-if (H.$(".quiz")) {
+if (H.$(".drill")) {
   let n = 0;
-  while (H.$(".quiz") && H.$(".quiz-body") && n < 20) {
-    const k0 = H.$(".quiz").__q.srsKey; const how = M === 1 || n > 0 ? "right" : "wrong";
-    await answerQuiz(H.$("#view"), how); n++;
+  while (inDrill(H.$("#view")) && n < 20) {
+    const k0 = H.$(".drill").__d.srsKey; const how = M === 1 || n > 0 ? "right" : "wrong";
+    await answerDrill(H.$("#view"), how); missed.pop(); n++;
     if (k0) assert.equal(st().srs[k0].due, addDays(today(), 1), "복습한 건 내일로");
   }
   await sleep(10);
   assert.equal(S.counts(st(), today()).due, Math.max(0, due0 - n), "오늘 복습 남은 수");
-  log(`[${tag}] 복습 시험 ${n}개 (오늘 할 것 ${due0}개), 끝나면 오늘 남은 복습 ${S.counts(st(), today()).due}개`);
+  log(`[${tag}] 복습 ${n}개 (오늘 할 것 ${due0}개), 끝나면 오늘 남은 복습 ${S.counts(st(), today()).due}개`);
 } else {
   assert.equal(due0, 0); assert.match(H.text(H.$("#view")), /오늘 복습할 게 없어요/);
-  log(`[${tag}] 복습 시험: 오늘 할 복습 없음 안내`);
+  log(`[${tag}] 복습: 오늘 할 복습 없음 안내`);
 }
 xpCheck("복습 뒤");
 

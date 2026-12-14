@@ -1,6 +1,7 @@
 // 시나리오 7: 아이폰에서 나온 문제와 자동 복습
 // 말하기 탭 뒤 결과 칸, 한국어 -> 영어 문장 보임, 과 시작 복습과 과 끝 복습, 음성 파일 재생
 import { makeWorld, helpers, sleep, ROOT } from "./harness.mjs";
+import { solveDrill } from "./quizbot.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 let mode = "hello";
@@ -60,13 +61,8 @@ app.store.update(s => {
 await H.go("home"); await H.go("unit/" + u0); await sleep(30);
 assert.ok(H.$(".auto-review"), "복습 먼저 카드");
 assert.match(H.text(H.$(".auto-review")), /5개/);
-let n = 0;
-while (app.view.querySelector(".auto-review .quiz") && app.view.querySelector(".auto-review .quiz").__q && n < 6) {
-  const q = app.view.querySelector(".auto-review .quiz").__q;
-  const btn = [...app.view.querySelectorAll(".auto-review .choice")].find(b => b.dataset.v === q.answer);
-  if (!btn) break;
-  await H.click(btn); await H.click(".auto-review .feedback .btn"); n++;
-}
+assert.ok(H.$(".auto-review .drill .sc-line.hidden-text"), "복습도 소리 먼저, 글자는 숨김");
+const n = (await solveDrill(H, {})).n;
 assert.equal(n, 5);
 assert.match(H.text(H.$(".auto-review")), /복습 5\/5/);
 const moved = Object.values(app.store.state.srs).filter(x => x.due > t).length;
@@ -84,24 +80,14 @@ app.store.update(s => {
 });
 await H.go("home"); await H.go("unit/" + u1); await sleep(30);
 if (H.$(".auto-review")) await H.click(".auto-review .btn.ghost", "나중에");
-if (!H.$(".quiz")) { await H.click(H.$$(".stepper .st").find(b => /퀴즈/.test(b.textContent))); await sleep(20); }
-let wrongOnce = false;
-for (let k = 0; k < 8; k++) {
-  const q = app.view.querySelector(".quiz").__q;
-  if (!wrongOnce && q.kind !== "build") { await H.click(app.view.querySelector(".quiz .idk")); wrongOnce = true; }
-  else if (q.kind === "build") {
-    const used = new Set();
-    for (const wd of q.answer.split(" ")) { const all = [...app.view.querySelectorAll(".chips.bank .chip")]; const b = all.find((x, i) => !used.has(i) && !x.disabled && x.textContent === wd); used.add(all.indexOf(b)); await H.click(b); }
-    await H.click(".quiz-body .btn.primary");
-  } else await H.click([...app.view.querySelectorAll(".choice")].find(b => b.dataset.v === q.answer));
-  await H.click(".feedback .btn");
-}
+if (!H.$(".drill")) { await H.click(H.$$(".stepper .st").find(b => /말하기 시험/.test(b.textContent))); await sleep(20); }
+await solveDrill(H, { skipFirst: 1 });
 await sleep(10); await H.closeCelebrations();
 const resBtn = H.$(".result .btn.primary"); if (resBtn) { await H.click(resBtn); await sleep(20); }
 await H.closeCelebrations();
 assert.ok(H.$(".auto-review"), "과 끝 복습 카드: " + H.text(H.$("#view")).slice(0, 200));
 assert.match(H.text(H.$(".auto-review")), /방금 틀린 것 다시/);
-log("과 끝: 퀴즈에서 틀린 것을 끝내기 전에 한 번 더");
+log("과 끝: 말하기 시험에서 못 한 것을 끝내기 전에 한 번 더");
 
 console.log("시나리오 7 통과");
 process.exit(0);

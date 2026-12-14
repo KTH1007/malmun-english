@@ -10,7 +10,10 @@ export function speakButtons(ctx, text) {
     h("button", { class: "icon-btn", "aria-label": "천천히 듣기", title: "천천히", onclick: () => ctx.say(text, 0.7) }, icon("turtle")));
 }
 
-export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, compact = false, record = true, hideLine = false }) {
+// showText: 영어 문장을 처음부터 보여 줄지. 숨기면 "영어 보기" 버튼으로 연다 (말한 뒤에는 자동으로 보인다).
+// 한국어 뜻은 기본으로 숨기고 "뜻 보기" 버튼을 눌러야 보인다. 듣고 말하기를 먼저 하게 하려고.
+// miss: 틀리면 복습 큐에 넣을지 (복습 시험 안에서는 복습 규칙이 따로 처리하므로 false)
+export function speakCheck(ctx, { en, ko, src = "", showText = true, showKo = false, onResult, compact = false, record = true, hideLine = false, miss = true }) {
   const out = h("div", { class: "sc-result", "aria-live": "polite" });
   const live = h("div", { class: "sc-live muted" });
   const words = en.split(/\s+/).map(w => h("span", { class: "w" }, w, " "));
@@ -122,7 +125,7 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, c
     const okSet = r.words;
     // 화면의 단어 표시: 원문 단어 순서대로 맞은 것과 놓친 것
     words.forEach((el, i) => { el.classList.remove("ok", "miss"); const w = okSet[i]; if (w) el.classList.add(w.ok ? "ok" : "miss"); });
-    line.classList.remove("hidden-text");
+    line.classList.remove("hidden-text"); enBtn && enBtn.remove();
     const pass = r.score >= PASS;
     ctx.sfx && ctx.sfx.play(pass ? "right" : "wrong");
     clear(out).append(
@@ -132,7 +135,7 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, c
       r.missed.length ? h("div", { class: "chips" }, h("span", { class: "small muted" }, "놓친 단어"),
         r.missed.map(w => h("button", { class: "chip miss", onclick: () => ctx.say(w, 0.8) }, icon("speaker", "ic sm"), w))) : null
     );
-    if (!pass) {
+    if (!pass && miss) {
       ctx.store.update(s => addMiss(s, { type: en.split(/\s+/).length > 2 ? "sentence" : "word", en, ko, src }, ctx.today()));
       const words = (ctx.track && ctx.track.allWords) || [];
       r.missed.slice(0, 3).forEach(w => {
@@ -144,8 +147,17 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, c
   }
 
   if (!canMic) typeRow.hidden = false;
+  // 글자와 뜻은 누를 때만 보인다
+  const koBox = ko ? h("div", { class: "sc-ko muted", hidden: !showKo }, ko) : null;
+  const koBtn = ko && !showKo ? h("button", { class: "btn ghost sm sc-show-ko", "aria-expanded": "false", onclick: e => {
+    koBox.hidden = !koBox.hidden; e.currentTarget.setAttribute("aria-expanded", String(!koBox.hidden));
+    e.currentTarget.lastChild.textContent = koBox.hidden ? "뜻 보기" : "뜻 숨기기";
+  } }, icon("eye", "ic sm"), h("span", null, "뜻 보기")) : null;
+  const enBtn = !showText && !hideLine ? h("button", { class: "btn ghost sm sc-show-en", onclick: e => { line.classList.remove("hidden-text"); e.currentTarget.remove(); } }, icon("eye", "ic sm"), "영어 보기") : null;
+  const reveals = enBtn || koBtn ? h("div", { class: "row gap-s wrap sc-reveals" }, enBtn, koBtn) : null;
   return h("div", { class: `speak-check ${compact ? "compact" : ""} ${hideLine ? "no-line" : ""}` },
-    h("div", { class: "row between top" }, h("div", { class: "grow" }, line, ko ? h("div", { class: "sc-ko muted" }, ko) : null), speakButtons(ctx, en)),
+    h("div", { class: "sc-head" }, h("div", { class: "grow" }, line, koBox), speakButtons(ctx, en)),
+    reveals,
     h("div", { class: "row gap-s wrap sc-actions" },
       canMic ? micBtn : h("span", { class: "small muted" }, "이 화면에서는 마이크를 쓸 수 없어 타이핑으로 연습해요"),
       canMic ? h("button", { class: "btn ghost sm", onclick: () => { typeRow.hidden = !typeRow.hidden; if (!typeRow.hidden) typing.focus(); } }, "타이핑") : null,
