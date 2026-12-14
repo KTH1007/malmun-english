@@ -140,6 +140,18 @@ function installBlock(app) {
   return sec;
 }
 
+// 켜고 끄는 설정 한 줄 (기본은 켜짐)
+function toggleRow(app, key, title, sub) {
+  const on = () => app.store.state.settings[key] !== false;
+  const btn = h("button", { class: `switch ${on() ? "on" : ""}`, role: "switch", "aria-checked": String(on()), "aria-label": title, onclick: () => {
+    const v = !on();
+    app.store.update(s => { s.settings[key] = v; });
+    btn.classList.toggle("on", v); btn.setAttribute("aria-checked", String(v));
+    if (v && key === "sfx") app.sfx.play("right");
+  } }, h("span", { class: "knob" }));
+  return h("div", { class: "set-row" }, h("div", null, h("b", null, title), h("p", { class: "small muted" }, sub)), btn);
+}
+
 // 소리 테스트, 음성 파일 받아 두기, 앱 버전과 업데이트 확인
 function soundBlock(app) {
   const fileVoice = !!(app.speaker.files && app.speaker.files.size);
@@ -163,5 +175,10 @@ function soundBlock(app) {
       h("p", { class: "small muted" }, fileVoice ? "수업 문장은 미리 만들어 둔 음성 파일이라 무음 모드에서도 들려요. 안 들리면 볼륨을 올려 주세요." : "폰 음성으로 읽어요. 아이폰 무음 모드에서는 작게 들리거나 안 들릴 수 있어요.")),
       h("button", { class: "btn ghost sm", onclick: () => app.say("Nice to meet you.") }, icon("speaker", "ic sm"), "듣기")),
     fileVoice && !app.env.hasClaude ? h("div", { class: "set-row col" }, h("b", null, "인터넷 없이 듣기"), dl, status) : null,
+    toggleRow(app, "sfx", "효과음", "맞히면 맑은 소리, 틀리면 낮은 소리가 나요. 무음 모드에서도 들려요."),
+    "vibrate" in navigator ? toggleRow(app, "haptics", "진동", "맞히고 틀릴 때 짧게 떨려요.") : null,
+    h("div", { class: "set-row" }, h("div", null, h("b", null, "마이크 점검"),
+      h("p", { class: "small muted" }, "말하기가 안 될 때 녹음과 음성 인식이 어디서 막히는지 확인해요.")),
+      h("a", { class: "btn ghost sm", href: "#miccheck" }, icon("mic", "ic sm"), "점검")),
     h("div", { class: "set-row" }, h("div", null, h("b", null, "업데이트"), ver), upd));
 }

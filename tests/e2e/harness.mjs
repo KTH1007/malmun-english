@@ -4,7 +4,14 @@ import { readFile } from "node:fs/promises";
 import "fake-indexeddb/auto";
 
 export const ROOT = new URL("../../", import.meta.url).pathname;
-export async function makeWorld({ storage = null, say = () => "", stall = () => false } = {}) {
+// voice(n, rec): 가짜 음성 인식이 n번째 시작에서 할 일. 없으면 예전처럼 say/stall을 쓴다.
+//   { text }      확정 결과를 보내고 끝 (계속 듣기면 끝내기 요청 때까지 기다림)
+//   { interim }   중간 결과만 보내고 끝
+//   { error }     오류 코드를 보내고 끝 (not-allowed, no-speech, network, audio-capture ...)
+//   { stall: 1 }  시작해 놓고 아무 신호도 안 보냄 (아이폰 홈 화면 앱에서 본 증상)
+//   { hang }      중간 결과까지 보내고 끝내기 요청에도 끝 신호를 안 보냄
+// media: { deny: () => bool, bytes: Uint8Array } 가짜 마이크와 녹음기. bytes가 녹음 결과 소리가 된다.
+export async function makeWorld({ storage = null, say = () => "", stall = () => false, voice = null, media = null } = {}) {
   const html = (await readFile(ROOT + "index.html", "utf8")).replace(/<script[^>]*><\/script>/g, "").replace(/<link[^>]*>/g, "");
   const dom = new JSDOM(html, { url: "https://kth1007.github.io/malmun-english/index.html", pretendToBeVisual: true, runScripts: "outside-only" });
   const w = dom.window;
@@ -13,6 +20,11 @@ export async function makeWorld({ storage = null, say = () => "", stall = () => 
   w.matchMedia = q => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
   w.scrollTo = () => {};
   w.HTMLElement.prototype.scrollIntoView = function () {};
+  // jsdom에는 소리 재생이 없어서, 재생 요청만 기록하고 끝난 것으로 처리한다
+  const mediaPlays = [];
+  w.HTMLMediaElement.prototype.play = function () { mediaPlays.push(this.getAttribute("src") || this.src); setTimeout(() => this.dispatchEvent(new w.Event("ended")), 1); return Promise.resolve(); };
+  w.HTMLMediaElement.prototype.pause = function () {};
+  w.HTMLMediaElement.prototype.load = function () {};
   const spoken = [];
   w.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
   w.speechSynthesis = { getVoices: () => [{ lang: "en-US", name: "Test" }], cancel() {}, addEventListener() {}, speak(u) { spoken.push(u.text); setTimeout(() => u.onend && u.onend(), 1); } };
@@ -32,6 +44,64 @@ export async function makeWorld({ storage = null, say = () => "", stall = () => 
     stop() { if (this.stalled) return; setTimeout(() => this.onend && this.onend(), 1); }
     abort() { this.aborted = true; }
   };
+  const recLog = [];
+  if (voice) {
+    w.SpeechRecognition = class {
+      start() {
+        const n = recLog.length;
+        const a = voice(n, this) || { text: "" };
+        recLog.push({ n, lang: this.lang, continuous: this.continuous, action: a, stopped: 0 });
+        this.log = recLog[n];
+        heard.push(a.text ?? a.interim ?? a.hang ?? null);
+        if (a.stall) { this.stalled = true; return; }
+        const fire = (k, ev) => this[k] && this[k](ev || {});
+        const res = (t, fin) => { const r = [{ transcript: t }]; r.isFinal = fin; fire("onresult", { results: [r] }); };
+        setTimeout(() => {
+          if (this.aborted) return;
+          fire("onstart"); fire("onaudiostart");
+          if (a.error) { fire("onerror", { error: a.error }); this.end(); return; }
+          fire("onsoundstart"); fire("onspeechstart");
+          if (a.hang != null) { this.hung = true; res(a.hang, false); return; }
+          if (a.interim != null) { res(a.interim, false); this.end(); return; }
+          res(a.text || "", true);
+          if (!this.continuous) this.end();
+        }, 3);
+      }
+      end() { if (this.ended) return; this.ended = true; this.onend && this.onend(); }
+      stop() { if (this.log) this.log.stopped++; if (this.stalled || this.hung) return; setTimeout(() => this.end(), 1); }
+      abort() { this.aborted = true; }
+    };
+  }
+  w.webkitSpeechRecognition = undefined;
+  const media_ = { plays: [], recordings: [], urls: new Map(), opened: 0, tracksStopped: 0 };
+  if (media) {
+    const nav = w.navigator;
+    Object.defineProperty(nav, "mediaDevices", { configurable: true, value: { getUserMedia: async () => {
+      if (media.deny && media.deny()) { const e = new Error("denied"); e.name = "NotAllowedError"; throw e; }
+      media_.opened++;
+      return { getTracks: () => [{ stop: () => { media_.tracksStopped++; } }] };
+    } } });
+    w.MediaRecorder = class {
+      static isTypeSupported(t) { return t === "audio/mp4"; }
+      constructor(stream, opts) { this.stream = stream; this.mimeType = (opts && opts.mimeType) || "audio/mp4"; this.state = "inactive"; }
+      start() { this.state = "recording"; this.t0 = Date.now(); }
+      stop() {
+        if (this.state === "inactive") return;
+        this.state = "inactive";
+        const blob = new w.Blob([media.bytes], { type: this.mimeType });
+        media_.recordings.push({ size: blob.size, type: blob.type, ms: Date.now() - this.t0 });
+        setTimeout(() => { this.ondataavailable && this.ondataavailable({ data: blob }); this.onstop && this.onstop(); }, 2);
+      }
+    };
+    let n = 0;
+    w.URL.createObjectURL = b => { const u = "blob:fake/" + (++n); media_.urls.set(u, b); return u; };
+    w.URL.revokeObjectURL = u => { media_.urls.delete(u); };
+    w.Audio = class {
+      constructor(src) { this.src = src || ""; this.currentTime = 0; }
+      setAttribute() {} pause() {} load() {}
+      play() { media_.plays.push(this.src); setTimeout(() => this.onended && this.onended(), 1); return Promise.resolve(); }
+    };
+  }
   const errors = [];
   w.console.error = (...a) => errors.push(a.map(String).join(" "));
   w.fetch = async (url) => {
@@ -42,13 +112,13 @@ export async function makeWorld({ storage = null, say = () => "", stall = () => 
   };
   // 전역으로 노출 (앱 모듈은 브라우저 전역을 쓴다)
   const G = globalThis;
-  for (const k of ["window", "document", "navigator", "location", "localStorage", "matchMedia", "HTMLElement", "Node", "Event", "KeyboardEvent", "MouseEvent", "MutationObserver", "NodeFilter", "SpeechSynthesisUtterance", "getComputedStyle", "requestAnimationFrame", "cancelAnimationFrame", "Blob", "URL", "FormData", "CustomEvent"]) {
+  for (const k of ["window", "document", "navigator", "location", "localStorage", "matchMedia", "HTMLElement", "Node", "Event", "KeyboardEvent", "MouseEvent", "MutationObserver", "NodeFilter", "SpeechSynthesisUtterance", "getComputedStyle", "requestAnimationFrame", "cancelAnimationFrame", "Blob", "URL", "FormData", "CustomEvent", ...(media ? ["MediaRecorder", "Audio"] : [])]) {
     try { Object.defineProperty(G, k, { value: k === "window" ? w : w[k], configurable: true, writable: true }); } catch {}
   }
   G.fetch = w.fetch;
   w.indexedDB = G.indexedDB; w.IDBKeyRange = G.IDBKeyRange;
   w.requestAnimationFrame = w.requestAnimationFrame || (f => setTimeout(f, 16));
-  return { dom, w, spoken, heard, errors };
+  return { dom, w, spoken, heard, errors, recLog, media: media_, mediaPlays };
 }
 
 export const sleep = ms => new Promise(r => setTimeout(r, ms));

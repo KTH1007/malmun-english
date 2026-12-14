@@ -96,7 +96,7 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, c
       const blob = await ctx.recorder.stop();
       recBtn.classList.remove("on");
       if (blob && blob.size > 1000) {
-        try { await ctx.recStore.save(en, ko, blob); } catch {}
+        try { await ctx.recStore.save(en, ko, blob); } catch { toast("녹음을 이 기기에 저장하지 못했어요. 지금 듣기만 할 수 있어요", "warn"); }
         playMine(blob);
         toast("내 녹음을 들려 드려요. 원어민 소리와 비교해 보세요", "ok");
       } else toast("녹음된 소리가 없어요. 조금 더 길게 말해 보세요", "warn");
@@ -124,6 +124,7 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, c
     words.forEach((el, i) => { el.classList.remove("ok", "miss"); const w = okSet[i]; if (w) el.classList.add(w.ok ? "ok" : "miss"); });
     line.classList.remove("hidden-text");
     const pass = r.score >= PASS;
+    ctx.sfx && ctx.sfx.play(pass ? "right" : "wrong");
     clear(out).append(
       h("div", { class: `sc-score ${pass ? "good" : "bad"}` },
         h("b", null, Math.round(r.score * 100) + "점"), h("span", null, verdict(r.score).label)),

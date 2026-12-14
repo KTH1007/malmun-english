@@ -28,7 +28,7 @@ export function emptyState() {
     stats: { talk: 0, reviews: 0, mocks: 0, perfect: 0, listens: 0, k2e: 0, dailyLast: 0, listenRuns: 0 },
     mocks: [],         // 모의고사 결과 요약
     track: "opic-im3",
-    settings: { goal: 50, rate: 1, notify: false, notifyTime: "20:00", track: "", onboarded: false, t: 0 }
+    settings: { goal: 50, rate: 1, sfx: true, haptics: true, notify: false, notifyTime: "20:00", track: "", onboarded: false, t: 0 }
   };
 }
 

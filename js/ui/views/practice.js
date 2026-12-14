@@ -145,10 +145,18 @@ export function k2eView(app) {
   const input = h("textarea", { class: "input", rows: 2, placeholder: "예: 화장실이 어디예요?", "aria-label": "하고 싶은 말" });
   const out = h("div", { class: "stack" });
   const hasAi = app.tutor.available() || app.env.hasClaude;
+  let listening = false;
   const mic = h("button", { class: "icon-btn mic-sm", type: "button", "aria-label": "한국어로 말하기", onclick: () => {
+    // 듣는 중에 다시 누르면 그만 듣고 결과를 받는다 (새로 시작하면 앞 세션이 끊겨 버튼 표시가 꼬였다)
+    if (listening) { app.listener.stop(); return; }
     if (!app.listener.available()) { toast("마이크를 쓸 수 없어 타이핑으로 해 주세요", "warn"); return; }
-    mic.classList.add("on");
-    app.listener.start({ lang: "ko-KR", onPartial: t => { input.value = t; }, onEnd: ({ text, error }) => { mic.classList.remove("on"); if (text) input.value = text; else if (error && error !== "aborted") toast(error === "no-speech" ? "소리가 안 들렸어요. 다시 눌러 말해 보세요" : "음성 인식이 안 돼서 타이핑으로 해 주세요", "warn"); } });
+    listening = true; mic.classList.add("on"); mic.setAttribute("aria-label", "그만 듣기");
+    app.listener.start({ lang: "ko-KR", onPartial: t => { input.value = t; }, onEnd: ({ text, error }) => {
+      listening = false; mic.classList.remove("on"); mic.setAttribute("aria-label", "한국어로 말하기");
+      if (text) { input.value = text; toast("들은 말을 넣었어요. 영어로 바꾸기를 눌러 주세요", "ok"); }
+      else if (error && error !== "aborted") toast(error === "no-speech" ? "소리가 안 들렸어요. 다시 눌러 말해 보세요" : error === "not-allowed" ? "마이크 권한이 꺼져 있어요. 타이핑으로 해 주세요" : "음성 인식이 안 돼서 타이핑으로 해 주세요", "warn");
+      else if (!error) toast("못 알아들었어요. 다시 말하거나 타이핑해 주세요", "warn");
+    } });
   } }, icon("mic"));
   const pool = () => {
     const tr = app.track;

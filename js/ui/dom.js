@@ -136,6 +136,8 @@ export function confirmBox({ title, body, ok = "확인", cancel = "취소", dang
 // 축하 효과: 색종이 + 가운데 카드. 여러 개가 겹치면 차례로 보여 준다.
 const queue = [];
 let showing = false;
+let celebrateSound = null;
+export function setCelebrateSound(f) { celebrateSound = f; }
 export function celebrate({ title, sub, mood = "happy", icon: ic, confetti = true }) {
   queue.push({ title, sub, mood, ic, confetti });
   if (!showing) nextCelebration();
@@ -144,6 +146,7 @@ function nextCelebration() {
   const c = queue.shift();
   if (!c) { showing = false; return; }
   showing = true;
+  try { celebrateSound && celebrateSound(); } catch {}
   const done = () => { wrap.classList.add("out"); setTimeout(() => { wrap.remove(); nextCelebration(); }, 250); };
   const wrap = h("div", { class: "celebrate", onclick: done },
     c.confetti ? confettiLayer() : null,

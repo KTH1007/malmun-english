@@ -5,7 +5,7 @@ import { join, relative } from "node:path";
 import { createHash } from "node:crypto";
 
 const root = new URL("..", import.meta.url).pathname;
-const include = ["index.html", "manifest.webmanifest", "css", "js", "content", "icons", "audio/index.json"];
+const include = ["index.html", "manifest.webmanifest", "css", "js", "content", "icons", "sfx", "audio/index.json"];
 const files = [];
 const walk = p => statSync(p).isDirectory() ? readdirSync(p).sort().forEach(n => walk(join(p, n))) : files.push(p);
 include.forEach(n => walk(join(root, n)));

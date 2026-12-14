@@ -4,6 +4,7 @@ import { BrowserSpeaker, ClaudeSpeaker, FileSpeaker } from "./platform/speaker.j
 import { BrowserListener, ClaudeListener } from "./platform/listener.js";
 import { fillMeanings } from "./core/srs.js";
 import { MicRecorder, RecordingStore } from "./platform/recorder.js";
+import { Sfx } from "./platform/sfx.js";
 import { ClaudeTutor, NoTutor } from "./platform/tutor.js";
 import { DbRemote, NoRemote } from "./platform/remote.js";
 import { ProgressStore } from "./platform/store.js";
@@ -12,13 +13,14 @@ import { capability } from "./platform/env.js";
 import { ContentRepository } from "./core/content.js";
 import { ymd } from "./core/dates.js";
 import * as G from "./core/game.js";
-import { h, icon, clear, toast, celebrate, mascot, ring } from "./ui/dom.js";
+import { h, icon, clear, toast, celebrate, mascot, ring, setCelebrateSound } from "./ui/dom.js";
 import { homeView, checkpointView } from "./ui/views/home.js";
 import { unitView } from "./ui/views/unit.js";
 import { practiceView, reviewView, listenView, roleplayListView, roleplayView, k2eView, dailyView } from "./ui/views/practice.js";
 import { mockView } from "./ui/views/mock.js";
 import { profileView, recordingsView } from "./ui/views/personal.js";
 import { meView } from "./ui/views/me.js";
+import { micCheckView } from "./ui/views/miccheck.js";
 import { startView, placementView } from "./ui/views/start.js";
 import { attachWordPop } from "./ui/wordpop.js";
 import { Glossary } from "./core/gloss.js";
@@ -41,6 +43,7 @@ const ROUTES = [
   [/^profile$/, profileView, "practice", "practice", "연습"],
   [/^recordings$/, recordingsView, "practice", "practice", "연습"],
   [/^me$/, meView, "me"],
+  [/^miccheck$/, micCheckView, "me", "me", "나"],
   [/^start$/, startView, "start", "me", "나"],
   [/^placement\/([\w-]+)$/, placementView, "start", "start", "목표 고르기"]
 ];
@@ -61,6 +64,9 @@ export class App {
       toast("소리가 안 나면 볼륨을 올리고, 블루투스 이어폰 연결을 확인해 주세요. 폰 음성으로 읽는 문장은 무음 모드에서 조용할 수 있어요.", "warn", 6000);
     };
     this.listener = env.hasClaude ? new ClaudeListener(browserListener) : browserListener;
+    // 효과음: 설정에서 끌 수 있다 (기본은 켜짐)
+    this.sfx = new Sfx(() => this.store && this.store.state.settings);
+    setCelebrateSound(() => this.sfx.play("complete"));
     this.recorder = env.artifact ? { available: () => false, recording: () => false } : new MicRecorder();
     this.recStore = new RecordingStore();
     this.tutor = env.hasClaude ? new ClaudeTutor() : new NoTutor();

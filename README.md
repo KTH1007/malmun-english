@@ -52,7 +52,7 @@
 ```
 npm test          # 핵심 로직, 콘텐츠 검사
 npm install       # 처음 한 번 (jsdom, fake-indexeddb)
-npm run test:e2e  # 처음 실행부터 모든 화면을 끝까지 눌러 보는 시나리오 7개
+npm run test:e2e  # 처음 실행부터 모든 화면을 끝까지 눌러 보는 시나리오 9개 (8: 가짜 음성과 가짜 녹음, 9: 효과음과 효과)
 ```
 
 ## 예상 등급 기준
@@ -62,3 +62,9 @@ npm run test:e2e  # 처음 실행부터 모든 화면을 끝까지 눌러 보는
 - ACTFL Proficiency Guidelines 2024: https://www.isbe.net/Documents/ACTFL-Proficiency-Guidelines-2024.pdf
 - ACTFL 등급별 설명 (미네소타대): https://cla.umn.edu/language-center/students/language-testing/actfl-testing/actfl-level-descriptions
 - 오픽 등급표 정리: https://speakshark.com/blog/opic-levels-grades-explained
+
+## 효과음과 마이크 점검
+
+- 효과음(sfx/*.mp3)은 `python3 scripts/gen_sfx.py`로 직접 합성한 소리예요. `<audio>`로 재생해서 아이폰 무음 모드에서도 들려요.
+- 나 -> 소리와 버전에서 효과음과 진동을 따로 끌 수 있어요. 진동은 안드로이드에서만 돼요.
+- 같은 곳의 마이크 점검 화면은 녹음과 음성 인식이 이 기기에서 되는지 단계별로 보여 주고, 결과를 복사할 수 있어요.

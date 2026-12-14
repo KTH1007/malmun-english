@@ -38,18 +38,31 @@ export class RecordingStore {
   }
   async tx(mode, fn) {
     const db = await this.db();
-    return new Promise((res, rej) => { const t = db.transaction("rec", mode); const st = t.objectStore("rec"); const out = fn(st); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); });
+    return new Promise((res, rej) => { const t = db.transaction("rec", mode); const st = t.objectStore("rec"); const out = fn(st); t.oncomplete = () => res(out ? out.result : undefined); t.onerror = () => rej(t.error); });
   }
   static keyOf(en) { return String(en).toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim(); }
-  async get(en) { const k = RecordingStore.keyOf(en); return this.tx("readonly", st => st.get(k)); }
+  // 소리는 Blob 대신 바이트(ArrayBuffer)와 형식으로 저장한다. 사파리 일부 버전은 IndexedDB에 Blob을 넣다 실패해서.
+  // 읽을 때 다시 Blob으로 만들어 돌려준다. 예전에 Blob으로 저장한 녹음도 그대로 읽힌다.
+  static async pack(blob) {
+    // 아이폰 iOS 13 이하 사파리에는 blob.arrayBuffer가 없어서 FileReader로 읽는다
+    const buf = blob.arrayBuffer ? await blob.arrayBuffer() : await new Promise((res, rej) => {
+      const fr = new window.FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsArrayBuffer(blob);
+    });
+    return { buf: new Uint8Array(buf).slice().buffer, type: blob.type || "audio/mp4" };
+  }
+  static unpackOne(x) { return x && x.buf ? { blob: new Blob([x.buf], { type: x.type }), t: x.t } : x; }
+  static unpack(r) { return r ? { ...r, first: RecordingStore.unpackOne(r.first), latest: RecordingStore.unpackOne(r.latest) } : r; }
+  async raw(en) { const k = RecordingStore.keyOf(en); return this.tx("readonly", st => st.get(k)); }
+  async get(en) { return RecordingStore.unpack(await this.raw(en)); }
   async save(en, ko, blob) {
     const key = RecordingStore.keyOf(en);
-    const old = await this.get(en);
+    const old = await this.raw(en);
     const now = Date.now();
-    const rec = old ? { ...old, latest: { blob, t: now }, count: (old.count || 1) + 1 } : { key, en, ko, first: { blob, t: now }, latest: null, count: 1 };
+    const snd = { ...(await RecordingStore.pack(blob)), t: now };
+    const rec = old ? { ...old, latest: snd, count: (old.count || 1) + 1 } : { key, en, ko, first: snd, latest: null, count: 1 };
     await this.tx("readwrite", st => st.put(rec));
-    return rec;
+    return RecordingStore.unpack(rec);
   }
-  async all() { return this.tx("readonly", st => st.getAll()); }
+  async all() { return (await this.tx("readonly", st => st.getAll())).map(RecordingStore.unpack); }
   async remove(en) { const k = RecordingStore.keyOf(en); return this.tx("readwrite", st => st.delete(k)); }
 }

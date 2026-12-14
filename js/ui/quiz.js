@@ -5,7 +5,7 @@ import { addMiss, markResult } from "../core/srs.js";
 
 export function quizRunner(app, qs, { src = "", onFinish, review = false, onEach, noSrs = false }) {
   const root = h("div", { class: "quiz" });
-  let i = 0, correct = 0;
+  let i = 0, correct = 0, combo = 0;
   const wrong = [];
   const step = () => {
     clear(root);
@@ -22,8 +22,12 @@ export function quizRunner(app, qs, { src = "", onFinish, review = false, onEach
       answered = true;
       root.querySelector(".idk")?.remove();
       const ok = given !== null && isCorrect(q, given); // null은 모르겠어요
-      if (ok) correct++; else wrong.push(q);
+      if (ok) { correct++; combo++; } else { wrong.push(q); combo = 0; }
       if (btn) btn.classList.add(ok ? "right" : "wrong");
+      // 효과음과 진동: 3, 5, 10, 15번 연속이면 연속 정답 소리
+      const milestone = ok && [3, 5, 10, 15, 20].includes(combo);
+      app.sfx && app.sfx.play(ok ? (milestone ? "combo" : "right") : "wrong");
+      body.classList.remove("bump", "shake"); void body.offsetWidth; body.classList.add(ok ? "bump" : "shake");
       root.querySelectorAll(".choice").forEach(b => { if (isCorrect(q, b.dataset.v)) b.classList.add("right"); b.disabled = true; });
       if (!noSrs) app.store.update(s => {
         if (review && q.srsKey) markResult(s, q.srsKey, ok, app.today());
@@ -31,9 +35,10 @@ export function quizRunner(app, qs, { src = "", onFinish, review = false, onEach
       });
       if (q.kind === "build" || q.kind === "listen") app.say(q.item ? q.item.en : q.answer);
       onEach && onEach(ok, q);
-      fb.className = `feedback show ${ok ? "good" : "bad"}`;
+      fb.className = `feedback sheet show ${ok ? "good" : "bad"}`;
       clear(fb).append(
-        h("div", { class: "fb-head" }, icon(ok ? "check" : "x"), h("b", null, ok ? pick(["정답이에요", "좋아요", "완벽해요", "맞았어요"]) : "아쉬워요")),
+        h("div", { class: "fb-head" }, h("span", { class: "fb-badge" }, icon(ok ? "check" : "x")), h("b", null, ok ? pick(["정답이에요", "좋아요", "완벽해요", "맞았어요"]) : pick(["아쉬워요", "괜찮아요, 다시 봐요"])),
+          combo >= 2 ? h("span", { class: `combo ${milestone ? "big" : ""}` }, `${combo}연속`) : null),
         ok ? null : h("p", null, "정답: ", h("b", null, q.kind === "build" ? q.item.en : q.answer)),
         q.item && q.item.ko && q.kind !== "mc-en-ko" ? h("p", { class: "muted small" }, q.item.ko) : null,
         h("button", { class: `btn ${ok ? "primary" : "danger"} wide`, onclick: () => { i++; step(); } }, i + 1 < qs.length ? "계속" : "결과 보기"));

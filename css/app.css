@@ -701,3 +701,26 @@ h1 { font-size: 1.5rem; } h2 { font-size: 1.25rem; } h3 { font-size: 1.08rem; }
 .wb.fz .wb-bar{background:repeating-linear-gradient(135deg,var(--brand-soft) 0 4px,var(--line) 4px 8px)}
 .wb-v{color:var(--muted);min-height:1em;font-variant-numeric:tabular-nums}
 .wb.today .wb-d{color:var(--ink);font-weight:600}
+
+/* 정답과 오답 결과 시트: 화면 아래에서 올라온다 */
+.feedback.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; max-width: 640px; margin: 0 auto; border-radius: 22px 22px 0 0; padding: 16px 18px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px rgba(16, 24, 48, .14); animation: sheetup .22s cubic-bezier(.2, .9, .3, 1.2); }
+.feedback.sheet.good { background: var(--mint-soft); border-top: 3px solid var(--mint); }
+.feedback.sheet.bad { background: var(--coral-soft); border-top: 3px solid var(--coral); }
+.feedback.sheet .fb-head { font-size: 1.2rem; gap: 10px; }
+.fb-badge { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none; animation: badgepop .35s .05s both; }
+.feedback.good .fb-badge { background: var(--mint); } .feedback.bad .fb-badge { background: var(--coral); }
+.fb-badge .ic { width: 20px; height: 20px; }
+.combo { margin-left: auto; font-size: .85rem; font-weight: 800; color: var(--sun); background: var(--sun-soft); padding: 3px 10px; border-radius: 999px; }
+.combo.big { font-size: 1rem; animation: combopop .5s; }
+.quiz:has(.feedback.sheet.show) { padding-bottom: 190px; }
+.quiz-body.bump { animation: bump .3s; }
+.quiz-body.shake { animation: shake .35s; }
+.choice.right { animation: bump .3s; }
+@keyframes sheetup { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes badgepop { 0% { transform: scale(0); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes bump { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.03); } }
+@keyframes combopop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .feedback.sheet, .fb-badge, .combo.big, .quiz-body.bump, .quiz-body.shake, .choice.right, .choice.wrong { animation: none !important; } }
+.switch { width: 52px; height: 30px; border-radius: 999px; border: 0; background: var(--line); position: relative; flex: none; cursor: pointer; transition: background .15s; }
+.switch .knob { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .15s; }
+.switch.on { background: var(--mint); } .switch.on .knob { transform: translateX(22px); }

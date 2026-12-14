@@ -86,22 +86,26 @@ export function mockView(app) {
     box.addEventListener("input", () => { answers[i] = box.value; paintWords(); });
     const mic = h("button", { class: "btn mic big", "aria-pressed": "false" }, icon("mic"), h("span", null, "말하기 시작"));
     const setMic = on => { mic.classList.toggle("on", on); mic.setAttribute("aria-pressed", String(on)); mic.querySelector("span").textContent = on ? "그만 말하기" : "말하기 시작"; };
-    let base = "";
+    let base = "", empties = 0;
     const listen = () => {
       base = box.value ? box.value.trim() + " " : "";
       app.listener.start({ lang: "en-US", continuous: true, maxMs: secs * 1000 + 30000,
         onPartial: t => { box.value = base + t; answers[i] = box.value; paintWords(); },
         onEnd: ({ text: t, error }) => {
-          if (t) { box.value = (base + t).trim(); answers[i] = box.value; paintWords(); }
-          if (listening && !error) { listen(); return; } // 말이 잠깐 멈춰 끝나도 계속 듣는다
+          if (t) { box.value = (base + t).trim(); answers[i] = box.value; paintWords(); empties = 0; } else empties++;
+          // 말이 잠깐 멈춰 끝나도 계속 듣는다. 다만 아무것도 못 듣고 세 번 연달아 끝나면 마이크를 끈다 (끝없이 다시 켜지 않게)
+          const quiet = !error || error === "no-speech";
+          if (listening && quiet && empties < 3) { listen(); return; }
+          const wasOn = listening;
           listening = false; setMic(false);
-          if (error && error !== "no-speech" && error !== "aborted") toast("음성 인식이 멈췄어요. 타이핑으로 이어서 해도 돼요.", "warn");
+          if (wasOn && quiet) toast("소리가 안 들려서 마이크를 껐어요. 다시 누르면 이어서 들어요.", "warn");
+          else if (error && error !== "no-speech" && error !== "aborted") toast(error === "not-allowed" || error === "service-not-allowed" ? "마이크 권한이 꺼져 있어요. 타이핑으로 이어서 해 주세요." : "음성 인식이 멈췄어요. 타이핑으로 이어서 해도 돼요.", "warn");
         } });
     };
     mic.onclick = () => {
       if (listening) { listening = false; app.listener.stop(); setMic(false); return; }
       if (!app.listener.available()) { toast("이 기기에선 음성 인식이 안 돼요. 타이핑으로 답해 주세요.", "warn"); box.focus(); return; }
-      app.speaker.stop(); listening = true; setMic(true); listen();
+      app.speaker.stop(); listening = true; empties = 0; setMic(true); listen();
     };
     const playAgain = () => {
       if (replays <= 0) { toast("다시 듣기는 한 번만 돼요. 질문 글자를 봐도 괜찮아요.", "warn"); return; }
