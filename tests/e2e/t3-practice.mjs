@@ -85,8 +85,8 @@ for (let k = 0; k < 20 && !H.byText(".card", "대본을 끝까지"); k++) {
   const turn = H.$(".role-turn");
   if (turn) {
     const line = rp.script.find(l => l[2] === H.text(turn.querySelector(".role-ko")) && l[0] !== "A");
-    await H.click(".role-turn .btn", "힌트 보기");
-    assert.ok(!turn.querySelector(".sc-line.hidden-text"), "힌트 누르면 문장 보임");
+    await H.click(".role-turn .sc-show-en");
+    assert.ok(!turn.querySelector(".sc-line.hidden-text"), "영어 보기 누르면 문장 보임");
     target = line[1]; await H.click(".role-turn .mic"); await sleep(800);
   } else await sleep(30);
 }

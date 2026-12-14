@@ -2,6 +2,7 @@
 import { h, icon, clear, toast, mascot, bar, celebrate } from "../dom.js";
 import { speakCheck, speakButtons } from "../speak.js";
 import { speakDrill } from "../drill.js";
+import { partnerBubble } from "../partner.js";
 import { aiChat } from "../chat.js";
 import { reviewDrill, reviewQuiz, shuffle, rng } from "../../core/quiz.js";
 import { dueItems, counts } from "../../core/srs.js";
@@ -131,7 +132,7 @@ export function roleplayView(app, id) {
   let partnerSpeed = L.speedOf("normal");
   const speedSel = h("div", { class: "seg rp-speed" }, ["normal", "native"].map(id => L.speedOf(id)).map(o => h("button", { class: o.id === partnerSpeed.id ? "on" : "", "data-id": o.id, onclick: e => {
     partnerSpeed = o; speedSel.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === e.currentTarget));
-  } }, o.id === "normal" ? "상대 말 보통" : "상대 말 원어민")));
+  } }, o.label)));
   const sayA = en => app.say(en, partnerSpeed.rate, { native: partnerSpeed.native });
   function set(m, e) { mode = m; seg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === e.currentTarget)); paint(); }
   function paint() {
@@ -143,22 +144,18 @@ export function roleplayView(app, id) {
       clear(act);
       while (i < rp.script.length && rp.script[i][0] === "A") {
         const l = rp.script[i++];
-        // 상대 말은 소리로 먼저 듣고, 글자와 뜻은 버튼을 눌러야 보인다
-        const text = h("div", { class: "rp-text", hidden: true }, h("div", null, l[1]), h("div", { class: "ko small" }, l[2]));
-        const peek = h("button", { class: "ko-peek small", onclick: () => { text.hidden = false; peek.remove(); } }, "글자 보기");
-        log.append(h("div", { class: "bubble ai" }, h("div", { class: "row gap-s top" }, h("div", { class: "grow" }, peek, text), h("button", { class: "icon-btn sm", "aria-label": "듣기", onclick: () => sayA(l[1]) }, icon("speaker", "ic sm")))));
+        log.append(partnerBubble(l[1], l[2], sayA));
         sayA(l[1]);
       }
       if (i >= rp.script.length) { app.award(XP.roleplayTurn * 2, "롤플레이"); act.append(h("div", { class: "card center" }, mascot("wow", 72), h("p", null, "대본을 끝까지 해냈어요."), hasAi ? h("button", { class: "btn primary", onclick: () => seg.querySelectorAll("button")[1].click() }, "AI와 실전처럼 해 보기") : h("a", { class: "btn primary", href: "#roleplay" }, "다른 상황"))); return; }
       const l = rp.script[i];
       const sc = speakCheck(app, { en: l[1], ko: "", src: "roleplay", showText: false, onResult: r => { log.append(h("div", { class: `bubble me ${r.pass ? "" : "weak"}` }, l[1])); i++; setTimeout(run, 700); } });
-      const hint = h("button", { class: "btn ghost sm", onclick: () => { sc.querySelector(".sc-line").classList.remove("hidden-text"); hint.remove(); } }, icon("eye", "ic xs"), "힌트 보기");
-      act.append(h("div", { class: "card role-turn" }, h("p", { class: "small muted" }, "내 차례"), h("p", { class: "role-ko" }, l[2]), hint, sc));
+      act.append(h("div", { class: "card role-turn" }, h("p", { class: "small muted" }, "내 차례"), h("p", { class: "role-ko" }, l[2]), sc));
     };
     body.append(log, act); run();
   }
   paint();
-  wrap.append(seg, speedSel, body);
+  wrap.append(hasAi ? seg : null, h("div", { class: "row gap-s rp-speed-row" }, h("span", { class: "small muted" }, "상대 말 속도"), speedSel), body);
   return wrap;
 }
 

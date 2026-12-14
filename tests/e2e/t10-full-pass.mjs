@@ -328,7 +328,7 @@ await H.go("roleplay"); await sleep(10);
 const rps = H.$$(".list-item"); const rpId = rps[(M * 4 + 1) % rps.length].getAttribute("href").split("/")[1];
 const rp = app.extras.roleplays.items.find(x => x.id === rpId);
 await H.go("roleplay/" + rpId); await sleep(20);
-if (M % 2 === 1) await H.click(".rp-speed button", "상대 말 원어민");
+if (M % 2 === 1) await H.click(".rp-speed button", "원어민");
 { const m0 = world.media.plays.length;
   await H.waitFor(() => H.$(".chat-log .bubble.ai"), 3000, "상대 첫 말");
   const b = H.$(".chat-log .bubble.ai"); const t = b.querySelector(".rp-text");

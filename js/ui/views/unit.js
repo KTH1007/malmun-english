@@ -1,6 +1,7 @@
 // 한 과 화면: 단어 -> 핵심 문장 -> 따라 말하기 -> 역할극 -> 말하기 시험 -> 내 답변 (+ AI 대화)
 // 모든 단계가 영어 소리를 먼저 들려주고, 한국어 뜻은 버튼을 눌러야 보인다. 학습자는 듣고 직접 말한다.
 import { h, icon, clear, toast, celebrate, mascot, bar } from "../dom.js";
+import { partnerBubble } from "../partner.js";
 import { speakCheck, speakButtons } from "../speak.js";
 import { speakDrill } from "../drill.js";
 import { aiChat } from "../chat.js";
@@ -205,7 +206,7 @@ function roleStep(app, u, done, unitId) {
     clear(act);
     while (i < u.dialog.length && u.dialog[i][0] === "A") {
       const l = u.dialog[i];
-      log.append(h("div", { class: "bubble ai" }, h("div", { class: "row gap-s top" }, h("div", { class: "grow" }, l[1]), h("button", { class: "icon-btn sm", "aria-label": "다시 듣기", onclick: () => app.say(l[1]) }, icon("speaker", "ic sm"))), h("button", { class: "ko-peek small", "aria-expanded": "false", onclick: e => { const b = e.currentTarget; const open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(open)); b.textContent = open ? l[2] : "뜻 보기"; } }, "뜻 보기")));
+      log.append(partnerBubble(l[1], l[2], t => app.say(t)));
       i++;
       app.say(l[1]);
     }
@@ -214,20 +215,18 @@ function roleStep(app, u, done, unitId) {
       return;
     }
     const l = u.dialog[i];
-    let hint = false;
-    const hintBtn = h("button", { class: "btn ghost sm", onclick: () => { hint = true; sc.querySelector(".sc-line").classList.remove("hidden-text"); hintBtn.remove(); } }, icon("eye", "ic xs"), "힌트 보기");
     const sc = speakCheck(app, { en: l[1], ko: "", src: unitId, showText: false, onResult: r => {
       mine++; if (r.pass) good++;
       log.append(h("div", { class: `bubble me ${r.pass ? "" : "weak"}` }, l[1], r.said && !r.pass ? h("div", { class: "small muted" }, "내가 한 말: " + r.said) : null));
       i++;
       setTimeout(run, 900);
     } });
-    act.append(h("div", { class: "card role-turn" }, h("p", { class: "small muted" }, "내 차례: 이렇게 말해 보세요"), h("p", { class: "role-ko" }, l[2]), hintBtn, sc,
+    act.append(h("div", { class: "card role-turn" }, h("p", { class: "small muted" }, "내 차례: 이렇게 말해 보세요"), h("p", { class: "role-ko" }, l[2]), sc,
       h("button", { class: "btn ghost sm", onclick: () => { log.append(h("div", { class: "bubble me weak" }, l[1])); mine++; i++; run(); } }, "모르겠어요, 넘어가기")));
     log.lastChild && log.lastChild.scrollIntoView({ block: "nearest" });
   };
   run();
-  return h("div", { class: "step" }, h("p", { class: "step-hint" }, "상대 말을 듣고, 한국어 뜻을 보며 영어로 대답해요. 막히면 힌트를 보세요."), log, act);
+  return h("div", { class: "step" }, h("p", { class: "step-hint" }, "상대 말을 듣고, 한국어 뜻을 보며 영어로 대답해요. 상대 말이 안 들리면 글자 보기, 내 대답이 막히면 영어 보기를 누르세요."), log, act);
 }
 
 // 5. 말하기 시험: 8문제를 듣고 그대로 말한다. 첫 시도로 6개 이상 통과하면 이 단계 통과
