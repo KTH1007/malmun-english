@@ -814,3 +814,5 @@ details.tip-fold summary { color: var(--muted); font-size: .9rem; padding: 4px 0
 /* 롤플레이 묶음 제목, 듣기 속도 */
 .group-h { font-size: 1rem; color: var(--muted); margin: 18px 0 8px; }
 .listen-src, .listen-speed, .rp-speed { margin-bottom: 12px; }
+/* 목록 한 줄: 제목 아래에 설명, 화살표는 오른쪽 끝에 맞춤 */
+.list-item > div, .list-item > span.grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
