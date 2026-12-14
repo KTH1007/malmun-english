@@ -29,7 +29,7 @@ function fakeAudio() {
   globalThis.Audio = class {
     constructor() { this.paused = true; }
     setAttribute() {}
-    play() { log.push({ src: this.src, rate: this.playbackRate }); this.paused = false; if (fakeAudio.block) return Promise.reject(Object.assign(new Error("x"), { name: "NotAllowedError" })); setTimeout(() => this.onended && this.onended(), 2); return Promise.resolve(); }
+    play() { log.push({ src: this.src, rate: this.playbackRate }); this.paused = false; if (fakeAudio.block) return Promise.reject(Object.assign(new Error("x"), { name: "NotAllowedError" })); if (fakeAudio.broken) { setTimeout(() => this.onerror && this.onerror(), 2); return new Promise(() => {}); } this.currentTime = 1; setTimeout(() => this.onended && this.onended(), 2); return Promise.resolve(); }
     pause() { this.paused = true; }
   };
   return log;
@@ -51,17 +51,31 @@ test("파일이 있는 문장은 <audio>로, 없는 문장은 폰 음성 합성�
   delete globalThis.Audio;
 });
 
-test("재생이 막히면 안내를 한 번 부른다", async () => {
+test("재생이 막히면 안내를 한 번 부르고 폰 음성으로라도 읽는다", async () => {
   fakeAudio(); fakeAudio.block = true;
-  let trouble = 0;
-  const fb = { available: () => true, speak: async () => true, stop() {} };
+  let trouble = 0; const said = [];
+  const fb = { available: () => true, speak: async t => { said.push(t); return true; }, stop() {} };
   const sp = new FileSpeaker(fb, { fetchJson: async () => index });
   sp.onTrouble = () => { trouble++; };
   await sp.ready;
-  assert.equal(await sp.speak("hello"), false);
-  await new Promise(r => setTimeout(r, 5));
+  assert.equal(await sp.speak("hello"), true);
   assert.equal(trouble, 1);
+  assert.deepEqual(said, ["hello"]);
   fakeAudio.block = false; delete globalThis.Audio;
+});
+
+test("파일을 못 읽으면 그 문장은 폰 음성으로, 세 번 연달아 실패하면 파일을 쓰지 않는다", async () => {
+  const log = fakeAudio(); fakeAudio.broken = true;
+  const said = [];
+  const sp = new FileSpeaker({ available: () => true, speak: async t => { said.push(t); return true; }, stop() {} }, { fetchJson: async () => index });
+  await sp.ready;
+  for (let i = 0; i < 3; i++) assert.equal(await sp.speak("hello"), true);
+  assert.deepEqual(said, ["hello", "hello", "hello"]);
+  assert.equal(log.length, 3);
+  assert.equal(sp.has("hello"), false, "세 번 실패 뒤엔 파일을 건너뜀");
+  await sp.speak("hello");
+  assert.equal(log.length, 3);
+  fakeAudio.broken = false; delete globalThis.Audio;
 });
 
 test("음성 파일 목록을 못 받으면 폰 음성 합성만 쓴다", async () => {

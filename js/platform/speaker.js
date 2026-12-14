@@ -108,7 +108,7 @@ export class ClaudeSpeaker {
 // 파일이 없는 문장(AI 답, 내가 만든 답변 등)만 폰 음성 합성으로 읽는다.
 export class FileSpeaker {
   constructor(fallback, { base = "audio/", fetchJson } = {}) {
-    this.fb = fallback; this.base = base; this.files = new Set(); this._trouble = null;
+    this.fb = fallback; this.base = base; this.files = new Set(); this._trouble = null; this.fileFails = 0;
     this.el = typeof Audio !== "undefined" ? new Audio() : null;
     if (this.el) { this.el.preload = "auto"; this.el.setAttribute("playsinline", ""); }
     this.ready = (fetchJson ? fetchJson(base + "index.json") : Promise.reject())
@@ -119,7 +119,7 @@ export class FileSpeaker {
   set onTrouble(f) { this._trouble = f; this.fb.onTrouble = f; }
   get onTrouble() { return this._trouble; }
   available() { return this.files.size > 0 || this.fb.available(); }
-  has(text) { return !!this.el && this.files.has(audioFile(text)); }
+  has(text) { return !!this.el && this.fileFails < 3 && this.files.has(audioFile(text)); }
   setupUnlock() {
     if (!this.el || typeof document === "undefined") return;
     const unlock = () => {
@@ -136,20 +136,25 @@ export class FileSpeaker {
     const el = this.el;
     return new Promise(resolve => {
       let done = false;
-      const finish = ok => { if (done) return; done = true; el.onended = el.onerror = null; clearTimeout(cap); if (this.endCur === finish) this.endCur = null; resolve(ok); };
+      const finish = ok => { if (done) return; done = true; el.onended = el.onerror = el.onplaying = null; clearTimeout(cap); if (this.endCur === finish) this.endCur = null; resolve(ok); };
+      // 파일을 못 읽거나 재생이 막히면 그 문장은 폰 음성으로 읽는다. 파일이 세 번 연달아 실패하면 이후엔 폰 음성만 쓴다
+      const viaVoice = () => { if (done) return; done = true; el.onended = el.onerror = el.onplaying = null; clearTimeout(cap); if (this.endCur === finish) this.endCur = null; this.fb.speak(text, { rate }).then(resolve, () => resolve(false)); };
       this.endCur = finish;
       el.onended = () => finish(true);
-      el.onerror = () => { finish(false); };
+      el.onplaying = () => { this.fileFails = 0; };
+      el.onerror = () => { this.fileFails++; viaVoice(); };
       el.src = this.base + audioFile(text) + ".mp3";
       const r = clamp(rate, 0.5, 2);
       el.defaultPlaybackRate = r; el.playbackRate = r;
       try { el.preservesPitch = true; el.webkitPreservesPitch = true; } catch {}
-      const cap = setTimeout(() => finish(false), 8000 + text.length * 250);
+      const cap = setTimeout(() => { if (el.currentTime < 0.05) { this.fileFails++; viaVoice(); } else finish(false); }, 8000 + text.length * 250);
       const p = el.play();
       if (p && p.catch) p.catch(err => {
         // 재생이 막히면(첫 터치 전 등) 폰 음성 합성으로라도 읽는다
-        finish(false);
+        if (err && err.name === "AbortError") return finish(false); // 다른 문장으로 바뀌며 멈춘 것
         if (err && err.name === "NotAllowedError" && this.onTrouble) this.onTrouble(1, "blocked");
+        else this.fileFails++;
+        viaVoice();
       });
       el.playbackRate = r;
     });
