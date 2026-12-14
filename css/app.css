@@ -292,7 +292,7 @@ details.sample p { margin-top: 8px; background: var(--bg); border-radius: 12px; 
 .sc-line .w.miss { color: var(--coral); text-decoration: underline wavy; text-underline-offset: 4px; }
 .chip.miss { background: var(--coral-soft); color: var(--coral); border-color: transparent; }
 .speak-check.compact .sc-line { font-size: 1rem; }
-.speak-check.compact .row.between.top { display: none; }
+.speak-check.no-line .row.between.top { display: none; }
 .g, .miss { display: inline-block; padding: 1px 6px; border-radius: 8px; margin: 2px 1px; font-weight: 700; }
 .g { background: color-mix(in srgb, var(--mint) 22%, transparent); color: var(--ink); }
 .miss { background: color-mix(in srgb, var(--coral) 22%, transparent); color: var(--coral); cursor: pointer; text-decoration: underline dotted; }

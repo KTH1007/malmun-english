@@ -1,10 +1,40 @@
 // 원어민 음성 재생. Claude 페이지에서는 Claude 음성, 설치한 앱에서는 폰의 음성 합성을 쓴다.
+//
+// 아이폰(사파리, 홈 화면 앱)에서 소리가 안 나는 원인과 대응:
+// 1) 첫 재생은 사용자가 화면을 누른 그 순간 안에서만 허용된다 -> 첫 터치 때 빈 음성과 무음 오디오로 미리 열어 둔다.
+// 2) cancel() 바로 뒤의 speak()가 삼켜지는 일이 있다 -> 말하는 중일 때만 cancel하고 잠깐 뒤에 말한다.
+// 3) 말하는 문장 객체가 메모리에서 치워지면 중간에 끊기거나 끝 신호가 안 온다 -> 끝날 때까지 붙잡아 둔다.
+// 4) 무음 스위치가 켜져 있으면 음성 합성이 조용해진다 -> 오디오 세션을 재생용으로 바꾸고, 그래도 안 나면 안내한다.
 import { capability } from "./env.js";
+import { audioFile } from "./audio-key.js";
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
+export function isIOS() {
+  const ua = navigator.userAgent || "";
+  return /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+}
+
+// 0.1초짜리 무음 WAV. 재생해 두면 아이폰이 이 페이지 소리를 미디어 소리로 다룬다.
+function silentWav() {
+  const n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVE"); w(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  w(36, "data"); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  let bin = ""; new Uint8Array(buf).forEach(b => { bin += String.fromCharCode(b); });
+  return "data:audio/wav;base64," + btoa(bin);
+}
+
 export class BrowserSpeaker {
-  constructor() { this.synth = window.speechSynthesis || null; this.voice = null; this.pickVoice(); }
+  constructor() {
+    this.synth = window.speechSynthesis || null; this.voice = null; this.cur = null;
+    this.ios = isIOS(); this.unlocked = false; this.onTrouble = null; this.fails = 0;
+    this.pickVoice();
+    this.setupUnlock();
+  }
   available() { return !!this.synth; }
   pickVoice() {
     if (!this.synth) return;
@@ -14,25 +44,50 @@ export class BrowserSpeaker {
     };
     choose();
     if (this.synth.addEventListener) this.synth.addEventListener("voiceschanged", choose);
+    else this.synth.onvoiceschanged = choose;
+  }
+  // 첫 터치 때 한 번: 오디오 세션을 재생용으로, 무음 오디오 재생, 소리 없는 음성 한 마디
+  setupUnlock() {
+    if (!this.synth || typeof document === "undefined") return;
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}
+    const unlock = () => {
+      if (this.unlocked) return;
+      this.unlocked = true;
+      try { const a = new Audio(silentWav()); a.setAttribute("playsinline", ""); a.play().catch(() => {}); } catch {}
+      try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.lang = "en-US"; this.synth.speak(u); } catch {}
+      ["touchend", "pointerup", "click", "keydown"].forEach(t => document.removeEventListener(t, unlock, true));
+    };
+    ["touchend", "pointerup", "click", "keydown"].forEach(t => document.addEventListener(t, unlock, true));
   }
   speak(text, { rate = 1 } = {}) {
     if (!this.synth) return Promise.resolve(false);
     return new Promise(resolve => {
-      this.synth.cancel();
+      let settled = false, started = false;
+      const done = ok => { if (settled) return; settled = true; clearTimeout(watch); clearTimeout(cap); if (this.cur === u) this.cur = null; resolve(ok); };
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = "en-US"; u.rate = clamp(rate, 0.5, 1.6);
-      if (this.voice) u.voice = this.voice;
-      u.onend = () => resolve(true); u.onerror = () => resolve(false);
-      this.synth.speak(u);
-      setTimeout(() => resolve(false), 4000 + text.length * 180);
+      u.lang = "en-US"; u.rate = clamp(rate, 0.5, 1.6); u.volume = 1;
+      // 아이폰은 기본 영어 음성이 가장 안정적이라 목소리를 직접 고르지 않는다
+      if (this.voice && !this.ios) u.voice = this.voice;
+      u.onstart = () => { started = true; this.fails = 0; };
+      u.onend = () => done(true);
+      u.onerror = e => { if (e && (e.error === "interrupted" || e.error === "canceled")) return done(false); fail(); };
+      const fail = () => { if (settled) return; this.fails++; if (this.onTrouble) this.onTrouble(this.fails); done(false); };
+      this.cur = u; // 끝날 때까지 붙잡아 둔다
+      // 2.5초 안에 시작도 끝도 없으면 소리가 안 난 것으로 본다
+      const watch = setTimeout(() => { if (!started && !settled) fail(); }, 2500);
+      const cap = setTimeout(() => done(started), 6000 + text.length * 200);
+      const go = () => { try { this.synth.resume && this.synth.resume(); this.synth.speak(u); } catch { fail(); } };
+      if (this.synth.speaking || this.synth.pending) { this.synth.cancel(); setTimeout(go, 80); } else go();
     });
   }
-  stop() { if (this.synth) this.synth.cancel(); }
+  stop() { if (this.synth && (this.synth.speaking || this.synth.pending)) this.synth.cancel(); }
 }
 
 export class ClaudeSpeaker {
   constructor(fallback) { this.fallback = fallback; this.off = false; this.tts = null; this.ready = capability("tts").then(t => { this.tts = t; return t; }); }
   available() { return (!!this.tts && !this.off) || this.fallback.available(); }
+  set onTrouble(f) { this.fallback.onTrouble = f; }
+  get onTrouble() { return this.fallback.onTrouble; }
   async speak(text, { rate = 1 } = {}) {
     const t = this.tts || (await this.ready);
     if (!t || this.off) return this.fallback.speak(text, { rate });
@@ -48,3 +103,62 @@ export class ClaudeSpeaker {
   }
   stop() { try { this.tts && this.tts.stop(); } catch {} this.fallback.stop(); }
 }
+
+// 미리 만든 음성 파일을 <audio>로 튼다. 아이폰 무음 스위치가 켜져 있어도 미디어 소리로 들린다.
+// 파일이 없는 문장(AI 답, 내가 만든 답변 등)만 폰 음성 합성으로 읽는다.
+export class FileSpeaker {
+  constructor(fallback, { base = "audio/", fetchJson } = {}) {
+    this.fb = fallback; this.base = base; this.files = new Set(); this._trouble = null;
+    this.el = typeof Audio !== "undefined" ? new Audio() : null;
+    if (this.el) { this.el.preload = "auto"; this.el.setAttribute("playsinline", ""); }
+    this.ready = (fetchJson ? fetchJson(base + "index.json") : Promise.reject())
+      .then(j => { this.files = new Set(j.files || []); }).catch(() => {});
+    this.endCur = null;
+    this.setupUnlock();
+  }
+  set onTrouble(f) { this._trouble = f; this.fb.onTrouble = f; }
+  get onTrouble() { return this._trouble; }
+  available() { return this.files.size > 0 || this.fb.available(); }
+  has(text) { return !!this.el && this.files.has(audioFile(text)); }
+  setupUnlock() {
+    if (!this.el || typeof document === "undefined") return;
+    const unlock = () => {
+      ["touchend", "pointerup", "click", "keydown"].forEach(t => document.removeEventListener(t, unlock, true));
+      if (this.endCur) return; // 이미 무언가 재생 중
+      try { this.el.src = SILENT(); this.el.play().catch(() => {}); } catch {}
+    };
+    ["touchend", "pointerup", "click", "keydown"].forEach(t => document.addEventListener(t, unlock, true));
+  }
+  async speak(text, { rate = 1 } = {}) {
+    if (!this.files.size) await Promise.race([this.ready, new Promise(r => setTimeout(r, 1500))]);
+    if (!this.has(text)) return this.fb.speak(text, { rate });
+    this.stop();
+    const el = this.el;
+    return new Promise(resolve => {
+      let done = false;
+      const finish = ok => { if (done) return; done = true; el.onended = el.onerror = null; clearTimeout(cap); if (this.endCur === finish) this.endCur = null; resolve(ok); };
+      this.endCur = finish;
+      el.onended = () => finish(true);
+      el.onerror = () => { finish(false); };
+      el.src = this.base + audioFile(text) + ".mp3";
+      const r = clamp(rate, 0.5, 2);
+      el.defaultPlaybackRate = r; el.playbackRate = r;
+      try { el.preservesPitch = true; el.webkitPreservesPitch = true; } catch {}
+      const cap = setTimeout(() => finish(false), 8000 + text.length * 250);
+      const p = el.play();
+      if (p && p.catch) p.catch(err => {
+        // 재생이 막히면(첫 터치 전 등) 폰 음성 합성으로라도 읽는다
+        finish(false);
+        if (err && err.name === "NotAllowedError" && this.onTrouble) this.onTrouble(1, "blocked");
+      });
+      el.playbackRate = r;
+    });
+  }
+  stop() {
+    if (this.el) { try { this.el.pause(); } catch {} }
+    if (this.endCur) this.endCur(false);
+    this.fb.stop();
+  }
+}
+let _silent = null;
+function SILENT() { return _silent || (_silent = silentWav()); }

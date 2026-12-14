@@ -32,7 +32,7 @@ export function profileView(app) {
           h("div", { class: "row between" }, h("b", null, a.title), speakButtons(app, a.text)),
           h("p", { class: "small muted" }, a.q),
           h("p", { class: "answer-text" }, a.text),
-          speakCheck(app, { en: a.text, src: "profile", compact: true }),
+          speakCheck(app, { en: a.text, src: "profile", compact: true, hideLine: true }),
           h("div", { class: "row gap wrap" },
             h("button", { class: "btn ghost sm", onclick: () => {
               app.store.update(s => { s.scripts["my-" + a.id] = { text: a.text, t: Date.now() }; });

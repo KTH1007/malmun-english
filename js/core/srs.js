@@ -54,3 +54,28 @@ export function counts(state, today) {
     mastered: all.filter(isMastered).length
   };
 }
+
+// 뜻 없이 들어간 단어(말하기에서 놓친 단어)는 수업 단어에서 뜻을 찾아 채우고, 못 찾으면 뺀다.
+// 뜻이 없으면 복습 문제를 만들 수 없어서 복습 개수만 차지한다.
+export function fillMeanings(state, words) {
+  const dict = new Map();
+  for (const [en, ko] of words) { const k = String(en).toLowerCase().trim(); if (ko && !dict.has(k)) dict.set(k, ko); }
+  let changed = 0;
+  for (const [k, it] of Object.entries(state.srs)) {
+    if (it.type !== "word" || it.ko) continue;
+    const ko = dict.get(String(it.en).toLowerCase().trim());
+    if (ko) it.ko = ko; else delete state.srs[k];
+    changed++;
+  }
+  return changed;
+}
+
+// 수업 안에서 자동으로 내는 복습. 수업이 길어지지 않게 개수를 묶는다.
+// start: 과를 시작할 때 오늘 복습할 것 중 앞에서부터
+// end: 과를 끝낼 때 방금 이 과에서 틀려서 오늘 다시 볼 것
+export const AUTO_LIMIT = 5;
+export function autoReview(state, today, { mode = "start", src = "", limit = AUTO_LIMIT } = {}) {
+  const all = dueItems(state, today, 500);
+  const pick = mode === "end" ? all.filter(it => it.src === src && it.due === today) : all;
+  return pick.slice(0, limit);
+}

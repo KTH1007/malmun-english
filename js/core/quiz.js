@@ -100,7 +100,7 @@ export function checkpointQuiz(units, globalWords, seed, { canListen = true } = 
 // 복습 시험: 큐에 쌓인 항목으로 문제를 만든다.
 export function reviewQuiz(items, globalWords, seed) {
   const r = rng(seed);
-  return items.map(it => {
+  return items.filter(it => it.ko).map(it => {
     if (it.type === "word") {
       const w = [it.en, it.ko];
       return { ...(r() < 0.5 ? mcEnKo(w, globalWords, r) : mcKoEn(w, globalWords, r)), srsKey: it.key };

@@ -19,7 +19,8 @@ const toasts = () => H.$$(".toast").map(H.text).join(" | ");
 await H.click(".mic");
 assert.match(H.text(mic()), /듣는 중/);
 await H.waitFor(() => !/듣는 중/.test(H.text(mic())), 6000, "4초 뒤 자동 해제");
-assert.match(toasts(), /시작되지 않았어요/);
+assert.match(H.text(H.$(".sc-result")), /못 알아들었어요.*시작되지 않았어요/, "결과 칸에 이유가 남음");
+assert.ok(H.byText(".sc-result button", "타이핑으로"), "결과 칸에 타이핑 버튼");
 assert.equal(H.$(".sc-type").hidden, false, "타이핑 칸이 열림");
 log("응답 없는 음성 인식: 4초 뒤 말하기 버튼이 풀리고 타이핑 칸 열림");
 
@@ -27,7 +28,9 @@ log("응답 없는 음성 인식: 4초 뒤 말하기 버튼이 풀리고 타이�
 await H.click(".mic");
 await sleep(300);
 await H.click(".mic");
-await H.waitFor(() => !/듣는 중/.test(H.text(mic()) || ""), 3500, "끝내기 탭 뒤 자동 해제");
+assert.match(H.text(mic()), /확인하는 중/, "탭하면 바로 확인 중으로 바뀜");
+await H.waitFor(() => !/듣는 중|확인하는 중/.test(H.text(mic()) || ""), 3500, "끝내기 탭 뒤 자동 해제");
+assert.match(H.text(H.$(".sc-result")), /못 알아들었어요/, "탭 뒤 결과 칸이 보임");
 log("듣는 중 다시 탭: 브라우저가 조용해도 1.5초 안에 풀림");
 
 // 3) 두 번 멈추면 이 기기에선 음성 인식을 끄고 타이핑으로만 (마이크 버튼 숨김)

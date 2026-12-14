@@ -1,7 +1,8 @@
 // 앱 조립: 환경에 맞는 부품(음성, 마이크, AI, 저장)을 골라 끼우고 화면을 연결한다.
 import { env } from "./platform/env.js";
-import { BrowserSpeaker, ClaudeSpeaker } from "./platform/speaker.js";
+import { BrowserSpeaker, ClaudeSpeaker, FileSpeaker } from "./platform/speaker.js";
 import { BrowserListener, ClaudeListener } from "./platform/listener.js";
+import { fillMeanings } from "./core/srs.js";
 import { MicRecorder, RecordingStore } from "./platform/recorder.js";
 import { ClaudeTutor, NoTutor } from "./platform/tutor.js";
 import { DbRemote, NoRemote } from "./platform/remote.js";
@@ -50,7 +51,15 @@ export class App {
     this.env = env;
     const browserSpeaker = new BrowserSpeaker();
     const browserListener = new BrowserListener();
-    this.speaker = env.hasClaude ? new ClaudeSpeaker(browserSpeaker) : browserSpeaker;
+    const fetchJson = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
+    // 설치한 앱과 GitHub 페이지: 미리 만든 음성 파일 먼저 (무음 모드에서도 들림), 없으면 폰 음성 합성
+    this.speaker = env.hasClaude ? new ClaudeSpeaker(browserSpeaker) : new FileSpeaker(browserSpeaker, { fetchJson });
+    // 소리가 안 나면 한 번 안내 (무음 스위치, 볼륨)
+    let hinted = 0;
+    this.speaker.onTrouble = () => {
+      if (Date.now() - hinted < 60000) return; hinted = Date.now();
+      toast("소리가 안 나면 볼륨을 올리고, 블루투스 이어폰 연결을 확인해 주세요. 폰 음성으로 읽는 문장은 무음 모드에서 조용할 수 있어요.", "warn", 6000);
+    };
     this.listener = env.hasClaude ? new ClaudeListener(browserListener) : browserListener;
     this.recorder = env.artifact ? { available: () => false, recording: () => false } : new MicRecorder();
     this.recStore = new RecordingStore();
@@ -72,6 +81,7 @@ export class App {
       const idx = await this.content.index();
       this.index = idx;
       this.track = await this.content.track(currentTrack(this.store.state));
+      this.store.update(s => { fillMeanings(s, this.track.allWords); });
       const [roleplays, mock, daily, glossary] = await Promise.all(["roleplays", "mock", "daily", "glossary"].map(n => this.content.extra(n)));
       this.extras = { roleplays, mock, daily };
       this.glossaryBase = glossary || {};
@@ -202,10 +212,37 @@ export class App {
     this.notifier.updatePayload(this.notifyPayload());
   }
 
+  // 지금 쓰는 앱 버전 (서비스 워커에게 묻는다)
+  swVersion() {
+    const c = typeof navigator !== "undefined" && navigator.serviceWorker && navigator.serviceWorker.controller;
+    if (!c) return Promise.resolve(null);
+    return new Promise(res => { const ch = new MessageChannel(); ch.port1.onmessage = e => res(e.data); c.postMessage("version", [ch.port2]); setTimeout(() => res(null), 1500); });
+  }
+  // 업데이트 확인: 새 버전이 있으면 아래 알림이 뜨고, 없으면 최신이라고 알려 준다
+  async checkUpdate() {
+    if (!this.reg) return "none";
+    try { await this.reg.update(); } catch { return "offline"; }
+    await new Promise(r => setTimeout(r, 1500));
+    return this.reg.waiting || this.reg.installing ? "found" : "latest";
+  }
+  // 음성 파일 전부 받아 두기 (오프라인에서도 소리)
+  cacheAllAudio(onProgress) {
+    const c = navigator.serviceWorker && navigator.serviceWorker.controller;
+    const files = this.speaker.files ? [...this.speaker.files].map(f => "audio/" + f + ".mp3") : [];
+    if (!c || !files.length) return Promise.resolve(false);
+    return new Promise(res => {
+      const ch = new MessageChannel();
+      ch.port1.onmessage = e => { onProgress && onProgress(e.data); if (e.data.finished) res(true); };
+      c.postMessage({ type: "cache-audio", files }, [ch.port2]);
+    });
+  }
+
   async registerSw() {
     if (!env.canSw) return;
     try {
-      const reg = await navigator.serviceWorker.register("sw.js");
+      // sw.js는 HTTP 캐시를 거치지 않고 매번 서버에서 확인한다 (홈 화면 앱에 업데이트가 늦게 가는 걸 막는다)
+      const reg = await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
+      this.reg = reg;
       this.notifier = new Notifier(reg);
       this.updateNotifyPayload();
       const showUpdate = w => {
@@ -220,6 +257,8 @@ export class App {
       let reloaded = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded) { reloaded = true; location.reload(); } });
       setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+      // 홈 화면 앱은 껐다 켜도 새로 열리지 않고 이어지는 일이 많아서, 다시 볼 때마다 확인한다
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
     } catch (e) { console.warn("sw", e); }
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); this.installPrompt = e; });
   }

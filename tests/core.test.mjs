@@ -428,3 +428,31 @@ test("모의고사 사전 설문: 고른 주제에서만 나오고, 난이도를
   const one = O.buildMock(mock, 9, { topics: [topics[0]] });
   assert.equal(one.length, 15);
 });
+
+test("자동 복습: 과 시작은 오늘 볼 것 5개까지, 과 끝은 이 과에서 오늘 틀린 것만", async () => {
+  const { addMiss, markResult, autoReview, fillMeanings, dueItems } = await import("../js/core/srs.js");
+  const st = { srs: {} };
+  const t = "2026-12-14";
+  for (let i = 0; i < 8; i++) addMiss(st, { type: "sentence", en: "Sentence number " + i, ko: "문장 " + i, src: i < 3 ? "u1" : "u2" }, t);
+  assert.equal(autoReview(st, t, { mode: "start" }).length, 5, "시작 복습은 5개까지");
+  const end = autoReview(st, t, { mode: "end", src: "u1" });
+  assert.equal(end.length, 3); assert.ok(end.every(x => x.src === "u1"));
+  // 맞히면 내일, 그다음 3일 뒤. 틀리면 내일 처음부터.
+  const k = end[0].key;
+  markResult(st, k, true, t); assert.equal(st.srs[k].due, "2026-12-15");
+  markResult(st, k, true, "2026-12-15"); assert.equal(st.srs[k].due, "2026-12-18");
+  markResult(st, k, false, "2026-12-18"); assert.equal(st.srs[k].due, "2026-12-19"); assert.equal(st.srs[k].box, 1);
+  assert.equal(autoReview(st, t, { mode: "end", src: "u1" }).length, 2, "푼 것은 오늘 다시 안 나옴");
+  // 뜻 없는 단어: 수업 단어에서 뜻을 찾고, 없으면 뺀다
+  addMiss(st, { type: "word", en: "Hello", ko: "" }, t); addMiss(st, { type: "word", en: "zzzq", ko: "" }, t);
+  fillMeanings(st, [["hello", "안녕하세요"]]);
+  assert.equal(st.srs["word:hello"].ko, "안녕하세요"); assert.ok(!st.srs["word:zzzq"]);
+  assert.ok(dueItems(st, t, 100).every(x => x.ko));
+});
+
+test("복습 문제는 뜻이 없는 항목을 건너뛴다", async () => {
+  const { reviewQuiz } = await import("../js/core/quiz.js");
+  const words = [["apple", "사과"], ["book", "책"], ["cat", "고양이"], ["dog", "개"], ["egg", "달걀"]];
+  const qs = reviewQuiz([{ key: "a", type: "word", en: "apple", ko: "사과" }, { key: "b", type: "word", en: "xx", ko: "" }], words, 1);
+  assert.equal(qs.length, 1); assert.ok(qs[0].choices.every(c => c));
+});

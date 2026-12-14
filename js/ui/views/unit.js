@@ -6,8 +6,8 @@ import { aiChat } from "../chat.js";
 import * as P from "../../core/progress.js";
 import * as G from "../../core/game.js";
 import { XP, starsFor } from "../../core/game.js";
-import { unitQuiz } from "../../core/quiz.js";
-import { addMiss } from "../../core/srs.js";
+import { unitQuiz, reviewQuiz } from "../../core/quiz.js";
+import { addMiss, autoReview } from "../../core/srs.js";
 import { parseTemplate, fillTemplate } from "../../core/opic.js";
 import { compare, PASS } from "../../core/match.js";
 
@@ -39,9 +39,12 @@ export function unitView(app, unitId, stepArg) {
     app.store.update(s => { const r = P.unitRec(s, unitId); r.steps[key] = 1; r.t = Date.now(); });
     if (!before) app.award((STEP_XP[key] || 0) + extraXp, P.STEPS.concat(P.OPTIONAL_STEPS).find(x => x.key === key).label);
     finishUnitIfReady();
+    // 다음은 아직 안 끝낸 단계. 다 끝났으면 (뒤에 남은 단계가 이미 끝난 경우 포함) 마무리 화면으로
+    const done = app.store.state.units[unitId].steps;
     const i = steps.findIndex(x => x.key === key);
-    const nxt = steps[i + 1];
-    if (nxt && nxt.key !== "ai") { cur = nxt.key; paint(); }
+    const left = steps.filter(x => x.key !== "ai" && !done[x.key]);
+    const nxt = left.find(x => steps.indexOf(x) > i) || left[0];
+    if (nxt) { cur = nxt.key; paint(); }
     else paintDone();
   };
 
@@ -64,6 +67,17 @@ export function unitView(app, unitId, stepArg) {
 
   const paintDone = () => {
     paintStepper();
+    // 이 과에서 틀린 것이 있으면 끝내기 전에 바로 한 번 더 (최대 5개)
+    const again = autoReview(app.store.state, app.today(), { mode: "end", src: unitId });
+    if (again.length && !endReviewed) {
+      endReviewed = true;
+      clear(body).append(autoReviewCard(app, again, {
+        title: "방금 틀린 것 다시",
+        sub: `이 과에서 틀리거나 헷갈린 ${again.length}개를 한 번 더 풀어요. 맞히면 오늘 한 번 더, 그다음 내일 다시 나와요.`,
+        onDone: () => paintDone()
+      }));
+      return;
+    }
     const s = app.store.state;
     const nextId = P.nextUnit(s, tr.order);
     clear(body).append(h("div", { class: "card center done-card" }, mascot("wow", 96),
@@ -73,6 +87,7 @@ export function unitView(app, unitId, stepArg) {
       h("a", { class: "btn ghost", href: "#home" }, "학습 지도로")));
   };
 
+  let endReviewed = false;
   const paint = () => {
     paintStepper();
     clear(body);
@@ -81,7 +96,16 @@ export function unitView(app, unitId, stepArg) {
     body.append(fn(app, u, k => complete(cur, k || 0), unitId));
     stepper.querySelector(".on")?.scrollIntoView({ inline: "center", block: "nearest" });
   };
-  paint();
+  const warm = autoReview(app.store.state, app.today(), { mode: "start" });
+  if (warm.length) {
+    paintStepper();
+    body.append(autoReviewCard(app, warm, {
+      title: "복습 먼저",
+      sub: `전에 틀린 것 중 오늘 볼 ${warm.length}개를 먼저 풀고 수업을 시작해요.`,
+      skip: true,
+      onDone: () => paint()
+    }));
+  } else paint();
   return h("div", { class: "page unit" },
     h("div", { class: "unit-head" },
       h("div", null, h("span", { class: "eyebrow" }, `${no}과`), h("h1", null, u.title), h("p", { class: "muted small" }, u.goal))),
@@ -104,7 +128,7 @@ function wordsStep(app, u, done, unitId) {
         h("span", { class: "small muted" }, `단어 ${i + 1}/${u.words.length}`),
         h("div", { class: "flash-en" }, en), h("div", { class: "flash-ko" }, ko),
         h("div", { class: "row center gap" }, speakButtons(app, en))),
-      speakCheck(app, { en, ko, src: unitId, compact: true, record: false }),
+      speakCheck(app, { en, ko, src: unitId, compact: true, record: false, hideLine: true }),
       h("div", { class: "row gap two" },
         h("button", { class: "btn ghost", onclick: () => next(false) }, "헷갈려요"),
         h("button", { class: "btn primary", onclick: () => next(true) }, "알아요")));
@@ -267,4 +291,18 @@ function aiStep(app, u, done, unitId) {
   return h("div", { class: "step" },
     h("p", { class: "step-hint" }, `${u.title} 주제로 AI 선생님과 이야기해요. 이 과에서 배운 문장을 써 보세요.`),
     aiChat(app, { partner: "a kind, patient English tutor", setting: `Practice small talk about: ${u.title} (${u.goal}). Useful sentences: ${u.patterns.map(p => p.en).join(" / ")}`, goal: "use 2-3 sentences from this lesson", maxTurns: 6, onTurn: n => { if (n >= 3 && !marked) { marked = true; app.store.update(s => { P.unitRec(s, unitId).steps.ai = 1; }); app.award(XP.ai, "AI 대화"); } } }));
+}
+
+// 수업 안 자동 복습 카드: 복습 큐 문제를 그대로 풀고, 결과는 복습 시험과 같은 간격 규칙을 따른다.
+function autoReviewCard(app, items, { title, sub, skip = false, onDone }) {
+  const qs = reviewQuiz(items, app.track.allWords, Date.now());
+  if (!qs.length) { setTimeout(onDone, 0); return h("div"); }
+  return h("div", { class: "stack auto-review" },
+    h("div", { class: "card" },
+      h("div", { class: "row between" }, h("h2", null, title), skip ? h("button", { class: "btn ghost sm", onclick: () => onDone() }, "나중에") : null),
+      h("p", { class: "muted small" }, sub)),
+    quizRunner(app, qs, { review: true, src: "auto-review", onEach: ok => { if (ok) app.award(XP.review); }, onFinish: ({ correct, total }) =>
+      h("div", { class: "card center" }, mascot(correct === total ? "wow" : "happy", 72), h("h2", null, `복습 ${correct}/${total}`),
+        h("p", { class: "muted" }, correct === total ? "다 맞혔어요." : "틀린 건 내일 다시 나와요."),
+        h("button", { class: "btn primary", onclick: () => onDone() }, "계속하기")) }));
 }

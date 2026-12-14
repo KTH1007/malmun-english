@@ -70,6 +70,7 @@ export function meView(app) {
     notifyBlock(app, set));
 
   const install = installBlock(app);
+  const sound = soundBlock(app);
 
   const sync = h("section", { class: "card" }, h("h2", null, "기록 옮기기"),
     h("p", { class: "small muted" }, app.env.hasClaude ? "Claude 계정으로 연 페이지는 진도가 계정에 저장돼요. 설치한 앱과는 아래 코드로 옮겨요." : "다른 폰이나 브라우저로 옮길 때 코드를 복사해 붙여 넣어요. 내 정보와 녹음은 들어가지 않아요."),
@@ -83,7 +84,7 @@ export function meView(app) {
     gradeNote(),
     h("p", { class: "small muted" }, `콘텐츠 ${app.index.contentVersion}  |  ${app.env.artifact ? "Claude 페이지" : app.env.standalone ? "설치한 앱" : "브라우저"}`));
 
-  return h("div", { class: "me" }, head, stats, weekSec, badgeSec, mockSec, settings, install, sync, honest);
+  return h("div", { class: "me" }, head, stats, weekSec, badgeSec, mockSec, settings, sound, install, sync, honest);
 }
 
 function statBox(ic, v, l) { return h("div", { class: "stat-box" }, icon(ic), h("b", null, v), h("span", { class: "small muted" }, l)); }
@@ -137,4 +138,30 @@ function installBlock(app) {
     h("li", null, "안드로이드 크롬: 오른쪽 위 점 세 개 -> 홈 화면에 추가 또는 앱 설치"),
     h("li", null, "아이폰 사파리: 아래 공유 버튼 -> 홈 화면에 추가 -> 추가")));
   return sec;
+}
+
+// 소리 테스트, 음성 파일 받아 두기, 앱 버전과 업데이트 확인
+function soundBlock(app) {
+  const fileVoice = !!(app.speaker.files && app.speaker.files.size);
+  const status = h("p", { class: "small muted" });
+  const ver = h("p", { class: "small muted" }, "앱 버전 확인 중");
+  app.swVersion().then(v => { ver.textContent = v ? `앱 버전 ${v}` : "앱 버전: 브라우저에서 바로 연 상태"; });
+  const dl = h("button", { class: "btn ghost sm", onclick: async () => {
+    dl.disabled = true; status.textContent = "받는 중이에요";
+    const ok = await app.cacheAllAudio(p => { status.textContent = `소리 파일 ${p.done}/${p.total}`; });
+    status.textContent = ok ? "다 받았어요. 인터넷이 없어도 소리가 나요." : "지금은 받을 수 없어요. 앱을 한 번 새로 연 뒤 다시 해 주세요.";
+    dl.disabled = false;
+  } }, "소리 파일 모두 받기 (약 20MB)");
+  const upd = h("button", { class: "btn ghost sm", onclick: async () => {
+    upd.disabled = true;
+    const r = await app.checkUpdate();
+    toast(r === "found" ? "새 버전이 있어요. 아래 업데이트 버튼을 눌러 주세요." : r === "latest" ? "최신 버전이에요." : r === "offline" ? "인터넷이 연결되지 않았어요." : "브라우저에서 바로 연 상태라 늘 최신이에요.", r === "found" ? "good" : "");
+    upd.disabled = false;
+  } }, "업데이트 확인");
+  return h("section", { class: "card settings" }, h("h2", null, "소리와 버전"),
+    h("div", { class: "set-row" }, h("div", null, h("b", null, "소리 테스트"),
+      h("p", { class: "small muted" }, fileVoice ? "수업 문장은 미리 녹음한 원어민 음성이라 무음 모드에서도 들려요. 안 들리면 볼륨을 올려 주세요." : "폰 음성으로 읽어요. 아이폰 무음 모드에서는 작게 들리거나 안 들릴 수 있어요.")),
+      h("button", { class: "btn ghost sm", onclick: () => app.say("Hello! Can you hear me?") }, icon("speaker", "ic sm"), "듣기")),
+    fileVoice && !app.env.hasClaude ? h("div", { class: "set-row col" }, h("b", null, "인터넷 없이 듣기"), dl, status) : null,
+    h("div", { class: "set-row" }, h("div", null, h("b", null, "업데이트"), ver), upd));
 }

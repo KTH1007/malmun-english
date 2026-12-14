@@ -10,7 +10,7 @@ export function speakButtons(ctx, text) {
     h("button", { class: "icon-btn", "aria-label": "천천히 듣기", title: "천천히", onclick: () => ctx.say(text, 0.7) }, icon("turtle")));
 }
 
-export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, compact = false, record = true }) {
+export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, compact = false, record = true, hideLine = false }) {
   const out = h("div", { class: "sc-result", "aria-live": "polite" });
   const live = h("div", { class: "sc-live muted" });
   const words = en.split(/\s+/).map(w => h("span", { class: "w" }, w, " "));
@@ -26,49 +26,67 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, c
   let safety = null;
   function resetMic() {
     listening = false; clearTimeout(safety);
+    micBtn.disabled = false;
     micBtn.classList.remove("on"); micBtn.lastChild.textContent = "말하기";
+    live.textContent = "";
   }
+  function openTyping() { typeRow.hidden = false; typing.focus(); }
   function toTyping(msg) {
-    toast(msg, "warn", 3200);
     if (!ctx.listener.available()) micBtn.hidden = true;
-    typeRow.hidden = false; typing.focus();
+    noResult(msg);
+    typeRow.hidden = false;
+  }
+  // 알아듣지 못했을 때도 화면에 결과 칸을 남긴다. 토스트만 띄우면 반영됐는지 알 수 없어서.
+  function noResult(msg) {
+    words.forEach(el => el.classList.remove("ok", "miss"));
+    clear(out).append(
+      h("div", { class: "sc-score bad" }, h("span", null, "못 알아들었어요")),
+      h("div", { class: "small" }, msg),
+      h("div", { class: "row gap-s wrap" },
+        !micBtn.hidden && ctx.listener.available() ? h("button", { class: "btn sm", onclick: () => toggleMic() }, icon("mic", "ic sm"), "다시 말하기") : null,
+        h("button", { class: "btn ghost sm", onclick: () => openTyping() }, "타이핑으로"),
+        h("button", { class: "btn ghost sm", onclick: () => ctx.say(en) }, icon("speaker", "ic sm"), "원어민 듣기"),
+        canRec ? h("button", { class: "btn ghost sm", onclick: () => toggleRec() }, icon("wave", "ic sm"), "녹음해서 들어 보기") : null)
+    );
   }
   function toggleMic() {
     if (listening) {
-      // 끝내기를 눌렀는데 브라우저가 대답이 없으면 2.5초 뒤 화면만이라도 풀어 준다.
+      // 탭하면 바로 확인 중으로 바꾸고, 브라우저가 대답이 없으면 2.5초 뒤 화면을 스스로 푼다.
+      micBtn.disabled = true; micBtn.lastChild.textContent = "확인하는 중";
       ctx.listener.stop();
       clearTimeout(safety);
       safety = setTimeout(() => {
         if (!listening) return;
-        const heard = live.textContent.trim();
+        const heard = live.textContent.replace(/^듣고 있어요.*$/, "").trim();
         resetMic();
-        if (heard) judge(heard, "voice"); else toTyping("음성 인식이 대답하지 않았어요. 타이핑으로 해 볼게요");
+        if (heard) judge(heard, "voice"); else toTyping("음성 인식이 대답하지 않았어요. 다시 말하거나 타이핑으로 해 보세요.");
       }, 2500);
       return;
     }
     if (ctx.recorder.recording && ctx.recorder.recording()) { ctx.recorder.stop(); recBtn.classList.remove("on"); }
     listening = true; micBtn.classList.add("on"); micBtn.lastChild.textContent = "듣는 중, 다 말했으면 탭";
-    live.textContent = "";
+    live.textContent = "듣고 있어요. 들리는 말이 여기에 바로 적혀요";
+    clear(out);
     ctx.speaker.stop();
     ctx.listener.start({
       lang: "en-US",
-      onPartial: t => { live.textContent = t; },
+      onPartial: t => { if (t) live.textContent = t; },
       onEnd: ({ text, error }) => {
         if (!listening) return;
+        // 다른 화면으로 넘어가며 끊긴 경우만 조용히 끝낸다
+        if (error === "aborted" && !out.isConnected) { resetMic(); return; }
         resetMic();
         if (text) { judge(text, "voice"); return; }
         if (["not-allowed", "service-not-allowed", "not_granted"].includes(error)) {
-          toTyping("마이크 권한이 꺼져 있어요. 설정에서 마이크를 허용하거나 타이핑으로 연습해요");
+          toTyping("마이크나 음성 인식 권한이 꺼져 있어요. 아이폰 설정 -> Safari -> 마이크를 허용하거나 타이핑으로 연습해요.");
         } else if (error === "no-start") {
           toTyping(ctx.listener.available()
-            ? "음성 인식이 시작되지 않았어요. 한 번 더 눌러 보거나 타이핑으로 해 보세요"
-            : "이 폰에서는 음성 인식이 멈춰서 타이핑으로 바꿨어요. 홈 화면 앱이라면 사파리에서 열면 될 수도 있어요");
+            ? "음성 인식이 시작되지 않았어요. 한 번 더 눌러 보거나 타이핑으로 해 보세요."
+            : "이 폰의 이 화면에서는 음성 인식이 멈춰서 타이핑으로 바꿨어요. 홈 화면 앱이라면 사파리에서 열면 될 수도 있어요.");
         } else if (["start-failed", "unavailable", "audio-capture", "network", "error"].includes(error)) {
-          toTyping("음성 인식을 쓸 수 없어서 타이핑으로 바꿨어요");
-        } else if (error === "aborted") {
-          // 다른 화면으로 넘어가며 끊긴 경우라 아무 말도 하지 않는다
+          toTyping("음성 인식을 쓸 수 없어서 타이핑으로 바꿨어요.");
         } else {
-          toast("소리가 안 들렸어요. 조금 더 크게, 폰 가까이에서 말해 볼까요?", "warn");
+          noResult("소리가 글자로 안 바뀌었어요. 말을 시작하고 1초쯤 뒤에 끝까지 말한 다음 탭해 보세요. 폰을 입 가까이 대면 더 잘 들려요.");
         }
       }
     });
@@ -77,14 +95,28 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, c
     if (ctx.recorder.recording()) {
       const blob = await ctx.recorder.stop();
       recBtn.classList.remove("on");
-      if (blob && blob.size > 1000) { await ctx.recStore.save(en, ko, blob); toast("녹음을 저장했어요. 연습 탭에서 전후를 비교할 수 있어요", "ok"); }
+      if (blob && blob.size > 1000) {
+        try { await ctx.recStore.save(en, ko, blob); } catch {}
+        playMine(blob);
+        toast("내 녹음을 들려 드려요. 원어민 소리와 비교해 보세요", "ok");
+      } else toast("녹음된 소리가 없어요. 조금 더 길게 말해 보세요", "warn");
       return;
     }
     if (listening) { toast("말하기가 끝난 뒤에 녹음해 주세요", "warn"); return; }
-    try { await ctx.recorder.start(); recBtn.classList.add("on"); toast("녹음 중이에요. 다시 누르면 저장해요"); }
+    try { await ctx.recorder.start(); recBtn.classList.add("on"); toast("녹음 중이에요. 다 말했으면 녹음 버튼을 다시 눌러요"); }
     catch { toast("마이크 권한이 없어 녹음할 수 없어요", "warn"); recBtn.hidden = true; }
   }
 
+  let mine = null;
+  function playMine(blob) {
+    try {
+      if (mine) URL.revokeObjectURL(mine.src);
+      mine = new Audio(URL.createObjectURL(blob));
+      mine.play().catch(() => {});
+      const btn = h("button", { class: "btn ghost sm mine", onclick: () => { mine.currentTime = 0; mine.play().catch(() => {}); } }, icon("wave", "ic sm"), "내 녹음 다시 듣기");
+      const old = out.querySelector(".mine"); if (old) old.replaceWith(btn); else out.append(btn);
+    } catch {}
+  }
   function judge(said, how) {
     const r = compare(en, said || "");
     const okSet = r.words;
@@ -101,13 +133,17 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, onResult, c
     );
     if (!pass) {
       ctx.store.update(s => addMiss(s, { type: en.split(/\s+/).length > 2 ? "sentence" : "word", en, ko, src }, ctx.today()));
-      r.missed.slice(0, 3).forEach(w => { if (w.length > 2) ctx.store.update(s => addMiss(s, { type: "word", en: w, ko: "", src }, ctx.today())); });
+      const words = (ctx.track && ctx.track.allWords) || [];
+      r.missed.slice(0, 3).forEach(w => {
+        const hit = w.length > 2 && words.find(x => String(x[0]).toLowerCase() === w.toLowerCase());
+        if (hit) ctx.store.update(s => addMiss(s, { type: "word", en: hit[0], ko: hit[1], src }, ctx.today()));
+      });
     }
     onResult && onResult({ score: r.score, pass, said, how });
   }
 
   if (!canMic) typeRow.hidden = false;
-  return h("div", { class: `speak-check ${compact ? "compact" : ""}` },
+  return h("div", { class: `speak-check ${compact ? "compact" : ""} ${hideLine ? "no-line" : ""}` },
     h("div", { class: "row between top" }, h("div", { class: "grow" }, line, ko ? h("div", { class: "sc-ko muted" }, ko) : null), speakButtons(ctx, en)),
     h("div", { class: "row gap-s wrap sc-actions" },
       canMic ? micBtn : h("span", { class: "small muted" }, "이 화면에서는 마이크를 쓸 수 없어 타이핑으로 연습해요"),

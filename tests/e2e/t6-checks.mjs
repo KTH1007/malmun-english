@@ -96,6 +96,8 @@ const u0 = tr.order[0];
 app.store.update(s => { const r = s.units[u0] || (s.units[u0] = { steps: {}, best: 0, stars: 0, done: false, skipped: false, t: 0 }); ["words", "patterns", "shadow", "role"].forEach(k => r.steps[k] = 1); });
 const xp0 = G.todayXp(app.store.state, t);
 await H.go("unit/" + u0); await sleep(30);
+// 과를 열 때 나오는 복습은 이 확인과 따로라 미룬다
+if (H.$(".auto-review")) { await H.click(".auto-review .btn.ghost", "나중에"); await sleep(20); }
 if (!H.$(".quiz")) { const st = H.$$(".stepper .st").find(b => /퀴즈/.test(b.textContent)); await H.click(st); await sleep(20); }
 const answerAll = async () => {
   for (let k = 0; k < 8; k++) {
@@ -117,6 +119,7 @@ const xp1 = G.todayXp(app.store.state, t);
 assert.equal(xp1 - xp0, 8 * G.XP.quizPerQ, "처음 통과는 문제당 5");
 await H.click(".result .btn.primary"); await sleep(20); await H.closeCelebrations();
 await H.go("home"); await H.go("unit/" + u0); await sleep(20);
+if (H.$(".auto-review")) { await H.click(".auto-review .btn.ghost", "나중에"); await sleep(20); }
 const qBtn = H.$$(".stepper .st").find(b => /퀴즈/.test(b.textContent)); await H.click(qBtn); await sleep(20);
 const xp2 = G.todayXp(app.store.state, t);
 await answerAll(); await sleep(10); await H.closeCelebrations();
