@@ -56,7 +56,7 @@ export function micCheckView(app) {
   // 1. 녹음 3초
   const recOut = h("div", { class: "mic-out small" });
   let player = null;
-  const recBtn = h("button", { class: "btn wide", onclick: async () => {
+  const recBtn = h("button", { class: "btn ghost wide", onclick: async () => {
     if (!canRecord) { clear(recOut).append(h("p", { class: "bad" }, "이 화면에서는 녹음 기능이 없어요.")); report["녹음 점검"] = "녹음 기능 없음"; return; }
     recBtn.disabled = true; clear(recOut).append(h("p", null, "3초 동안 아무 말이나 해 주세요"));
     let stream;
