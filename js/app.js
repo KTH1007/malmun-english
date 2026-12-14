@@ -245,8 +245,10 @@ export class App {
       this.reg = reg;
       this.notifier = new Notifier(reg);
       this.updateNotifyPayload();
+      // 업데이트 알림은 하나만. 새 버전이 또 오면 버튼이 가장 새 버전을 가리키게 한다
       const showUpdate = w => {
-        const bar = h("div", { class: "update-bar" }, "새 수업과 기능이 준비됐어요", h("button", { class: "btn sm primary", onclick: () => { w.postMessage("skip-waiting"); } }, "업데이트"));
+        document.querySelectorAll(".update-bar").forEach(b => b.remove());
+        const bar = h("div", { class: "update-bar" }, "새 수업과 기능이 준비됐어요", h("button", { class: "btn sm primary", onclick: () => { (reg.waiting || w).postMessage("skip-waiting"); } }, "업데이트"));
         document.body.append(bar);
       };
       if (reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
