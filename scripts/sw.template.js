@@ -4,7 +4,8 @@ const SHELL = "malmun-" + VERSION;
 const FILES = __FILES__;
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)));
+  // 브라우저 HTTP 캐시에 남은 예전 파일을 피하려고 항상 서버에서 새로 받는다.
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("malmun-") && k !== SHELL && k !== "malmun-meta").map(k => caches.delete(k)))).then(() => self.clients.claim()));
