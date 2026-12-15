@@ -23,6 +23,11 @@ def collect(root="content"):
         walk(json.load(open(f)))
     g = json.load(open(f"{root}/glossary.json"))
     for k in (g.get("words") or {}): add(k)
+    # AI 전화 대화 주제의 첫 마디 (AI 목소리 한도와 상관없이 파일로 들리게)
+    import os
+    ai = os.path.join(os.path.dirname(root) or ".", "js/ui/views/ai.js") if os.path.isabs(root) else "js/ui/views/ai.js"
+    if os.path.exists(ai):
+        for m in re.findall(r'opener: "([^"]+)"', open(ai).read()): add(m)
     # 문장 속 낱말도 하나씩 (놓친 단어, 단어 누르기 팝업)
     for t in list(out.values()):
         for w in re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", t):

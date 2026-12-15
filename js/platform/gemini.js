@@ -12,11 +12,16 @@ export const PREFERRED = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gem
 // Gemma는 다른 용도로 한도를 쓰는 경우가 있어 자동으로는 넘어가지 않는다(직접 고르면 쓸 수 있음).
 export const FALLBACK = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"];
 
+// AI 목소리 모델 순서 (가격 문서에서 무료 등급이 있는 TTS 모델 우선). 목록에 있는 것만 쓴다.
+export const VOICE_PREFERRED = ["gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts", "gemini-2.5-flash-lite-preview-tts"];
+export const VOICE_NAME = "Kore";
+const rankBy = list => id => { const i = list.indexOf(id); return i < 0 ? 99 : i; };
+
 export class GeminiSettings {
   constructor(storage = globalThis.localStorage) { this.storage = storage; }
   load() {
-    try { const v = JSON.parse(this.storage.getItem(KEY) || "{}"); return { key: String(v.key || ""), model: String(v.model || ""), models: Array.isArray(v.models) ? v.models : [] }; }
-    catch { return { key: "", model: "", models: [] }; }
+    try { const v = JSON.parse(this.storage.getItem(KEY) || "{}"); return { key: String(v.key || ""), model: String(v.model || ""), models: Array.isArray(v.models) ? v.models : [], voiceModels: Array.isArray(v.voiceModels) ? v.voiceModels : null, voice: v.voice !== false }; }
+    catch { return { key: "", model: "", models: [], voiceModels: null, voice: true }; }
   }
   save(patch) { const v = { ...this.load(), ...patch }; this.storage.setItem(KEY, JSON.stringify(v)); return v; }
   clear() { this.storage.removeItem(KEY); }
@@ -44,8 +49,8 @@ export class GeminiClient {
     if (!res.ok) throw toError(res.status, body);
     return body;
   }
-  // 대화에 쓸 수 있는 모델만 추려 추천 순서로 돌려준다
-  async listModels() {
+  // 키로 쓸 수 있는 모델을 훑는다. keep(id)가 참인 것만 { id, label }로 모은다
+  async scan(keep) {
     const out = [];
     let token = "";
     for (let page = 0; page < 5; page++) {
@@ -53,18 +58,36 @@ export class GeminiClient {
       for (const m of b.models || []) {
         if (!(m.supportedGenerationMethods || []).includes("generateContent")) continue;
         const id = String(m.name || "").replace(/^models\//, "");
-        if (!/^(gemini|gemma)-/.test(id) || /(image|tts|embedding|live|audio|transcribe|translate|robotics|computer)/.test(id)) continue;
-        out.push({ id, label: m.displayName || id });
+        if (keep(id)) out.push({ id, label: m.displayName || id });
       }
       token = b.nextPageToken; if (!token) break;
     }
-    const rank = id => { const i = PREFERRED.indexOf(id); return i < 0 ? 99 : i; };
-    return out.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
+    return out;
+  }
+  // 대화에 쓸 수 있는 모델만 추려 추천 순서로 돌려준다
+  async listModels() {
+    const out = await this.scan(id => /^(gemini|gemma)-/.test(id) && !/(image|tts|embedding|live|audio|transcribe|translate|robotics|computer)/.test(id));
+    return out.sort((a, b) => rankBy(PREFERRED)(a.id) - rankBy(PREFERRED)(b.id) || a.id.localeCompare(b.id));
+  }
+  // AI 목소리(글 -> 음성)용 모델. Pro는 무료 등급이 없어 뺀다
+  async listVoiceModels() {
+    const out = await this.scan(id => /^gemini-.*tts/.test(id) && !/pro/.test(id));
+    return out.map(m => m.id).sort((a, b) => rankBy(VOICE_PREFERRED)(a) - rankBy(VOICE_PREFERRED)(b) || a.localeCompare(b));
+  }
+  // 글을 음성으로. { mime, data(base64) }를 돌려준다. 보통 24kHz 16비트 PCM(audio/L16)이 온다
+  async speech(text, { voice = VOICE_NAME } = {}) {
+    const body = { contents: [{ role: "user", parts: [{ text }] }],
+      generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } } };
+    const b = await this.call(`models/${encodeURIComponent(this.model)}:generateContent`, { method: "POST", body: JSON.stringify(body) });
+    const parts = (((b.candidates || [])[0] || {}).content || {}).parts || [];
+    const p = parts.find(x => x.inlineData && x.inlineData.data);
+    if (!p) throw { code: "failed", message: "no-audio" };
+    return { mime: String(p.inlineData.mimeType || "audio/L16;rate=24000"), data: p.inlineData.data };
   }
   async generate(prompt, { system = "" } = {}) {
     const isGemma = /^gemma-/.test(this.model);
     const text = isGemma && system ? `${system}\n\n${prompt}` : prompt;
-    const body = { contents: [{ role: "user", parts: [{ text }] }], generationConfig: { temperature: 0.7, maxOutputTokens: 600 } };
+    const body = { contents: [{ role: "user", parts: [{ text }] }], generationConfig: { temperature: 0.7, maxOutputTokens: 1000 } };
     if (system && !isGemma) body.systemInstruction = { parts: [{ text: system }] };
     if (isGemma) body.generationConfig.thinkingConfig = { thinkingLevel: "minimal" };
     const b = await this.call(`models/${encodeURIComponent(this.model)}:generateContent`, { method: "POST", body: JSON.stringify(body) });

@@ -59,7 +59,7 @@ test("Gemini: 빈 답과 연결 실패", async () => {
 
 test("Gemini 설정: 이 기기 저장소에만 따로 저장하고 지울 수 있다", () => {
   const st = memStore(); const g = new GeminiSettings(st);
-  assert.deepEqual(g.load(), { key: "", model: "", models: [] });
+  assert.deepEqual(g.load(), { key: "", model: "", models: [], voiceModels: null, voice: true });
   g.save({ key: "abc", models: [{ id: "gemini-3.5-flash-lite" }], model: "gemini-3.5-flash-lite" });
   assert.equal(g.load().key, "abc");
   assert.deepEqual([...st.m.keys()], ["malmun.gemini"]);

@@ -24,11 +24,18 @@ export function aiSettingsBlock(app) {
     const g = app.gemini.load();
     sec.append(h("p", { class: "small" }, "무료 Gemini 키를 넣으면 AI와 영어로 자유롭게 대화하고, 어색한 문장을 짧게 고쳐 받아요."),
       h("p", { class: "small muted" }, "키는 이 폰에만 저장되고 기록 코드에도 들어가지 않아요. 무료 키로 보낸 대화는 Google이 서비스 개선에 쓸 수 있으니 개인 정보는 말하지 마세요."));
+    const voiceRow = () => {
+      const box = h("input", { type: "checkbox", class: "ai-voice", checked: g.voice !== false ? "" : null });
+      box.addEventListener("change", () => { app.gemini.save({ voice: box.checked }); app.refreshTutor(); toast(box.checked ? "AI 목소리를 Gemini 음성으로 들려줘요" : "AI 목소리를 폰 음성으로 읽어요", "good"); });
+      return h("label", { class: "set-row" }, h("div", { class: "grow" }, h("b", null, "AI 목소리를 Gemini 음성으로"),
+        h("p", { class: "small muted" }, "무음 모드에서도 미디어 소리로 들려요. 무료 음성 한도가 작아서 다 쓰면 그날은 폰 음성으로 읽어요. 다시 듣기는 한도를 쓰지 않아요.")), box);
+    };
     if (g.key && g.model) {
       const sel = h("select", { class: "input ai-model", "aria-label": "모델" }, g.models.map(m => h("option", { value: m.id, selected: m.id === g.model ? "" : null }, m.label === m.id ? m.id : `${m.label} (${m.id})`)));
       sel.addEventListener("change", () => { app.gemini.save({ model: sel.value }); app.refreshTutor(); toast("모델을 바꿨어요", "good"); });
       sec.append(h("div", { class: "set-row col" }, h("b", null, "연결됨"), h("span", { class: "small muted" }, `키 끝자리 ${g.key.slice(-4)}`)),
         h("label", { class: "set-row col" }, h("b", null, "대화 모델"), sel, h("span", { class: "small muted" }, "한도에 걸리면 다른 Gemini Flash 모델로 자동으로 넘어가요. Gemma는 직접 골랐을 때만 써요.")),
+        voiceRow(),
         h("div", { class: "row gap wrap" },
           h("a", { class: "btn primary sm", href: "#chat" }, icon("chat", "ic sm"), "AI와 대화하기"),
           h("button", { class: "btn ghost sm ai-clear", onclick: async () => {
@@ -49,7 +56,7 @@ export function aiSettingsBlock(app) {
       try {
         const models = await new GeminiClient({ key, model: "" }).listModels();
         if (!models.length) throw { code: "no_model" };
-        app.gemini.save({ key, models, model: pickDefault(models) });
+        app.gemini.save({ key, models, model: pickDefault(models), voiceModels: null });
         app.refreshTutor(); toast("Gemini를 연결했어요", "good"); paint();
       } catch (err) {
         status.textContent = err && err.code === "no_model" ? "이 키로 쓸 수 있는 대화 모델이 없어요." : tutorErrorText(err);
@@ -69,7 +76,7 @@ export function aiSettingsBlock(app) {
 
 // 연습 탭의 AI 자유 대화 화면
 export function chatView(app) {
-  const wrap = h("div", { class: "page ai-chat" }, h("h1", { class: "page-title" }, "AI와 대화"));
+  const wrap = h("div", { class: "page ai-chat" }, h("h1", { class: "page-title" }, "AI와 전화 대화"));
   if (!app.tutor.available() && !app.env.hasClaude) {
     wrap.append(h("div", { class: "card center" }, icon("chat", "ic xl"),
       h("h2", null, "AI 키를 먼저 넣어 주세요"),
@@ -85,7 +92,7 @@ export function chatView(app) {
       aiChat(app, { partner: "a kind English-speaking friend", setting: topic.setting, goal: "have a natural conversation", opener: topic.opener, maxTurns: 10 }));
   };
   const chooser = () => clear(body).append(
-    h("p", { class: "muted" }, "주제를 고르면 AI가 먼저 말을 걸어요. 마이크를 누르고 말하면 바로 보내져요."),
+    h("p", { class: "muted" }, "주제를 고르고 전화를 걸면 말랑이가 먼저 말을 걸어요. 그다음은 전화하듯 말로 주고받아요."),
     h("div", { class: "chips topic-chips" }, TOPICS.map(t => h("button", { class: "chip topic", onclick: () => pick(t) }, t.label))));
   chooser();
   wrap.append(body);

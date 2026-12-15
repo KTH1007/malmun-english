@@ -141,30 +141,37 @@ export class FileSpeaker {
     if (!this.has(text)) return this.fb.speak(text, { rate, native });
     const name = audioFile(text), fastFile = native && this.fast.has(name);
     if (native && !fastFile) rate = eff(rate, true);
+    // 파일을 못 읽거나 재생이 막히면 그 문장은 폰 음성으로 읽는다. 파일이 세 번 연달아 실패하면 이후엔 폰 음성만 쓴다
+    return this.play(this.base + (fastFile ? "fast/" : "") + name + ".mp3", { rate, budgetMs: 8000 + text.length * 250,
+      onFail: () => this.fb.speak(text, { rate: fastFile ? eff(rate, true) : rate }) });
+  }
+  // 소리 주소(파일이나 blob:) 하나를 같은 <audio>로 튼다. 첫 터치 때 열어 둔 요소라 나중에 눌림 없이도 재생된다.
+  // onFail: 못 틀었을 때 대신 할 일(없으면 false). 끝나면 true, 다른 소리로 바뀌어 멈추면 false.
+  play(src, { rate = 1, budgetMs = 30000, onFail = null } = {}) {
+    if (!this.el) return onFail ? onFail() : Promise.resolve(false);
     this.stop();
     const el = this.el;
     return new Promise(resolve => {
       let done = false;
-      const finish = ok => { if (done) return; done = true; el.onended = el.onerror = el.onplaying = null; clearTimeout(cap); if (this.endCur === finish) this.endCur = null; resolve(ok); };
-      // 파일을 못 읽거나 재생이 막히면 그 문장은 폰 음성으로 읽는다. 파일이 세 번 연달아 실패하면 이후엔 폰 음성만 쓴다
-      const viaVoice = () => { if (done) return; done = true; el.onended = el.onerror = el.onplaying = null; clearTimeout(cap); if (this.endCur === finish) this.endCur = null; this.fb.speak(text, { rate: fastFile ? eff(rate, true) : rate }).then(resolve, () => resolve(false)); };
+      const off = () => { done = true; el.onended = el.onerror = el.onplaying = null; clearTimeout(cap); if (this.endCur === finish) this.endCur = null; };
+      const finish = ok => { if (done) return; off(); resolve(ok); };
+      const fallback = () => { if (done) return; off(); if (!onFail) return resolve(false); Promise.resolve(onFail()).then(resolve, () => resolve(false)); };
       this.endCur = finish;
       el.onended = () => finish(true);
       el.onplaying = () => { this.fileFails = 0; };
-      el.onerror = () => { this.fileFails++; viaVoice(); };
+      el.onerror = () => { this.fileFails++; fallback(); };
       forPlayback(); el.volume = 1;
-      el.src = this.base + (fastFile ? "fast/" : "") + name + ".mp3";
+      el.src = src;
       const r = clamp(rate, 0.5, 2);
       el.defaultPlaybackRate = r; el.playbackRate = r;
       try { el.preservesPitch = true; el.webkitPreservesPitch = true; } catch {}
-      const cap = setTimeout(() => { if (el.currentTime < 0.05) { this.fileFails++; viaVoice(); } else finish(false); }, 8000 + text.length * 250);
+      const cap = setTimeout(() => { if (el.currentTime < 0.05) { this.fileFails++; fallback(); } else finish(false); }, budgetMs);
       const p = el.play();
       if (p && p.catch) p.catch(err => {
-        // 재생이 막히면(첫 터치 전 등) 폰 음성 합성으로라도 읽는다
-        if (err && err.name === "AbortError") return finish(false); // 다른 문장으로 바뀌며 멈춘 것
+        if (err && err.name === "AbortError") return finish(false); // 다른 소리로 바뀌며 멈춘 것
         if (err && err.name === "NotAllowedError" && this.onTrouble) this.onTrouble(1, "blocked");
         else this.fileFails++;
-        viaVoice();
+        fallback();
       });
       el.playbackRate = r;
     });

@@ -7,6 +7,7 @@ import { MicRecorder, RecordingStore } from "./platform/recorder.js";
 import { Sfx } from "./platform/sfx.js";
 import { ClaudeTutor, GeminiTutor, NoTutor } from "./platform/tutor.js";
 import { GeminiSettings } from "./platform/gemini.js";
+import { AiVoice, GeminiVoice } from "./platform/ai-voice.js";
 import { DbRemote, NoRemote } from "./platform/remote.js";
 import { ProgressStore } from "./platform/store.js";
 import { Notifier } from "./platform/notifier.js";
@@ -93,6 +94,7 @@ export class App {
     this.recStore = new RecordingStore();
     this.gemini = new GeminiSettings();
     this.tutor = this.makeTutor();
+    this.aiVoice = this.makeAiVoice();
     this.store = new ProgressStore(env.hasClaude ? new DbRemote() : new NoRemote());
     this.notifier = new Notifier(null);
     this.content = new ContentRepository(p => fetch(p, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(`${p} ${r.status}`); return r.json(); }));
@@ -132,7 +134,24 @@ export class App {
     const g = this.gemini.load();
     return g.key && g.model ? new GeminiTutor(g) : new NoTutor();
   }
-  refreshTutor() { if (!env.hasClaude) this.tutor = this.makeTutor(); }
+  refreshTutor() { if (!env.hasClaude) { this.tutor = this.makeTutor(); this.aiVoice = this.makeAiVoice(); } }
+  // AI 대화 목소리: Gemini 키가 있으면 Gemini 음성을 <audio>로, 아니면 폰 음성(Claude 페이지면 Claude 음성)
+  makeAiVoice() {
+    const g = env.hasClaude ? null : this.gemini.load();
+    const synth = g && g.key ? new GeminiVoice(g, { save: patch => this.gemini.save(patch) }) : null;
+    return new AiVoice({ synth, player: this.speaker.play ? this.speaker : null, phone: this.speaker });
+  }
+  // AI 말 읽기. 누른 듣기 버튼은 재생 중 표시
+  sayAi(text, { rate = 1 } = {}) {
+    this.speaker.stop();
+    const p = this.aiVoice.speak(text, { rate: rate * (this.store.state.settings.rate || 1) });
+    const el = this.playTarget();
+    this.markPlaying(el);
+    const mine = ++this.playSeq;
+    const done = () => { if (this.playSeq === mine) this.markPlaying(null); };
+    p.then(done, done);
+    return p;
+  }
 
   async boot() {
     this.shell();
