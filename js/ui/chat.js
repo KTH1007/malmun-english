@@ -2,6 +2,17 @@
 import { h, icon, clear, toast } from "./dom.js";
 import { XP } from "../core/game.js";
 
+// AI 오류를 쉬운 말로. 한도 초과(무료 키는 분당, 하루 횟수 제한이 있다)는 기다리면 풀린다.
+export function tutorErrorText(e) {
+  const c = e && e.code;
+  if (c === "rate_limited") return `무료 사용 한도를 잠깐 넘었어요. ${Math.min(Math.max(e.retryAfter || 30, 5), 120)}초쯤 기다렸다가 다시 보내 주세요. 계속 이러면 오늘 한도를 다 쓴 거라 내일 풀려요.`;
+  if (c === "bad_key") return "Gemini 키가 맞지 않아요. 나 탭 설정에서 키를 다시 넣어 주세요.";
+  if (c === "no_model") return "고른 모델을 지금 쓸 수 없어요. 나 탭 설정에서 다른 모델을 골라 주세요.";
+  if (c === "network") return "인터넷에 연결되지 않았어요. 연결을 확인하고 다시 보내 주세요.";
+  if (c === "not_granted") return "AI 사용이 허용되지 않았어요. 대본 연습으로 해 볼까요?";
+  return "AI 답을 못 받았어요. 다시 보내 볼까요?";
+}
+
 export function aiChat(app, { title, partner, setting, goal, opener, maxTurns = 8, onTurn }) {
   const log = h("div", { class: "chat-log", "aria-live": "polite" });
   const history = [];
@@ -26,7 +37,7 @@ export function aiChat(app, { title, partner, setting, goal, opener, maxTurns = 
     if (userText) { history.push({ who: "me", text: userText }); bubble("me", userText); }
     const wait = think();
     try {
-      const r = await app.tutor.roleplay({ partner, setting, goal }, history);
+      const r = await app.tutor.roleplay({ partner, setting, goal }, history, app.track && app.track.target);
       wait.remove();
       history.push({ who: "ai", text: r.reply });
       if (userText && (r.fix || r.better)) {
@@ -42,7 +53,7 @@ export function aiChat(app, { title, partner, setting, goal, opener, maxTurns = 
       }
     } catch (e) {
       wait.remove();
-      const msg = e && e.code === "not_granted" ? "AI 사용이 허용되지 않았어요. 대본 연습으로 해 볼까요?" : e && e.code === "rate_limited" ? "잠시 후에 다시 보내 주세요." : "AI 답을 못 받았어요. 다시 보내 볼까요?";
+      const msg = tutorErrorText(e);
       bubble("ai err", msg);
       if (userText) { history.pop(); input.value = userText; log.querySelectorAll(".bubble.me")[log.querySelectorAll(".bubble.me").length - 1]?.remove(); }
     }
@@ -56,11 +67,11 @@ export function aiChat(app, { title, partner, setting, goal, opener, maxTurns = 
     if (!app.listener.available()) { toast("마이크를 쓸 수 없어 타이핑으로 해 주세요", "warn"); return; }
     listening = true; mic.classList.add("on");
     app.speaker.stop();
-    app.listener.start({ lang: "en-US", onPartial: t => { input.value = t; }, onEnd: ({ text, error }) => { listening = false; mic.classList.remove("on"); if (text) { input.value = text; } else if (error && error !== "aborted") toast(error === "no-speech" ? "소리가 안 들렸어요. 다시 눌러 말해 보세요" : "음성 인식이 안 돼서 타이핑으로 해 주세요", "warn"); } });
+    app.listener.start({ lang: "en-US", onPartial: t => { input.value = t; }, onEnd: ({ text, error }) => { listening = false; mic.classList.remove("on"); if (text) { input.value = ""; turn(text); } else if (error && error !== "aborted") toast(error === "no-speech" ? "소리가 안 들렸어요. 다시 눌러 말해 보세요" : "음성 인식이 안 돼서 타이핑으로 해 주세요", "warn"); } });
   });
 
   const startBtn = h("button", { class: "btn primary wide" }, icon("chat", "ic sm"), "대화 시작");
-  const startCard = h("div", { class: "card center" }, h("p", { class: "muted" }, "AI가 상대 역할을 해요. 짧게 말해도 괜찮아요. 처음 누를 때 AI 사용 허락을 한 번 물어봐요."), startBtn);
+  const startCard = h("div", { class: "card center" }, h("p", { class: "muted" }, app.tutor.name === "gemini" ? "마이크를 누르고 말하면 바로 보내져요. 내 말이 어색하면 말풍선 아래에 짧게 고쳐 줘요." : "AI가 상대 역할을 해요. 짧게 말해도 괜찮아요. 처음 누를 때 AI 사용 허락을 한 번 물어봐요."), startBtn);
   startBtn.addEventListener("click", () => { startCard.remove(); if (opener) { history.push({ who: "ai", text: opener }); bubble("ai", opener); app.say(opener); } else turn(null); });
   return h("div", { class: "chat" }, title ? h("h3", null, title) : null, startCard, log, form);
 }

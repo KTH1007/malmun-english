@@ -5,6 +5,7 @@ import { counts } from "../../core/srs.js";
 import { isDone } from "../../core/progress.js";
 import { addDays, parseYmd } from "../../core/dates.js";
 import { gradeNote } from "./mock.js";
+import { aiSettingsBlock } from "./ai.js";
 
 export function meView(app) {
   const s = app.store.state, t = app.today();
@@ -86,7 +87,7 @@ export function meView(app) {
     gradeNote(),
     h("p", { class: "small muted" }, `콘텐츠 ${app.index.contentVersion}  |  ${app.env.artifact ? "Claude 페이지" : app.env.standalone ? "설치한 앱" : "브라우저"}`));
 
-  return h("div", { class: "me" }, head, stats, weekSec, badgeSec, mockSec, settings, sound, install, sync, honest);
+  return h("div", { class: "me" }, head, stats, weekSec, badgeSec, mockSec, settings, aiSettingsBlock(app), sound, install, sync, honest);
 }
 
 function statBox(ic, v, l) { return h("div", { class: "stat-box" }, icon(ic), h("b", null, v), h("span", { class: "small muted" }, l)); }

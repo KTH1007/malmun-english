@@ -5,7 +5,8 @@ import { BrowserListener, ClaudeListener } from "./platform/listener.js";
 import { fillMeanings } from "./core/srs.js";
 import { MicRecorder, RecordingStore } from "./platform/recorder.js";
 import { Sfx } from "./platform/sfx.js";
-import { ClaudeTutor, NoTutor } from "./platform/tutor.js";
+import { ClaudeTutor, GeminiTutor, NoTutor } from "./platform/tutor.js";
+import { GeminiSettings } from "./platform/gemini.js";
 import { DbRemote, NoRemote } from "./platform/remote.js";
 import { ProgressStore } from "./platform/store.js";
 import { Notifier } from "./platform/notifier.js";
@@ -15,6 +16,7 @@ import { ymd } from "./core/dates.js";
 import * as G from "./core/game.js";
 import { h, icon, clear, toast, celebrate, mascot, ring, setCelebrateSound } from "./ui/dom.js";
 import { todayView } from "./ui/views/today.js";
+import { chatView } from "./ui/views/ai.js";
 import { homeView, checkpointView } from "./ui/views/home.js";
 import { unitView } from "./ui/views/unit.js";
 import { practiceView, reviewView, listenView, roleplayListView, roleplayView, k2eView, dailyView } from "./ui/views/practice.js";
@@ -38,6 +40,7 @@ const ROUTES = [
   [/^practice$/, practiceView, "practice"],
   [/^review$/, reviewView, "practice", "practice", "연습"],
   [/^listen$/, listenView, "practice", "practice", "연습"],
+  [/^chat$/, chatView, "practice", "practice", "연습"],
   [/^roleplay$/, roleplayListView, "practice", "practice", "연습"],
   [/^roleplay\/([\w-]+)$/, roleplayView, "practice", "roleplay", "롤플레이 목록"],
   [/^mock$/, mockView, "practice", "practice", "연습"],
@@ -88,7 +91,8 @@ export class App {
     setCelebrateSound(() => this.sfx.play("complete"));
     this.recorder = env.artifact ? { available: () => false, recording: () => false } : new MicRecorder();
     this.recStore = new RecordingStore();
-    this.tutor = env.hasClaude ? new ClaudeTutor() : new NoTutor();
+    this.gemini = new GeminiSettings();
+    this.tutor = this.makeTutor();
     this.store = new ProgressStore(env.hasClaude ? new DbRemote() : new NoRemote());
     this.notifier = new Notifier(null);
     this.content = new ContentRepository(p => fetch(p, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(`${p} ${r.status}`); return r.json(); }));
@@ -121,6 +125,14 @@ export class App {
     if (el) el.classList.add("playing");
   }
   go(hash) { if (location.hash.slice(1) === hash) this.render(); else location.hash = hash; }
+
+  // AI 선생님 고르기: Claude 페이지면 Claude, 아니면 설정에 넣은 Gemini 키, 둘 다 없으면 없음
+  makeTutor() {
+    if (env.hasClaude) return new ClaudeTutor();
+    const g = this.gemini.load();
+    return g.key && g.model ? new GeminiTutor(g) : new NoTutor();
+  }
+  refreshTutor() { if (!env.hasClaude) this.tutor = this.makeTutor(); }
 
   async boot() {
     this.shell();

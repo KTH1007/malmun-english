@@ -841,3 +841,16 @@ details.tip-fold summary { color: var(--muted); font-size: .9rem; padding: 4px 0
 .today-body > * + * { margin-top: 12px; }
 .today-done .btn + .btn { margin-top: 10px; }
 .group-h:first-of-type { margin-top: 4px; }
+
+/* AI 자유 대화 설정과 화면 */
+.ai-set h2 { margin: 0 0 8px; }
+.ai-set .set-row.col { flex-direction: column; align-items: stretch; gap: 6px; margin: 12px 0; }
+.ai-set .ai-key, .ai-set .ai-model { width: 100%; }
+.ai-set .ai-how { margin: 12px 0; }
+.ai-set .ai-how summary { font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.ai-set .ai-how ol { padding-left: 20px; margin: 4px 0 0; }
+.ai-set .ai-how li + li { margin-top: 6px; }
+.ai-set .ai-status:empty { display: none; }
+.ai-set .row.gap.wrap { margin-top: 12px; }
+.ai-chat .topic-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.ai-chat .row.between { margin-bottom: 12px; }

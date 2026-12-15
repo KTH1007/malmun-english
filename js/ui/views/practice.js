@@ -29,6 +29,7 @@ export function practiceView(app) {
       card("#survival", "help", "생존 표현", "되묻기, 천천히 말해 달라기 등 36개", "t3"),
       card("#talk", "mic", "혼자 말하기", "질문 듣고 1~2분 이어 말하기", "t4"),
       card("#listen", "headphones", "듣기 훈련", "원어민 속도로 듣고 뜻 맞히기", "t2"),
+      card("#chat", "chat", "AI와 자유 대화", app.tutor.available() ? "말로 주고받고 어색한 문장 고쳐 받기" : "무료 Gemini 키를 넣으면 열려요", "t5"),
       card("#roleplay", "chat", "상황 롤플레이", `카페, 식당, 길 묻기 등 ${app.extras.roleplays.items.length}가지`, "t3"),
       card("#k2e", "translate", "한국어 -> 영어", "하고 싶은 말을 영어로 바꿔 말하기", "t5"),
       card("#recordings", "wave", "내 녹음 비교", "처음과 지금 내 발음 비교", "t2"),

@@ -18,7 +18,7 @@ await H.click(".btn", "시작하기"); await H.click(H.$$(".target")[2]); await 
 // 연습 탭
 await H.go("practice");
 const cards = H.$$(".pcard").map(c => H.text(c.querySelector("b")));
-assert.deepEqual(cards, ["복습", "생존 표현", "혼자 말하기", "듣기 훈련", "상황 롤플레이", "한국어 -> 영어", "내 녹음 비교", cards[7], "오픽 모의고사", "나만의 답변"]);
+assert.deepEqual(cards, ["복습", "생존 표현", "혼자 말하기", "듣기 훈련", "AI와 자유 대화", "상황 롤플레이", "한국어 -> 영어", "내 녹음 비교", cards[8], "오픽 모의고사", "나만의 답변"]);
 assert.deepEqual(H.$$(".group-h").map(x => H.text(x)), ["대화 연습", "오픽 준비"]);
 log("연습 탭: 대화 연습 8개, 오픽 준비 2개로 나눠 보임");
 
