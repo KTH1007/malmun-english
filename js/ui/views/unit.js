@@ -1,4 +1,4 @@
-// 한 과 화면: 단어 -> 핵심 문장 -> 따라 말하기 -> 역할극 -> 말하기 시험 -> 내 답변 (+ AI 대화)
+// 한 과 화면: 단어 -> 핵심 문장 -> 따라 말하기 -> 말하기 시험 -> 대화하기 -> 내 이야기 (+ AI 대화)
 // 모든 단계가 영어 소리를 먼저 들려주고, 한국어 뜻은 버튼을 눌러야 보인다. 학습자는 듣고 직접 말한다.
 import { h, icon, clear, toast, celebrate, mascot, bar } from "../dom.js";
 import { partnerBubble } from "../partner.js";
@@ -197,7 +197,7 @@ function shadowStep(app, u, done, unitId) {
   return h("div", { class: "step" }, h("p", { class: "step-hint" }, "소리만 듣고 바로 따라 말해요. 안 들리면 위에서 영어 자막이나 한국어 뜻을 켜세요."), toggles, list, focus);
 }
 
-// 4. 역할극: 나는 B. 상대 말을 듣고 한국어 뜻을 보며 영어로 말한다
+// 5. 대화하기: 나는 B. 상대 말을 듣고 한국어 뜻을 보며 영어로 말한다
 function roleStep(app, u, done, unitId) {
   const log = h("div", { class: "chat-log" });
   const act = h("div", { class: "role-act" });
@@ -211,7 +211,7 @@ function roleStep(app, u, done, unitId) {
       app.say(l[1]);
     }
     if (i >= u.dialog.length) {
-      act.append(h("div", { class: "card center" }, h("p", null, `내 대사 ${mine}개 중 ${good}개 통과`), h("button", { class: "btn primary wide", onclick: () => done() }, "역할극 끝")));
+      act.append(h("div", { class: "card center" }, h("p", null, `내 대사 ${mine}개 중 ${good}개 통과`), h("button", { class: "btn primary wide", onclick: () => done() }, "대화 끝")));
       return;
     }
     const l = u.dialog[i];
@@ -229,7 +229,7 @@ function roleStep(app, u, done, unitId) {
   return h("div", { class: "step" }, h("p", { class: "step-hint" }, "상대 말을 듣고, 한국어 뜻을 보며 영어로 대답해요. 상대 말이 안 들리면 글자 보기, 내 대답이 막히면 영어 보기를 누르세요."), log, act);
 }
 
-// 5. 말하기 시험: 8문제를 듣고 그대로 말한다. 첫 시도로 6개 이상 통과하면 이 단계 통과
+// 4. 말하기 시험: 8문제를 듣고 그대로 말한다. 첫 시도로 6개 이상 통과하면 이 단계 통과
 function quizStep(app, u, done, unitId) {
   const wrap = h("div", { class: "step" });
   const start = () => {
@@ -265,7 +265,7 @@ export function sampleFill(template, sample) {
   return m ? m.slice(1).map(x => x.trim()) : [];
 }
 
-// 6. 내 답변: 빈칸에 내 이야기를 넣어 오픽 답변을 만들고 말해 본다
+// 6. 내 이야기: 빈칸에 내 이야기를 넣어 답변을 만들고 말해 본다 (오픽 질문에도 그대로 쓰인다)
 function answerStep(app, u, done, unitId) {
   const profile = app.store.profile();
   const saved = app.store.state.scripts[unitId];
@@ -289,7 +289,7 @@ function answerStep(app, u, done, unitId) {
     scBox.scrollIntoView({ block: "start", behavior: "smooth" });
   };
   return h("div", { class: "step" },
-    h("div", { class: "card q-card" }, h("span", { class: "eyebrow" }, "오픽 스타일 질문"), h("div", { class: "q-en" }, h("p", { class: "q-text" }, u.task.q), speakButtons(app, u.task.q)), koPeek(u.task.qko)),
+    h("div", { class: "card q-card" }, h("span", { class: "eyebrow" }, "질문"), h("div", { class: "q-en" }, h("p", { class: "q-text" }, u.task.q), speakButtons(app, u.task.q)), koPeek(u.task.qko)),
     h("div", { class: "card" }, h("p", { class: "small muted" }, "빈칸에 내 이야기를 영어로 넣어요. 나만의 답변에 적어 둔 정보는 자동으로 들어가요."),
       h("div", { class: "fields" }, fields.map((f, k) => h("label", { class: "field" }, h("span", null, f.label), inputs[k]))),
       h("div", { class: "preview-box" }, h("span", { class: "small muted" }, "완성된 답변"), preview),

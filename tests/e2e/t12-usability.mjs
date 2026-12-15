@@ -56,7 +56,7 @@ const u3 = app.track.order[3], U3 = app.track.unitsById[u3];
 app.store.update(s => { P.skipStage(s, app.track.order.slice(0, 3)); const r = P.unitRec(s, u3); Object.assign(r.steps, { words: 1, patterns: 1, shadow: 1, role: 1, quiz: 1 }); });
 await H.go("home"); await H.go("unit/" + u3); await sleep(40);
 if (H.$(".auto-review")) await H.click(".auto-review .btn.ghost", "나중에");
-await H.click(H.byText(".stepper .st", "내 답변")); await sleep(30);
+await H.click(H.byText(".stepper .st", "내 이야기")); await sleep(30);
 const q = H.$(".q-en .q-text");
 assert.ok(q, "질문 문장은 따로 한 덩어리");
 assert.equal(H.text(q), U3.task.q.replace(/\s+/g, " "));

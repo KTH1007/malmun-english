@@ -120,7 +120,7 @@ export function talkView(app) {
 
     clear(root).append(
       h("h1", { class: "page-title" }, "혼자 말하기"),
-      h("p", { class: "muted" }, `오픽처럼 질문을 듣고 혼자 이어 말해요. 지금 단계 목표는 ${goal.secs}초, ${goal.sentences}문장이에요.`),
+      h("p", { class: "muted" }, `누가 물어봤다고 생각하고 질문을 듣고 혼자 이어 말해요. 오픽 말하기도 이 방식이에요. 지금 단계 목표는 ${goal.secs}초, ${goal.sentences}문장이에요.`),
       h("div", { class: "card mock-card" },
         h("div", { class: "row between" }, h("span", { class: "pill" }, q.title), clock),
         h("div", { class: "row center" }, h("button", { class: "big-play", "aria-label": "질문 듣기", onclick: () => app.say(q.q, 0.95) }, icon("speaker", "ic xl"))),

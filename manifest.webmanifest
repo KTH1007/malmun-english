@@ -1,7 +1,7 @@
 {
   "name": "말문 영어",
   "short_name": "말문",
-  "description": "왕초보부터 오픽 목표 등급까지 차례대로 말하기 연습",
+  "description": "왕초보부터 영어로 대화할 수 있게, 매일 5~10분 듣고 말하기 연습",
   "lang": "ko",
   "id": "./",
   "start_url": "./#home",

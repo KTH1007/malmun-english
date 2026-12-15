@@ -158,7 +158,7 @@ r = await speakOnce(scope(), { text: line0 }); assert.match(r, /100점/);
 r = await speakOnce(scope(), { error: "no-speech" }); assert.match(r, /못 알아들었어요/);
 log("따라 말하기 단계: 성공과 소리 없음 모두 결과가 남음");
 
-await openUnitStep("역할극");
+await openUnitStep("대화하기");
 const bubbles = () => H.$$(".chat-log .bubble.me").length;
 let turn = U.dialog.find(l => l[0] === "B")[1];
 r = await speakOnce(H.$(".role-turn .speak-check"), { text: turn }); assert.match(r, /100점/);
@@ -171,7 +171,7 @@ if (next) {
 }
 log("역할극: 말하면 말풍선이 생기고 다음 차례, 못 알아들으면 그 자리에서 다시");
 
-await openUnitStep("내 답변");
+await openUnitStep("내 이야기");
 H.$$(".fields input").forEach((i, k) => { i.value = "Kim" + k; i.dispatchEvent(new w.Event("input", { bubbles: true })); });
 await H.click(".btn", "답변 저장하고 말해 보기"); await sleep(20);
 const ans = app.store.state.scripts[u0].text;

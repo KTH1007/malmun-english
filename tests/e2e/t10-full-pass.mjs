@@ -194,19 +194,6 @@ for (let i = 0; i < u.dialog.length; i++) {
 }
 await sleep(20); await H.closeCelebrations();
 assert.ok(st().units[uid].steps.shadow, "쉐도잉 완료");
-// 역할극
-for (let k = 0; k < 30 && !H.byText(".btn", "역할극 끝"); k++) {
-  const turn = H.$(".role-turn");
-  if (!turn) { await sleep(60); continue; }
-  const line = u.dialog.find(l => l[2] === H.text(turn.querySelector(".role-ko")));
-  if (M === 4 && k === 0) { await H.click(H.byText(".role-turn .btn", "모르겠어요, 넘어가기")); await sleep(20); continue; }
-  await speak(turn.querySelector(".speak-check") || turn, line[1]);
-  await sleep(1100);
-}
-assert.ok(H.byText(".btn", "역할극 끝"), "역할극 끝까지");
-await H.click(".btn", "역할극 끝"); await sleep(30); await H.closeCelebrations();
-assert.ok(st().units[uid].steps.role, "역할극 완료");
-xpCheck("역할극 뒤");
 // 퀴즈: 실패하면 다시
 let attempt = 0, quizFull = 0;
 const quizAwards = () => awards.filter(([, why]) => /^말하기 시험/.test(why)).map(([n]) => n);
@@ -232,6 +219,19 @@ for (const it of missed) {
 await H.click(".btn", "다음 단계"); await sleep(30); await H.closeCelebrations();
 assert.ok(st().units[uid].steps.quiz, "퀴즈 통과 기록");
 log(`[${tag}] 과 ${uid}: 단어(헷갈림 ${confused.length}), 문장, 쉐도잉, 역할극, 말하기 시험 ${attempt}번 만에 통과 (${qa.join("+")} XP), 틀린 ${missed.length}개 복습행`);
+// 역할극
+for (let k = 0; k < 30 && !H.byText(".btn", "대화 끝"); k++) {
+  const turn = H.$(".role-turn");
+  if (!turn) { await sleep(60); continue; }
+  const line = u.dialog.find(l => l[2] === H.text(turn.querySelector(".role-ko")));
+  if (M === 4 && k === 0) { await H.click(H.byText(".role-turn .btn", "모르겠어요, 넘어가기")); await sleep(20); continue; }
+  await speak(turn.querySelector(".speak-check") || turn, line[1]);
+  await sleep(1100);
+}
+assert.ok(H.byText(".btn", "대화 끝"), "역할극 끝까지");
+await H.click(".btn", "대화 끝"); await sleep(30); await H.closeCelebrations();
+assert.ok(st().units[uid].steps.role, "역할극 완료");
+xpCheck("역할극 뒤");
 // 과 끝 복습: 이 과에서 틀린 것을 한 번 더
 if (H.$(".auto-review")) {
   const card = H.$(".auto-review");

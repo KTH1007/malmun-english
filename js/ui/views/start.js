@@ -1,16 +1,16 @@
-// 처음 시작과 목표 바꾸기: 목표 등급(IM1~AL)을 고르고, 처음부터 할지 배치 시험을 볼지 정한다.
+// 처음 시작과 목표 바꾸기: 어디까지 말하고 싶은지(오픽 IM1~AL 수준) 고르고, 처음부터 할지 배치 시험을 볼지 정한다.
 import { h, icon, clear, mascot, toast } from "../dom.js";
 import { quizRunner } from "../quiz.js";
 import * as P from "../../core/progress.js";
 import { placementQuiz, placementResult } from "../../core/quiz.js";
 
-// 등급 설명: ACTFL 말하기 기준과 오픽 공개 등급표를 우리말로 요약 (연습용 안내)
+// 단계 설명: 그 수준이면 영어로 무엇을 할 수 있는지. ACTFL 말하기 기준과 오픽 공개 등급표를 우리말로 요약 (연습용 안내)
 const LEVEL_NOTE = {
-  IM1: "자기소개, 집, 취미를 짧은 문장 여러 개로 이어 말해요. 아직 끊기고 틀려도 괜찮은 단계예요.",
-  IM2: "익숙한 주제를 묘사하고, 하루 일과와 간단한 경험을 이어서 말해요.",
-  IM3: "중간 등급의 맨 위. 묘사, 루틴, 과거 경험, 질문하기를 꾸준히 해내요. 취업용으로 많이 요구돼요.",
-  IH: "문단에 가깝게 길게 말하고, 예전과 지금을 비교하고, 롤플레이에서 문제를 해결해요.",
-  AL: "처음, 중간, 끝이 있는 문단으로 말하고, 과거, 현재, 미래를 오가며 사회 이슈 의견까지 말해요."
+  IM1: "인사하고 나를 소개하고, 좋아하는 것과 하루 일을 짧은 문장으로 말해요. 끊기고 틀려도 뜻은 통하는 단계예요.",
+  IM2: "익숙한 장소와 사람을 묘사하고, 하루 일과와 지난 일을 몇 문장으로 이어 말해요. 식당 주문이나 길 묻기는 혼자 해요.",
+  IM3: "여행과 일상에서 필요한 말은 대부분 해요. 지난 경험을 이야기하고 궁금한 건 직접 물어봐요. 취업용 오픽 IM3도 이 수준이에요.",
+  IH: "길게 이어 말하고, 예전과 지금을 비교하고, 호텔이나 가게에서 생긴 문제를 말로 풀어요.",
+  AL: "처음, 중간, 끝이 있게 말하고, 과거와 미래를 오가며 사회 이슈에 대한 내 생각까지 말해요."
 };
 
 export function startView(app) {
@@ -22,11 +22,11 @@ export function startView(app) {
   const welcome = () => clear(root).append(
     h("div", { class: "start-hero" }, mascot("wow", 120),
       h("h1", null, "말문에 오신 걸 환영해요"),
-      h("p", null, "하루 10분, 한 문장씩 따라 하다 보면 오픽에서 말할 거리가 생겨요."),
+      h("p", null, "하루 5~10분 듣고 따라 하고 직접 말하다 보면, 외국에서 영어로 대화할 수 있게 돼요. 오픽 준비도 같이 돼요."),
       h("ul", { class: "start-list" },
-        h("li", null, icon("map", "ic sm"), "순서대로 열리는 짧은 수업"),
-        h("li", null, icon("mic", "ic sm"), "따라 말하면 단어별로 확인"),
-        h("li", null, icon("trophy", "ic sm"), "목표 등급까지 이어지는 코스")),
+        h("li", null, icon("play", "ic sm"), "매일 5~10분 오늘의 학습"),
+        h("li", null, icon("chat", "ic sm"), "여행과 일상 상황 대화 연습"),
+        h("li", null, icon("map", "ic sm"), "순서대로 열리는 짧은 수업")),
       h("button", { class: "btn primary big wide", onclick: chooseTarget }, "시작하기")));
 
   const chooseTarget = () => {
@@ -38,10 +38,10 @@ export function startView(app) {
           h("p", { class: "small" }, LEVEL_NOTE[t.target] || ""),
           h("p", { class: "small muted" }, (String(t.desc).match(/\d+단계 \d+과/) || [""])[0])))));
     clear(root).append(
-      h("h1", { class: "page-title" }, first ? "목표 등급을 골라요" : "목표 바꾸기"),
-      h("p", { class: "muted" }, first ? "나중에 언제든 바꿀 수 있어요. 처음이라면 IM2나 IM3를 추천해요." : "목표를 바꿔도 끝낸 과는 그대로 남아요. 같은 과는 모든 코스가 함께 써요."),
+      h("h1", { class: "page-title" }, first ? "어디까지 말하고 싶어요?" : "목표 바꾸기"),
+      h("p", { class: "muted" }, first ? "나중에 언제든 바꿀 수 있어요. 처음이라면 일상 대화나 여행과 일상 대화를 추천해요." : "목표를 바꿔도 끝낸 과는 그대로 남아요. 같은 과는 모든 코스가 함께 써요."),
       list,
-      h("p", { class: "small muted note" }, "등급 설명은 ACTFL 말하기 기준과 오픽 공개 등급표를 쉽게 풀어 쓴 거예요."));
+      h("p", { class: "small muted note" }, "왼쪽 글자는 같은 수준의 오픽 등급이에요. 설명은 ACTFL 말하기 기준과 오픽 공개 등급표를 쉽게 풀어 쓴 거예요."));
   };
 
   const picked = async t => {
@@ -51,8 +51,8 @@ export function startView(app) {
     const done = tr.order.filter(id => P.isDone(app.store.state, id)).length;
     const next = P.nextUnit(app.store.state, tr.order);
     clear(root).append(
-      h("div", { class: "start-head" }, h("h1", null, `목표 ${t.target}`)),
-      h("p", null, `${tr.title}는 ${tr.stages.length}단계 ${tr.order.length}과예요.`, done ? ` 이미 ${done}과를 끝냈어요.` : ""),
+      h("div", { class: "start-head" }, h("h1", null, t.title)),
+      h("p", null, `오픽으로 치면 ${t.target} 수준이에요. ${tr.stages.length}단계 ${tr.order.length}과예요.`, done ? ` 이미 ${done}과를 끝냈어요.` : ""),
       h("div", { class: "choices-big" },
         h("button", { class: "bigchoice", onclick: () => { app.go("home"); } },
           icon(done ? "play" : "map", "ic lg"),

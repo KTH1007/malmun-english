@@ -817,3 +817,27 @@ details.tip-fold summary { color: var(--muted); font-size: .9rem; padding: 4px 0
 /* 목록 한 줄: 제목 아래에 설명, 화살표는 오른쪽 끝에 맞춤 */
 .list-item > div, .list-item > span.grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .rp-speed-row { align-items: center; margin-bottom: 12px; } .rp-speed-row .seg { margin: 0; }
+
+/* 오늘의 학습 (홈 카드와 화면) */
+.hero-steps { list-style: none; margin: 10px 0 4px; padding: 0; display: grid; gap: 6px; counter-reset: hs; }
+.hero-steps li { display: flex; align-items: baseline; gap: 8px; counter-increment: hs; }
+.hero-steps li::before { content: counter(hs); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: #fff; font-size: .78rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.hero-steps li b { flex: none; }
+.today-card.done .hero-steps li::before { background: var(--mint); }
+.hero .btn.big { margin-top: 10px; }
+.course-next { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.course-next .grow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.course-next .btn.sm { flex: none; }
+.today-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.today-steps li { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: .8rem; color: var(--muted); line-height: 1.25; }
+.today-steps .ts-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; background: var(--card); }
+.today-steps li.on { color: var(--ink); font-weight: 700; }
+.today-steps li.on .ts-dot { border-color: var(--brand); color: var(--brand); }
+.today-steps li.done .ts-dot { border-color: var(--mint); background: var(--mint); color: #fff; }
+.today-plan { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; text-align: left; }
+.today-plan li { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.today-head h2 { margin: 0; } .today-head p { margin: 2px 0 0; }
+.today-rp { margin: 0; color: var(--ink-2); }
+.today-body > * + * { margin-top: 12px; }
+.today-done .btn + .btn { margin-top: 10px; }
+.group-h:first-of-type { margin-top: 4px; }

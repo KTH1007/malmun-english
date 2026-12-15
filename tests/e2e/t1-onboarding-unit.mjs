@@ -1,4 +1,4 @@
-// 시나리오 1: 처음 실행 -> 목표 고르기 -> 처음부터 -> 1과 전체(단어, 문장, 쉐도잉, 역할극, 퀴즈, 내 답변) -> 2과 열림, 보상
+// 시나리오 1: 처음 실행 -> 목표 고르기 -> 처음부터 -> 1과 전체(단어, 문장, 쉐도잉, 말하기 시험, 대화하기, 내 이야기) -> 2과 열림, 보상
 import { makeWorld, helpers, sleep, ROOT } from "./harness.mjs";
 import assert from "node:assert/strict";
 let target = "";
@@ -75,19 +75,7 @@ for (let i = 0; i < u.dialog.length; i++) {
 await sleep(30); await H.closeCelebrations();
 assert.ok(app.store.state.units[uid].steps.shadow);
 log("쉐도잉 6줄: 자막 끄고 켜기, 줄마다 따라 말하기");
-// 4. 역할극
-let guard = 0;
-while (!H.byText(".btn", "역할극 끝") && guard++ < 20) {
-  const turn = H.$(".role-turn");
-  if (turn) { const idx = app.track.unitsById[uid].dialog.findIndex(l => l[2] === H.text(turn.querySelector(".role-ko"))); target = u.dialog[idx][1]; await H.click(".role-turn .mic"); await sleep(1000); }
-  else await sleep(50);
-}
-assert.match(H.text(H.$(".role-act")), /통과/);
-await H.click(".btn", "역할극 끝"); await sleep(30); await H.closeCelebrations();
-assert.ok(H.$$(".chat-log .bubble").length === 0 || true);
-assert.ok(app.store.state.units[uid].steps.role);
-log("역할극: 상대 대사 듣고 내 차례마다 말하기 통과");
-// 5. 퀴즈
+// 4. 말하기 시험
 import { solveDrill } from "./quizbot.mjs";
 assert.ok(H.$(".drill .sc-line.hidden-text"), "말하기 시험: 글자 없이 시작");
 assert.ok(H.$(".drill .sc-ko[hidden]") && H.byText(".drill .btn", "뜻 보기"), "말하기 시험: 뜻은 버튼으로");
@@ -97,6 +85,18 @@ assert.ok(H.$(".result .stars"), "별 표시");
 await H.click(".btn", "다음 단계"); await sleep(30); await H.closeCelebrations();
 assert.ok(app.store.state.units[uid].steps.quiz);
 log("말하기 시험 8문제(듣고 그대로 말하기): 1개 틀리고 통과, 별");
+// 5. 대화하기
+let guard = 0;
+while (!H.byText(".btn", "대화 끝") && guard++ < 20) {
+  const turn = H.$(".role-turn");
+  if (turn) { const idx = app.track.unitsById[uid].dialog.findIndex(l => l[2] === H.text(turn.querySelector(".role-ko"))); target = u.dialog[idx][1]; await H.click(".role-turn .mic"); await sleep(1000); }
+  else await sleep(50);
+}
+assert.match(H.text(H.$(".role-act")), /통과/);
+await H.click(".btn", "대화 끝"); await sleep(30); await H.closeCelebrations();
+assert.ok(H.$$(".chat-log .bubble").length === 0 || true);
+assert.ok(app.store.state.units[uid].steps.role);
+log("역할극: 상대 대사 듣고 내 차례마다 말하기 통과");
 // 6. 내 답변
 const inputs = H.$$(".fields input");
 assert.ok(inputs.length >= 1, "빈칸 입력");

@@ -56,7 +56,7 @@ await H.click(H.$$(".target")[0]); await sleep(60);
 assert.equal(app.track.id, "opic-im1");
 assert.match(H.text(H.$("#view")), /이미 18과를 끝냈어요/);
 await H.click(".bigchoice", "이어 하기"); await sleep(40);
-assert.match(H.text(H.$(".hero")), /모두 마쳤어요/);
+assert.match(H.text(H.$(".course-next")), /모두 마쳤어요/);
 log("목표 내리기 IH -> IM1: 18과 완료 그대로, 코스 완료 화면");
 
 // 목표 올리기: IM1 -> AL, 진도 그대로, 19과부터
@@ -67,7 +67,7 @@ await H.click(".bigchoice", "이어 하기"); await sleep(40);
 assert.equal(H.$$(".node").length, 72);
 assert.equal(H.$$(".node.done").length, 18);
 assert.ok(H.$$(".node")[18].classList.contains("current"));
-assert.match(H.text(H.$(".track-head")), /목표 AL/);
+assert.match(H.text(H.$(".track-head")), /오픽 AL 수준/);
 log("목표 올리기 IM1 -> AL: 72과 지도, 18과 완료 유지, 19과가 현재");
 
 // 건너뛰기 시험: 4단계 체크포인트

@@ -14,6 +14,7 @@ import { ContentRepository } from "./core/content.js";
 import { ymd } from "./core/dates.js";
 import * as G from "./core/game.js";
 import { h, icon, clear, toast, celebrate, mascot, ring, setCelebrateSound } from "./ui/dom.js";
+import { todayView } from "./ui/views/today.js";
 import { homeView, checkpointView } from "./ui/views/home.js";
 import { unitView } from "./ui/views/unit.js";
 import { practiceView, reviewView, listenView, roleplayListView, roleplayView, k2eView, dailyView } from "./ui/views/practice.js";
@@ -42,6 +43,7 @@ const ROUTES = [
   [/^mock$/, mockView, "practice", "practice", "연습"],
   [/^k2e$/, k2eView, "practice", "practice", "연습"],
   [/^talk$/, talkView, "learn", "home", "학습 지도"],
+  [/^today$/, todayView, "learn", "home", "학습"],
   [/^survival$/, survivalView, "practice", "practice", "연습"],
   [/^survival\/([\w-]+)$/, survivalView, "practice", "survival", "생존 표현"],
   [/^daily$/, dailyView, "practice", "practice", "연습"],

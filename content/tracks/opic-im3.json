@@ -1,13 +1,49 @@
 {
-  "id": "opic-im3",
-  "title": "오픽 IM3 코스",
-  "level": "IM3",
-  "stages": [
-    {"id": "s1", "title": "기초 문장 만들기", "desc": "인사, I am, like, have, 질문", "badge": "첫 문장 메이커", "pack": "packs/im3-s1.json"},
-    {"id": "s2", "title": "나의 하루", "desc": "일과, 시간, 음식, 빈도, 가족, 날씨", "badge": "하루 이야기꾼", "pack": "packs/im3-s2.json"},
-    {"id": "s3", "title": "내 주변 묘사하기", "desc": "자기소개, 집, 방, 동네, 일, 카페", "badge": "묘사 장인", "pack": "packs/im3-s3.json"},
-    {"id": "s4", "title": "취미와 여가", "desc": "음악, 영화, 공원, 운동, 여행, 휴식", "badge": "취미 부자", "pack": "packs/im3-s4.json"},
-    {"id": "s5", "title": "과거 경험 말하기", "desc": "어제, 주말, 여행, 문제, 처음, 비교", "badge": "경험 스토리텔러", "pack": "packs/im3-s5.json"},
-    {"id": "s6", "title": "롤플레이와 실전", "desc": "질문하기, 문제 해결, 돌발, 답변 늘리기, 콤보", "badge": "IM3 도전자", "pack": "packs/im3-s6.json"}
-  ]
+ "id": "opic-im3",
+ "title": "여행과 일상 대화",
+ "level": "IM3",
+ "stages": [
+  {
+   "id": "s1",
+   "title": "기초 문장 만들기",
+   "desc": "인사, I am, like, have, 질문",
+   "badge": "첫 문장 메이커",
+   "pack": "packs/im3-s1.json"
+  },
+  {
+   "id": "s2",
+   "title": "나의 하루",
+   "desc": "일과, 시간, 음식, 빈도, 가족, 날씨",
+   "badge": "하루 이야기꾼",
+   "pack": "packs/im3-s2.json"
+  },
+  {
+   "id": "s3",
+   "title": "내 주변 묘사하기",
+   "desc": "자기소개, 집, 방, 동네, 일, 카페",
+   "badge": "묘사 장인",
+   "pack": "packs/im3-s3.json"
+  },
+  {
+   "id": "s4",
+   "title": "취미와 여가",
+   "desc": "음악, 영화, 공원, 운동, 여행, 휴식",
+   "badge": "취미 부자",
+   "pack": "packs/im3-s4.json"
+  },
+  {
+   "id": "s5",
+   "title": "과거 경험 말하기",
+   "desc": "어제, 주말, 여행, 문제, 처음, 비교",
+   "badge": "경험 스토리텔러",
+   "pack": "packs/im3-s5.json"
+  },
+  {
+   "id": "s6",
+   "title": "롤플레이와 실전",
+   "desc": "질문하기, 문제 해결, 돌발, 답변 늘리기, 콤보",
+   "badge": "IM3 도전자",
+   "pack": "packs/im3-s6.json"
+  }
+ ]
 }

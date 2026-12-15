@@ -2,7 +2,7 @@
 import { h, icon, clear, toast, mascot, bar, celebrate } from "../dom.js";
 import { speakCheck, speakButtons } from "../speak.js";
 import { speakDrill } from "../drill.js";
-import { partnerBubble } from "../partner.js";
+import { roleplayRunner } from "../roleplay.js";
 import { aiChat } from "../chat.js";
 import { reviewDrill, reviewQuiz, shuffle, rng } from "../../core/quiz.js";
 import { dueItems, counts } from "../../core/srs.js";
@@ -22,18 +22,21 @@ export function practiceView(app) {
   const lastMock = s.mocks[s.mocks.length - 1];
   return h("div", { class: "page" },
     h("h1", { class: "page-title" }, "연습"),
-    h("p", { class: "muted" }, "코스와 별개로 언제든 할 수 있어요."),
+    h("p", { class: "muted" }, "수업과 별개로 언제든 할 수 있어요."),
+    h("h2", { class: "group-h" }, "대화 연습"),
     h("div", { class: "pgrid" },
       card("#review", "repeat", "복습", c.due ? `오늘 ${c.due}개 기다려요` : `외운 것 ${c.mastered}개`, "t1", c.due ? h("span", { class: "dot-badge" }, c.due) : null),
       card("#survival", "help", "생존 표현", "되묻기, 천천히 말해 달라기 등 36개", "t3"),
       card("#talk", "mic", "혼자 말하기", "질문 듣고 1~2분 이어 말하기", "t4"),
       card("#listen", "headphones", "듣기 훈련", "원어민 속도로 듣고 뜻 맞히기", "t2"),
       card("#roleplay", "chat", "상황 롤플레이", `카페, 식당, 길 묻기 등 ${app.extras.roleplays.items.length}가지`, "t3"),
-      card("#mock", "clock", "오픽 모의고사", lastMock ? `지난 예상 등급 ${lastMock.grade}` : "15문항 실전처럼", "t4"),
       card("#k2e", "translate", "한국어 -> 영어", "하고 싶은 말을 영어로 바꿔 말하기", "t5"),
-      card("#profile", "user", "나만의 답변", "내 정보로 자기소개, 집, 취미 답변", "t6"),
       card("#recordings", "wave", "내 녹음 비교", "처음과 지금 내 발음 비교", "t2"),
-      card("#daily", "sparkle", "오늘의 표현", dailyExpression(app.extras.daily, t).en, "t1")));
+      card("#daily", "sparkle", "오늘의 표현", dailyExpression(app.extras.daily, t).en, "t1")),
+    h("h2", { class: "group-h" }, "오픽 준비"),
+    h("div", { class: "pgrid" },
+      card("#mock", "clock", "오픽 모의고사", lastMock ? `지난 예상 등급 ${lastMock.grade}` : "15문항 실전처럼", "t4"),
+      card("#profile", "user", "나만의 답변", "내 정보로 자기소개, 집, 취미 답변", "t6")));
 }
 
 // 복습 시험: 틀렸거나 헷갈린 것만 간격을 두고 다시 낸다
@@ -138,21 +141,10 @@ export function roleplayView(app, id) {
   function paint() {
     clear(body);
     if (mode === "ai") { body.append(aiChat(app, { partner: rp.partner, setting: rp.setting, goal: rp.goal, opener: rp.script[0][1], maxTurns: 8 })); return; }
-    let i = 0;
-    const log = h("div", { class: "chat-log" }); const act = h("div");
-    const run = () => {
-      clear(act);
-      while (i < rp.script.length && rp.script[i][0] === "A") {
-        const l = rp.script[i++];
-        log.append(partnerBubble(l[1], l[2], sayA));
-        sayA(l[1]);
-      }
-      if (i >= rp.script.length) { app.award(XP.roleplayTurn * 2, "롤플레이"); act.append(h("div", { class: "card center" }, mascot("wow", 72), h("p", null, "대본을 끝까지 해냈어요."), hasAi ? h("button", { class: "btn primary", onclick: () => seg.querySelectorAll("button")[1].click() }, "AI와 실전처럼 해 보기") : h("a", { class: "btn primary", href: "#roleplay" }, "다른 상황"))); return; }
-      const l = rp.script[i];
-      const sc = speakCheck(app, { en: l[1], ko: "", src: "roleplay", showText: false, onResult: r => { log.append(h("div", { class: `bubble me ${r.pass ? "" : "weak"}` }, l[1])); i++; setTimeout(run, 700); } });
-      act.append(h("div", { class: "card role-turn" }, h("p", { class: "small muted" }, "내 차례"), h("p", { class: "role-ko" }, l[2]), sc));
-    };
-    body.append(log, act); run();
+    body.append(roleplayRunner(app, rp, { sayA, onDone: () => {
+      app.award(XP.roleplayTurn * 2, "롤플레이");
+      return h("div", { class: "card center" }, mascot("wow", 72), h("p", null, "대본을 끝까지 해냈어요."), hasAi ? h("button", { class: "btn primary", onclick: () => seg.querySelectorAll("button")[1].click() }, "AI와 실전처럼 해 보기") : h("a", { class: "btn primary", href: "#roleplay" }, "다른 상황"));
+    } }));
   }
   paint();
   wrap.append(hasAi ? seg : null, h("div", { class: "row gap-s rp-speed-row" }, h("span", { class: "small muted" }, "상대 말 속도"), speedSel), body);

@@ -4,7 +4,7 @@ import { stageProgress } from "./progress.js";
 
 export const XP = {
   words: 10, patterns: 10, shadow: 15, role: 20, quizPerQ: 5, answer: 20, ai: 5,
-  review: 2, listen: 2, mockQ: 3, k2e: 3, daily: 5, checkpointPerQ: 3, roleplayTurn: 4
+  review: 2, listen: 2, mockQ: 3, k2e: 3, daily: 5, checkpointPerQ: 3, roleplayTurn: 4, todayQ: 2, today: 30
 };
 export const MAX_FREEZES = 2;
 

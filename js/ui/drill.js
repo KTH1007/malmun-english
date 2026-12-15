@@ -5,7 +5,10 @@ import { h, icon, clear, bar } from "./dom.js";
 import { speakCheck } from "./speak.js";
 import { addMiss, markResult } from "../core/srs.js";
 
-export function speakDrill(app, items, { src = "", review = false, onEach, onFinish, hint = "듣고 그대로 말해 보세요" }) {
+// autoplay: 문제마다 영어를 먼저 들려줄지 (내 말로 만들기는 끄고 한국어 뜻을 보여 준다)
+// say: 영어를 들려주는 방법 (원어민 속도 등). 없으면 보통 속도.
+export function speakDrill(app, items, { src = "", review = false, onEach, onFinish, hint = "듣고 그대로 말해 보세요", autoplay = true, showKo = false, say }) {
+  const play = say || (en => app.say(en));
   const root = h("div", { class: "drill" });
   let i = 0, correct = 0, combo = 0;
   const wrong = [];
@@ -36,16 +39,16 @@ export function speakDrill(app, items, { src = "", review = false, onEach, onFin
       settle(false);
       sc.querySelector(".sc-line")?.classList.remove("hidden-text");
       sc.querySelector(".sc-show-en")?.remove();
-      app.say(it.en);
+      play(it.en);
     } }, "모르겠어요, 정답 보기");
-    const sc = speakCheck(app, { en: it.en, ko: it.ko, src, showText: false, record: false, miss: false, onResult: r => settle(r.pass) });
+    const sc = speakCheck(app, { en: it.en, ko: it.ko, src, showText: false, showKo, record: false, miss: false, onResult: r => settle(r.pass) });
     root.append(
       h("div", { class: "quiz-top" }, bar(i, items.length, "quiz-bar"), h("span", { class: "small muted" }, `${i + 1}/${items.length}`)),
       h("div", { class: "card drill-card" }, h("p", { class: "q-type" }, it.prompt || hint), sc),
       status,
       h("div", { class: "drill-actions" }, next, skip));
     const mine = i;
-    setTimeout(() => { if (i === mine && root.isConnected) app.say(it.en); }, 300);
+    if (autoplay) setTimeout(() => { if (i === mine && root.isConnected) play(it.en); }, 300);
   };
   step();
   return root;

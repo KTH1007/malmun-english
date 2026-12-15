@@ -28,7 +28,7 @@ export function meView(app) {
   const stats = h("section", { class: "stat-grid" },
     statBox("flame", `${st}일`, "연속 학습"),
     statBox("shield", `${s.freezes}개`, "보호권"),
-    statBox("map", `${done}/${tr.order.length}`, `${tr.target} 코스`),
+    statBox("map", `${done}/${tr.order.length}`, "끝낸 과"),
     statBox("repeat", `${c.mastered}개`, "익힌 문장"),
     hasAi ? statBox("chat", `${s.stats.talk || 0}번`, "AI 대화") : statBox("repeat", `${c.due}개`, "오늘 복습"),
     statBox("trophy", `${s.mocks.length}회`, "모의고사"));
@@ -66,7 +66,7 @@ export function meView(app) {
   const goalSel = h("div", { class: "seg" }, [20, 50, 80, 120].map(g => h("button", { class: (s.settings.goal || 50) === g ? "on" : "", onclick: () => { app.store.update(x => G.setGoal(x, g, t)); toast(`하루 목표를 ${g} XP로 바꿨어요. 지난 기록은 그대로예요.`, "good"); } }, `${g} XP`)));
   const rateSel = h("div", { class: "seg" }, [[0.8, "천천히"], [1, "보통"], [1.15, "빠르게"]].map(([r, l]) => h("button", { class: (s.settings.rate || 1) === r ? "on" : "", onclick: () => { set({ rate: r }); app.say("Nice to meet you."); } }, l)));
   const settings = h("section", { class: "card settings" }, h("h2", null, "설정"),
-    h("div", { class: "set-row" }, h("div", null, h("b", null, "목표 등급"), h("p", { class: "small muted" }, `지금 ${tr.title}. 바꿔도 진도는 그대로예요.`)), h("a", { class: "btn ghost sm", href: "#start" }, "바꾸기")),
+    h("div", { class: "set-row" }, h("div", null, h("b", null, "목표"), h("p", { class: "small muted" }, `지금 ${tr.title}. 바꿔도 진도는 그대로예요.`)), h("a", { class: "btn ghost sm", href: "#start" }, "바꾸기")),
     h("div", { class: "set-row col" }, h("b", null, "하루 목표"), goalSel),
     h("div", { class: "set-row col" }, h("b", null, "원어민 말 속도"), rateSel),
     notifyBlock(app, set));
