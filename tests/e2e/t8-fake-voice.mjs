@@ -102,9 +102,11 @@ log("끝 신호가 안 와도 탭하면 1.5초 안에 들은 데까지 채점 (�
 r = await speakOnce(scope(), { stall: 1 }, { tapAfter: 100 });
 assert.match(r, /시작되지 않았어요/); assert.equal(L.blocked, false);
 r = await speakOnce(scope(), { stall: 1 }, { ms: 7000 });
-assert.match(r, /멈춰서 타이핑으로 바꿨어요/); assert.equal(L.blocked, true);
-assert.equal(scope().querySelector(".btn.mic").hidden, true, "두 번 멈추면 마이크를 감추고 타이핑");
-log("시작 신호 없음(아이폰 증상): 한 번은 다시 해 보라고, 두 번이면 타이핑으로 바꿈");
+assert.match(r, /연달아 시작되지 않았어요/); assert.equal(L.blocked, false);
+assert.equal(scope().querySelector(".btn.mic").hidden, false, "두 번 멈춰도 마이크는 남겨 둔다 (원인이 풀리면 다시 쓸 수 있게)");
+r = await speakOnce(scope(), { text: pat.en });
+assert.match(r, /100점/, "멈춘 뒤에도 다시 누르면 알아듣는다");
+log("시작 신호 없음(아이폰 증상): 다시 해 보라고 안내, 두 번 멈춰도 마이크는 꺼지지 않고 다음엔 다시 알아들음");
 resetListener();
 
 await openUnitStep("핵심 문장");

@@ -8,6 +8,7 @@ import { forPlayback } from "./audio-session.js";
 // 4) 무음 스위치가 켜져 있으면 음성 합성이 조용해진다 -> 오디오 세션을 재생용으로 바꾸고, 그래도 안 나면 안내한다.
 import { capability } from "./env.js";
 import { audioFile } from "./audio-key.js";
+import { sharedPlayer } from "./web-audio.js";
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 // 원어민 속도: 따로 빠르게 읽은 파일이 없으면 보통 소리를 이만큼 빠르게 튼다
@@ -57,7 +58,8 @@ export class BrowserSpeaker {
     const unlock = () => {
       if (this.unlocked) return;
       this.unlocked = true;
-      try { const a = new Audio(silentWav()); a.setAttribute("playsinline", ""); a.play().catch(() => {}); } catch {}
+      // Web Audio가 되면 <audio>는 아예 틀지 않는다 (아이폰에서 <audio> 뒤에 음성 인식이 멈춘다)
+      if (!sharedPlayer().ok()) { try { const a = new Audio(silentWav()); a.setAttribute("playsinline", ""); a.play().catch(() => {}); } catch {} }
       try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.lang = "en-US"; this.synth.speak(u); } catch {}
       ["touchend", "pointerup", "click", "keydown"].forEach(t => document.removeEventListener(t, unlock, true));
     };
@@ -110,12 +112,14 @@ export class ClaudeSpeaker {
   stop() { try { this.tts && this.tts.stop(); } catch {} this.fallback.stop(); }
 }
 
-// 미리 만든 음성 파일을 <audio>로 튼다. 아이폰 무음 스위치가 켜져 있어도 미디어 소리로 들린다.
+// 미리 만든 음성 파일을 튼다. Web Audio가 되면 그걸로(아이폰에서 <audio> 뒤 음성 인식이 멈추는 문제 때문),
+// 안 되면 <audio>로. 오디오 세션을 재생용으로 두어서 무음 스위치가 켜져 있어도 미디어 소리로 들린다.
 // 파일이 없는 문장(AI 답, 내가 만든 답변 등)만 폰 음성 합성으로 읽는다.
 export class FileSpeaker {
-  constructor(fallback, { base = "audio/", fetchJson } = {}) {
+  constructor(fallback, { base = "audio/", fetchJson, player } = {}) {
     this.fb = fallback; this.base = base; this.files = new Set(); this.fast = new Set(); this._trouble = null; this.fileFails = 0;
-    this.el = typeof Audio !== "undefined" ? new Audio() : null;
+    this.web = player || sharedPlayer();
+    this.el = !this.web.ok() && typeof Audio !== "undefined" ? new Audio() : null;
     if (this.el) { this.el.preload = "auto"; this.el.setAttribute("playsinline", ""); }
     this.ready = (fetchJson ? fetchJson(base + "index.json") : Promise.reject())
       .then(j => { this.files = new Set(j.files || []); this.fast = new Set(j.fast || []); }).catch(() => {});
@@ -125,7 +129,7 @@ export class FileSpeaker {
   set onTrouble(f) { this._trouble = f; this.fb.onTrouble = f; }
   get onTrouble() { return this._trouble; }
   available() { return this.files.size > 0 || this.fb.available(); }
-  has(text) { return !!this.el && this.fileFails < 3 && this.files.has(audioFile(text)); }
+  has(text) { return (this.web.ok() || !!this.el) && this.fileFails < 3 && this.files.has(audioFile(text)); }
   setupUnlock() {
     if (!this.el || typeof document === "undefined") return;
     const unlock = () => {
@@ -148,6 +152,7 @@ export class FileSpeaker {
   // 소리 주소(파일이나 blob:) 하나를 같은 <audio>로 튼다. 첫 터치 때 열어 둔 요소라 나중에 눌림 없이도 재생된다.
   // onFail: 못 틀었을 때 대신 할 일(없으면 false). 끝나면 true, 다른 소리로 바뀌어 멈추면 false.
   play(src, { rate = 1, budgetMs = 30000, onFail = null } = {}) {
+    if (this.web.ok()) return this.playWeb(src, { rate, budgetMs, onFail });
     if (!this.el) return onFail ? onFail() : Promise.resolve(false);
     this.stop();
     const el = this.el;
@@ -174,6 +179,25 @@ export class FileSpeaker {
         fallback();
       });
       el.playbackRate = r;
+    });
+  }
+  playWeb(src, { rate, budgetMs, onFail }) {
+    this.stop();
+    return new Promise(resolve => {
+      let done = false;
+      const hd = this.web.play(src, { rate, budgetMs });
+      const finish = ok => { if (done) return; done = true; if (this.endCur === cut) this.endCur = null; resolve(ok); };
+      const cut = ok => { hd.stop(); finish(ok); };
+      this.endCur = cut;
+      hd.done.then(why => {
+        if (done) return;
+        if (why === "ended") { this.fileFails = 0; return finish(true); }
+        if (why === "stopped") return finish(false);
+        this.fileFails++;
+        done = true; if (this.endCur === cut) this.endCur = null;
+        if (!onFail) return resolve(false);
+        Promise.resolve(onFail()).then(resolve, () => resolve(false));
+      });
     });
   }
   stop() {

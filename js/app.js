@@ -89,6 +89,7 @@ export class App {
     this.listener = env.hasClaude ? new ClaudeListener(browserListener) : browserListener;
     // 효과음: 설정에서 끌 수 있다 (기본은 켜짐)
     this.sfx = new Sfx(() => this.store && this.store.state.settings);
+    this.sfx.preload();
     setCelebrateSound(() => this.sfx.play("complete"));
     this.recorder = env.artifact ? { available: () => false, recording: () => false } : new MicRecorder();
     this.recStore = new RecordingStore();

@@ -16,8 +16,9 @@ export class BrowserListener {
   note(n, ev) { this.trace.push({ n, t: Date.now(), ev }); if (this.trace.length > 80) this.trace.splice(0, this.trace.length - 80); }
   // 아이폰 사파리는 시작해 놓고 아무 이벤트도 안 보내는 일이 있어서(듣는 중에서 멈춤)
   // 시작 확인 시간, 최대 듣기 시간, 끝내기 요청 뒤 대기 시간을 따로 두고 스스로 끝낸다.
-  // 두 번째부터 못 알아듣던 문제: 앞 인식이 브라우저 안에서 아직 살아 있거나, 오디오 세션이 재생용이라 마이크가 막혔다.
-  // 그래서 앞 인식을 확실히 끊고, 마이크를 쓰는 동안만 녹음용 세션으로 바꾼다.
+  // 두 번째부터 못 알아듣던 문제의 주된 원인은 <audio> 재생이었다 (web-audio.js 참고, 이제 소리는 Web Audio로 튼다).
+  // 여기서도 앞 인식을 확실히 끊고, 마이크를 쓰는 동안만 녹음용 세션으로 둔다.
+  // 세션을 재생용으로 되돌리는 건 브라우저가 이 인식을 정말 끝냈다고 알린 뒤에 한다 (끝나는 중에 바꾸면 다음 인식이 꼬일 수 있다).
   start({ lang = "en-US", onPartial, onEnd, continuous = false, startMs = 4000, maxMs = 10000 }) {
     if (this.finishNow) this.finishNow("aborted");
     const n = ++this.tries;
@@ -26,7 +27,7 @@ export class BrowserListener {
     try { rec = new this.Rec(); } catch { this.note(n, "만들기 실패"); onEnd({ text: "", error: "start-failed" }); return; }
     this.rec = rec; this.live = rec;
     rec.lang = lang; rec.interimResults = true; rec.continuous = !!continuous; rec.maxAlternatives = 1;
-    let finalText = "", interim = "", ended = false, started = false;
+    let finalText = "", interim = "", ended = false, started = false, browserEnded = false;
     const timers = [];
     captureStart();
     const finish = (err) => {
@@ -35,10 +36,15 @@ export class BrowserListener {
       if (this.rec === rec) this.rec = null;
       this.finishNow = null;
       // 결과 처리는 끊고, 브라우저의 끝 신호만 받아서 살아 있는 인식 표시를 지운다
-      try { rec.onresult = rec.onerror = rec.onstart = rec.onaudiostart = null; rec.onend = () => { if (this.live === rec) this.live = null; this.note(n, "브라우저 쪽 끝"); }; } catch {}
-      captureEnd();
+      let released = false;
+      const release = () => { if (released) return; released = true; captureEnd(); };
+      if (this.live === rec && !browserEnded) {
+        try { rec.onresult = rec.onerror = rec.onstart = rec.onaudiostart = null; rec.onend = () => { if (this.live === rec) this.live = null; this.note(n, "브라우저 쪽 끝"); release(); }; } catch {}
+        setTimeout(release, 1200);
+      } else release();
       const text = (finalText.trim() || interim.trim());
-      if (err === "no-start") { this.stalls++; if (this.stalls >= 2) this.blocked = true; }
+      // 시작 신호 없이 멈춘 횟수는 기록만 한다. 예전처럼 두 번 멈추면 아예 꺼 버리면, 원인이 사라진 뒤에도 다시 못 써서 뺐다
+      if (err === "no-start") this.stalls++;
       else if (started) this.stalls = 0;
       this.note(n, text ? `끝: "${text.slice(0, 40)}"` : `끝: ${err || "글자 없음"}`);
       onEnd({ text, error: text ? null : (err || null) });
@@ -61,7 +67,7 @@ export class BrowserListener {
       if (ev.error === "not-allowed" || ev.error === "service-not-allowed") this.blocked = true;
       finish(ev.error || "error");
     };
-    rec.onend = () => { if (this.live === rec) this.live = null; finish(); };
+    rec.onend = () => { browserEnded = true; if (this.live === rec) this.live = null; finish(); };
     // 시작 신호가 안 오면 멈춘 것으로 보고 정리
     timers.push(setTimeout(() => { if (!started) { this.note(n, "시작 신호 없음"); try { rec.abort(); } catch {} finish("no-start"); } }, startMs));
     // 너무 오래 듣고 있으면 끝내기

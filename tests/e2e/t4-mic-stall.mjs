@@ -33,14 +33,15 @@ await H.waitFor(() => !/듣는 중|확인하는 중/.test(H.text(mic()) || ""), 
 assert.match(H.text(H.$(".sc-result")), /못 알아들었어요/, "탭 뒤 결과 칸이 보임");
 log("듣는 중 다시 탭: 브라우저가 조용해도 1.5초 안에 풀림");
 
-// 3) 두 번 멈추면 이 기기에선 음성 인식을 끄고 타이핑으로만 (마이크 버튼 숨김)
-assert.equal(app.listener.available(), false, "두 번 멈추면 음성 인식 끔");
+// 3) 두 번 멈춰도 음성 인식을 아예 끄지 않는다 (예전엔 껐는데, 원인이 풀린 뒤에도 다시 못 써서 뺐다)
+const L = app.listener.fallback || app.listener;
+assert.ok(L.stalls >= 2, "멈춘 횟수는 기록");
+assert.equal(app.listener.available(), true, "두 번 멈춰도 음성 인식은 켜 둠");
 await H.go("practice"); await H.go("unit/" + app.track.order[0]);
-assert.ok(!H.$(".mic") || H.$(".mic").hidden, "마이크 버튼 없음");
-assert.equal(H.$(".sc-type").hidden, false, "처음부터 타이핑 칸");
+assert.ok(H.$(".mic") && !H.$(".mic").hidden, "마이크 버튼이 남아 있음");
 const inp = H.$(".sc-type input"); inp.value = "hello"; H.$(".sc-type").dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true })); await sleep(30);
 assert.match(H.text(H.$(".sc-result")), /점/);
-log("두 번 멈춘 뒤: 마이크 숨기고 타이핑으로 채점");
+log("두 번 멈춘 뒤: 마이크는 그대로 두고, 타이핑으로도 채점됨");
 
 console.log("시나리오 4 통과");
 process.exit(0);

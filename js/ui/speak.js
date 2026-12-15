@@ -1,6 +1,7 @@
 // 따라 말하기 + 발음 체크 위젯.
 // 원어민 듣기 -> 말하기(또는 타이핑) -> 단어별로 맞은 것과 놓친 것 표시 -> 놓친 건 복습 큐로.
 import { h, icon, clear, toast } from "./dom.js";
+import { playClip } from "../platform/web-audio.js";
 import { compare, verdict, PASS } from "../core/match.js";
 import { addMiss } from "../core/srs.js";
 
@@ -83,8 +84,11 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, showKo = fa
         if (["not-allowed", "service-not-allowed", "not_granted"].includes(error)) {
           toTyping("마이크나 음성 인식 권한이 꺼져 있어요. 아이폰 설정 -> Safari -> 마이크를 허용하거나 타이핑으로 연습해요.");
         } else if (error === "no-start") {
+          const stalls = (ctx.listener.fallback || ctx.listener).stalls || 0;
           toTyping(ctx.listener.available()
-            ? "음성 인식이 시작되지 않았어요. 한 번 더 눌러 보거나 타이핑으로 해 보세요."
+            ? (stalls >= 2
+              ? "음성 인식이 연달아 시작되지 않았어요. 한 번 더 눌러 보고, 계속 그러면 나 -> 마이크 점검에서 결과를 복사해 알려 주세요. 지금은 타이핑으로 해도 돼요."
+              : "음성 인식이 시작되지 않았어요. 한 번 더 눌러 보거나 타이핑으로 해 보세요.")
             : "이 폰의 이 화면에서는 음성 인식이 멈춰서 타이핑으로 바꿨어요. 홈 화면 앱이라면 사파리에서 열면 될 수도 있어요.");
         } else if (["start-failed", "unavailable", "audio-capture", "network", "error"].includes(error)) {
           toTyping("음성 인식을 쓸 수 없어서 타이핑으로 바꿨어요.");
@@ -110,13 +114,14 @@ export function speakCheck(ctx, { en, ko, src = "", showText = true, showKo = fa
     catch { toast("마이크 권한이 없어 녹음할 수 없어요", "warn"); recBtn.hidden = true; }
   }
 
-  let mine = null;
+  let mine = null, mineUrl = null;
   function playMine(blob) {
     try {
-      if (mine) URL.revokeObjectURL(mine.src);
-      mine = new Audio(URL.createObjectURL(blob));
-      mine.play().catch(() => {});
-      const btn = h("button", { class: "btn ghost sm mine", onclick: () => { mine.currentTime = 0; mine.play().catch(() => {}); } }, icon("wave", "ic sm"), "내 녹음 다시 듣기");
+      if (mine) mine.stop();
+      if (mineUrl) URL.revokeObjectURL(mineUrl);
+      mineUrl = URL.createObjectURL(blob);
+      mine = playClip(mineUrl);
+      const btn = h("button", { class: "btn ghost sm mine", onclick: () => mine.replay() }, icon("wave", "ic sm"), "내 녹음 다시 듣기");
       const old = out.querySelector(".mine"); if (old) old.replaceWith(btn); else out.append(btn);
     } catch {}
   }

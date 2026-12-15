@@ -18,7 +18,9 @@ if (process.env.PASS) {
   const realNow = Date.now.bind(Date), shift = Number(process.env.PASS) * 7919;
   Date.now = () => realNow() + shift; // 퀴즈 씨앗(Date.now)도 회차마다 다르게, 날짜는 같은 날
 }
-export async function makeWorld({ storage = null, say = () => "", stall = () => false, voice = null, media = null } = {}) {
+// iosBug: 아이폰 Safari 버그 흉내. 음성 인식을 한 번 쓴 뒤 <audio>로 소리가 나면, 그다음 음성 인식은 시작만 하고 아무 신호도 없다.
+// webAudio: 가짜 AudioContext를 넣는다 (파일을 받아 풀고, 틀면 잠깐 뒤 끝 신호). 틀린 주소는 webPlays에 남는다.
+export async function makeWorld({ storage = null, say = () => "", stall = () => false, voice = null, media = null, iosBug = false, webAudio = false } = {}) {
   const html = (await readFile(ROOT + "index.html", "utf8")).replace(/<script[^>]*><\/script>/g, "").replace(/<link[^>]*>/g, "");
   const dom = new JSDOM(html, { url: "https://kth1007.github.io/malmun-english/index.html", pretendToBeVisual: true, runScripts: "outside-only" });
   const w = dom.window;
@@ -29,7 +31,9 @@ export async function makeWorld({ storage = null, say = () => "", stall = () => 
   w.HTMLElement.prototype.scrollIntoView = function () {};
   // jsdom에는 소리 재생이 없어서, 재생 요청만 기록하고 끝난 것으로 처리한다
   const mediaPlays = [];
-  w.HTMLMediaElement.prototype.play = function () { mediaPlays.push(this.getAttribute("src") || this.src); setTimeout(() => this.dispatchEvent(new w.Event("ended")), 1); return Promise.resolve(); };
+  const bug = { recUsed: false, poisoned: false, deadStarts: 0 };
+  const audioTagPlayed = () => { if (iosBug && bug.recUsed) bug.poisoned = true; };
+  w.HTMLMediaElement.prototype.play = function () { audioTagPlayed(); mediaPlays.push(this.getAttribute("src") || this.src); setTimeout(() => this.dispatchEvent(new w.Event("ended")), 1); return Promise.resolve(); };
   w.HTMLMediaElement.prototype.pause = function () {};
   w.HTMLMediaElement.prototype.load = function () {};
   const spoken = [];
@@ -106,7 +110,34 @@ export async function makeWorld({ storage = null, say = () => "", stall = () => 
     w.Audio = class {
       constructor(src) { this.src = src || ""; this.currentTime = 0; }
       setAttribute() {} pause() {} load() {}
-      play() { media_.plays.push(this.src); setTimeout(() => this.onended && this.onended(), 1); return Promise.resolve(); }
+      play() { audioTagPlayed(); media_.plays.push(this.src); setTimeout(() => this.onended && this.onended(), 1); return Promise.resolve(); }
+    };
+  }
+  if (iosBug) {
+    const orig = w.SpeechRecognition.prototype.start;
+    w.SpeechRecognition.prototype.start = function () {
+      if (bug.poisoned) { this.stalled = true; bug.deadStarts++; return; }
+      bug.recUsed = true; return orig.call(this);
+    };
+  }
+  const webPlays = [];
+  if (webAudio) {
+    w.AudioContext = class {
+      constructor() { this.state = "suspended"; this.sampleRate = 8000; this.destination = {}; }
+      resume() { this.state = "running"; return Promise.resolve(); }
+      createBuffer(ch, len, sr) {
+        const d = Array.from({ length: ch }, () => new Float32Array(len));
+        return { numberOfChannels: ch, length: len, sampleRate: sr, duration: len / sr, getChannelData: i => d[i], copyToChannel(a, i) { d[i].set(a); } };
+      }
+      decodeAudioData(ab, ok, bad) {
+        const n = ab.byteLength;
+        if (!n) { const e = new Error("decode"); bad && bad(e); return Promise.reject(e); }
+        const b = this.createBuffer(1, Math.min(400, Math.max(80, n >> 6)), 8000);
+        ok && ok(b); return Promise.resolve(b);
+      }
+      createBufferSource() {
+        return { playbackRate: { value: 1 }, connect() {}, start() { this.t = setTimeout(() => this.onended && this.onended(), 3); }, stop() { clearTimeout(this.t); } };
+      }
     };
   }
   const errors = [];
@@ -114,7 +145,17 @@ export async function makeWorld({ storage = null, say = () => "", stall = () => 
   w.fetch = async (url) => {
     const u = new URL(url, w.location.href);
     const path = u.pathname.replace(/^\/malmun-english\//, "");
-    try { const body = await readFile(ROOT + path, "utf8"); return { ok: true, status: 200, json: async () => JSON.parse(body), text: async () => body }; }
+    if (webAudio && /\.(mp3|wav)$/.test(path)) webPlays.push(path);
+    if (String(url).startsWith("blob:")) {
+      const b = media_.urls.get(String(url));
+      if (!b) return { ok: false, status: 404 };
+      webPlays.push(String(url));
+      return { ok: true, status: 200, arrayBuffer: async () => b.arrayBuffer() };
+    }
+    try {
+      const raw = await readFile(ROOT + path), body = raw.toString("utf8");
+      return { ok: true, status: 200, json: async () => JSON.parse(body), text: async () => body, arrayBuffer: async () => raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) };
+    }
     catch { return { ok: false, status: 404, json: async () => { throw new Error("404"); } }; }
   };
   // 전역으로 노출 (앱 모듈은 브라우저 전역을 쓴다)
@@ -125,7 +166,7 @@ export async function makeWorld({ storage = null, say = () => "", stall = () => 
   G.fetch = w.fetch;
   w.indexedDB = G.indexedDB; w.IDBKeyRange = G.IDBKeyRange;
   w.requestAnimationFrame = w.requestAnimationFrame || (f => setTimeout(f, 16));
-  return { dom, w, spoken, heard, errors, recLog, media: media_, mediaPlays };
+  return { dom, w, spoken, heard, errors, recLog, media: media_, mediaPlays, bug, webPlays };
 }
 
 export const sleep = ms => new Promise(r => setTimeout(r, ms));

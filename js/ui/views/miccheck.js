@@ -3,6 +3,7 @@
 // 녹음한 소리는 이 화면에서만 쓰고 저장하지 않는다.
 // 음성 인식은 여러 번 연달아 해 볼 수 있고, 시도마다 번호를 붙여 기록을 쌓는다 (두 번째부터 안 되는 문제를 보려고).
 import { h, icon, clear, toast } from "../dom.js";
+import { playClip, sharedPlayer } from "../../platform/web-audio.js";
 import { captureStart, captureEnd, sessionType } from "../../platform/audio-session.js";
 
 const yesNo = v => (v ? "있음" : "없음");
@@ -53,6 +54,7 @@ export function micCheckView(app) {
   const L = app.listener && (app.listener.fallback || app.listener);
   if (L && L.blocked) fact("앱 안 음성 인식", "꺼짐 (연달아 멈춰서 앱이 껐어요)", "bad");
   else fact("앱 안 음성 인식", app.listener && app.listener.available() ? "켜짐" : "꺼짐", app.listener && app.listener.available() ? "good" : "bad");
+  fact("소리 재생 방식", sharedPlayer().ok() ? "Web Audio (음성 인식과 안 부딪힘)" : "audio 태그");
   app.swVersion().then(v => fact("앱 버전", v || "브라우저에서 바로 연 상태"));
 
   // 1. 녹음 3초
@@ -90,9 +92,10 @@ export function micCheckView(app) {
       report["녹음 점검"] = `${ok ? "정상" : "소리 거의 없음"} ${kb}KB ${blob.type || ""} ${((Date.now() - t0) / 1000).toFixed(1)}초`;
       clear(recOut).append(h("p", { class: ok ? "good" : "bad" }, ok ? `녹음됐어요 (${kb}KB, ${blob.type || "형식 모름"})` : `녹음은 됐는데 소리가 거의 없어요 (${kb}KB)`));
       try {
-        if (player) URL.revokeObjectURL(player.src);
-        player = new Audio(URL.createObjectURL(blob));
-        recOut.append(h("button", { class: "btn ghost sm", onclick: () => { player.currentTime = 0; player.play().catch(e => toast("재생이 막혔어요: " + (e && e.name), "warn")); } }, icon("speaker", "ic sm"), "방금 녹음 듣기"));
+        if (player) { player.stop(); URL.revokeObjectURL(player.url); }
+        const url = URL.createObjectURL(blob);
+        player = null;
+        recOut.append(h("button", { class: "btn ghost sm", onclick: () => { if (player) player.replay(); else { player = playClip(url); player.url = url; } } }, icon("speaker", "ic sm"), "방금 녹음 듣기"));
       } catch {}
     } catch (e) {
       stream && stream.getTracks().forEach(t => t.stop());

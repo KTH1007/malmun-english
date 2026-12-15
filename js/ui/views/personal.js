@@ -1,5 +1,6 @@
 // 나만의 답변 만들기 + 내 녹음 다시 듣기
 import { h, icon, clear, mascot, toast, confirmBox } from "../dom.js";
+import { playClip } from "../../platform/web-audio.js";
 import { speakButtons, speakCheck } from "../speak.js";
 import { PROFILE_FIELDS, profileAnswers } from "../../core/opic.js";
 import { XP } from "../../core/game.js";
@@ -74,8 +75,8 @@ export function recordingsView(app) {
   }
   const list = h("div", { class: "rec-list" }, h("p", { class: "muted" }, "불러오는 중..."));
   root.append(h("p", { class: "small muted note" }, "따라 말하기에서 녹음한 문장이 모여요. 녹음은 이 폰에만 저장돼요."), list);
-  let audio = null;
-  const play = blob => { if (audio) { audio.pause(); URL.revokeObjectURL(audio.src); } audio = new Audio(URL.createObjectURL(blob)); audio.play().catch(() => toast("재생하지 못했어요", "warn")); };
+  let audio = null, audioUrl = null;
+  const play = blob => { if (audio) audio.stop(); if (audioUrl) URL.revokeObjectURL(audioUrl); audioUrl = URL.createObjectURL(blob); audio = playClip(audioUrl); };
   const paint = async () => {
     let recs = [];
     try { recs = (await app.recStore.all()).sort((a, b) => ((b.latest || b.first).t) - ((a.latest || a.first).t)); }
